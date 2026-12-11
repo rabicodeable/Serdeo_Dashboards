@@ -13,6 +13,10 @@ export const base = defineConfig(
   ts.configs.strict,
   ts.configs.stylistic,
   {
+    files: ["**/*.mjs"],
+    languageOptions: { globals: { URL: "readonly" } },
+  },
+  {
     rules: {
       "@typescript-eslint/consistent-type-definitions": ["error", "type"],
       "@typescript-eslint/consistent-type-imports": [

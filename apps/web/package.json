@@ -11,14 +11,23 @@
     "test": "vitest run",
     "e2e": "playwright test"
   },
+  "imports": {
+    "#request-context": {
+      "react-server": "./src/shared/api/request-context.server.ts",
+      "default": "./src/shared/api/request-context.ts"
+    }
+  },
   "dependencies": {
     "@hookform/resolvers": "^7.0.0",
+    "@serdeo/access": "workspace:*",
     "@serdeo/contracts": "workspace:*",
     "@serdeo/i18n": "workspace:*",
     "@serdeo/ui": "workspace:*",
-    "lucide-react": "catalog:",
+    "@tanstack/react-query": "^5.108.0",
+    "cn": "^0.5.2",
     "next": "16.5.1",
     "next-intl": "4.16.4",
+    "nuqs": "^2.10.0",
     "react": "catalog:",
     "react-day-picker": "^10.0.2",
     "react-dom": "catalog:",

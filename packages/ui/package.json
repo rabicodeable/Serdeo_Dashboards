@@ -4,11 +4,15 @@
   "type": "module",
   "exports": {
     "./theme.css": "./src/styles/theme.css",
+    "./icons": "./src/icons.tsx",
+    "./marks": "./src/lib/marks.tsx",
     "./components/*": "./src/components/*.tsx",
     "./patterns/*": "./src/patterns/*.tsx",
-    "./lib/*": "./src/lib/*.ts"
+    "./lib/iso-date": "./src/lib/iso-date.ts",
+    "./lib/create-icon": "./src/lib/create-icon.tsx"
   },
   "scripts": {
+    "icons": "node scripts/build-icons.mjs && prettier --write src/icons.tsx",
     "lint": "eslint .",
     "typecheck": "tsc",
     "test": "vitest run"
@@ -18,7 +22,6 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
-    "lucide-react": "catalog:",
     "react-day-picker": "^10.0.2",
     "shadcn": "4.24.1",
     "tailwindcss": "catalog:",
@@ -41,6 +44,7 @@
     "react-dom": "catalog:",
     "react-hook-form": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "iconsax-reactjs": "0.0.8"
   }
 }

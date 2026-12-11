@@ -1,0 +1,25 @@
+import { Hono } from "hono"
+
+import { onError, type Env } from "./http"
+import { authRoutes } from "./routes/auth"
+import { catalogRoutes } from "./routes/catalog"
+import { dashboardRoutes } from "./routes/dashboard"
+import { jobRoutes } from "./routes/jobs"
+import { photoRoutes } from "./routes/photos"
+import { platformRoutes } from "./routes/platform"
+
+/** The same addresses and answers the real API will have. Data lives in memory. */
+export const createApp = ({ delay = 0 } = {}) =>
+  new Hono<Env>()
+    .use(async (_, next) => {
+      if (delay) await new Promise((resolve) => setTimeout(resolve, delay))
+      await next()
+    })
+    .onError(onError)
+    .get("/health", (c) => c.json({ ok: true }))
+    .route("/", authRoutes)
+    .route("/", catalogRoutes)
+    .route("/", dashboardRoutes)
+    .route("/", platformRoutes)
+    .route("/jobs", jobRoutes)
+    .route("/photos", photoRoutes)

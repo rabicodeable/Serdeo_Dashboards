@@ -1,0 +1,58 @@
+{
+  "code-wrong": {
+    "title": "This code is not right",
+    "help": "Check the six digits and try again."
+  },
+  "conflict": {
+    "title": "This was already changed",
+    "help": "Reload the page to see the latest state."
+  },
+  "email-taken": {
+    "title": "This email already has an account",
+    "help": "Sign in, or use another email."
+  },
+  "expired": {
+    "title": "This code has expired",
+    "help": "Go back and ask for a new one."
+  },
+  "forbidden": {
+    "title": "You do not have access to this",
+    "help": "Ask the account owner if you need it."
+  },
+  "invalid": {
+    "title": "Some details are not valid",
+    "help": "Check the form and try again."
+  },
+  "invalid-credentials": {
+    "title": "Wrong email or password",
+    "help": "Check both and try again."
+  },
+  "not-found": {
+    "title": "This could not be found",
+    "help": "It may have been deleted."
+  },
+  "offline": {
+    "title": "No connection",
+    "help": "Check your internet and try again."
+  },
+  "read-only": {
+    "title": "Your account can only view right now",
+    "help": "Renew the subscription to make changes."
+  },
+  "server": {
+    "title": "Something went wrong",
+    "help": "Nothing was lost. Please try again."
+  },
+  "time-taken": {
+    "title": "This time was just taken",
+    "help": "Choose another time."
+  },
+  "too-many-attempts": {
+    "title": "Too many attempts",
+    "help": "Wait one minute, then try again."
+  },
+  "unauthenticated": {
+    "title": "You are signed out",
+    "help": "Sign in again to continue."
+  }
+}

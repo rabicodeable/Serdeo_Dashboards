@@ -1,0 +1,47 @@
+import AxeBuilder from "@axe-core/playwright"
+import { expect, test } from "@playwright/test"
+
+import { setLanguage, signInAs, watchProblems } from "./support"
+
+/** Every page, in both languages, on a computer and a phone. New pages are added here. */
+const pages = {
+  nobody: [
+    "/sign-in",
+    "/sign-up",
+    "/verify",
+    "/forgot-password",
+    "/reset-password",
+  ],
+  owner: ["/dashboard", "/jobs", "/jobs/580"],
+  admin: ["/admin", "/admin/businesses", "/admin/businesses/1005"],
+} as const
+
+for (const [who, paths] of Object.entries(pages)) {
+  for (const path of paths) {
+    for (const language of ["en", "ar"] as const) {
+      test(`${path} in ${language}`, async ({ page }) => {
+        const problems = watchProblems(page)
+        await setLanguage(page, language)
+        if (who !== "nobody") await signInAs(page, who as "owner" | "admin")
+
+        await page.goto(path)
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+        await page.waitForLoadState("networkidle")
+
+        const dir = language === "ar" ? "rtl" : "ltr"
+        await expect(page.locator("html")).toHaveAttribute("dir", dir)
+
+        const { violations } = await new AxeBuilder({ page }).analyze()
+        expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual(
+          [],
+        )
+
+        const sideways = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        expect(sideways).toBeLessThanOrEqual(0)
+        expect(problems).toEqual([])
+      })
+    }
+  }
+}

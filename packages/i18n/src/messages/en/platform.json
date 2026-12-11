@@ -1,0 +1,95 @@
+{
+  "overview": {
+    "title": "Overview",
+    "monthly": "Monthly income",
+    "monthlyNote": "{change} from last month",
+    "paying": "Paying businesses",
+    "payingNote": "{count, plural, =0 {No new ones this month} other {+# in 30 days}}",
+    "trials": "On trial",
+    "trialsNote": "{count, plural, =0 {None ends soon} one {# ends within 3 days} other {# end within 3 days}}",
+    "pastDue": "Failed payments",
+    "pastDueNote": "{amount} each month",
+    "chart": "Monthly income, last 12 months",
+    "currency": "All amounts in US dollars",
+    "plans": "Income by plan",
+    "planCount": "{count, plural, one {# business} other {# businesses}}",
+    "newest": "Newest businesses",
+    "all": "All businesses"
+  },
+  "businesses": {
+    "title": "Businesses",
+    "search": "Search business, owner or city",
+    "empty": "No businesses yet",
+    "emptyHelp": "New sign-ups show up here.",
+    "views": {
+      "label": "Business views",
+      "all": "All",
+      "paying": "Paying",
+      "trial": "On trial",
+      "attention": "Needs attention"
+    },
+    "columns": {
+      "name": "Business",
+      "country": "Country",
+      "plan": "Plan",
+      "status": "Status",
+      "monthly": "Per month",
+      "joined": "Joined"
+    }
+  },
+  "plan": { "starter": "Starter", "business": "Business", "pro": "Pro AI" },
+  "status": {
+    "active": "Active",
+    "trial": "Trial",
+    "past-due": "Payment failed",
+    "ended": "Trial ended",
+    "suspended": "Suspended",
+    "cancelled": "Cancelled"
+  },
+  "business": {
+    "account": "Account",
+    "owner": "Owner",
+    "email": "Email",
+    "phone": "Phone",
+    "place": "Place",
+    "joined": "Joined",
+    "subscription": "Subscription",
+    "plan": "Plan",
+    "price": "Price per month",
+    "trialEnds": "Trial ends",
+    "usage": "Usage",
+    "assistant": "AI conversations this month",
+    "assistantUsed": "{used, number} of {limit, number}",
+    "noAssistant": "Not part of this plan",
+    "whatsapp": "WhatsApp",
+    "whatsappStatus": {
+      "connected": "Connected",
+      "error": "Connection problem",
+      "none": "Not connected"
+    },
+    "jobs": "Jobs",
+    "customers": "Customers",
+    "history": "History",
+    "reason": "Reason: {reason}",
+    "events": {
+      "joined": "Signed up",
+      "subscribed": "Started to pay",
+      "suspended": "Suspended",
+      "reactivated": "Active again"
+    }
+  },
+  "suspend": {
+    "action": "Suspend",
+    "title": "Suspend {name}?",
+    "text": "The owner can still sign in and see everything, but cannot make changes. New bookings stop.",
+    "reason": "Reason, kept in the history",
+    "done": "{name} is suspended"
+  },
+  "reactivate": {
+    "action": "Reactivate",
+    "title": "Reactivate {name}?",
+    "text": "The owner can work again right away.",
+    "reason": "Reason, kept in the history",
+    "done": "{name} is active again"
+  }
+}

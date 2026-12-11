@@ -1,0 +1,43 @@
+import { permissions } from "@serdeo/access/permissions"
+import { z } from "zod"
+
+import { code, email, id, newPassword, text } from "./fields"
+
+export const signInInput = z.object({ email, password: z.string().min(1) })
+
+export const signUpInput = z.object({
+  name: text(80),
+  business: text(80),
+  email,
+  password: newPassword,
+})
+
+export const verifyInput = z.object({ code })
+
+export const forgotPasswordInput = z.object({ email })
+
+export const resetPasswordInput = z.object({ code, password: newPassword })
+
+/** Either signed in, or one more step: a code by email or from an authenticator app. */
+export const signInResult = z.object({
+  next: z.enum(["done", "email-code", "app-code"]),
+})
+
+export const session = z.object({
+  user: z.object({ id, name: z.string(), email: z.string() }),
+  permissions: z.array(z.enum(permissions)),
+  /** Of the business, so everyone in the office sees the same times. */
+  timeZone: z.string(),
+  /** Empty for Serdeo staff. */
+  business: z
+    .object({
+      id,
+      name: z.string(),
+      currency: z.string().length(3),
+      readOnly: z.boolean(),
+    })
+    .nullable(),
+})
+
+export type Session = z.infer<typeof session>
+export type SignInResult = z.infer<typeof signInResult>

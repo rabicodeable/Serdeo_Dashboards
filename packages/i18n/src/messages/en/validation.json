@@ -9,5 +9,7 @@
   "minLength": "Use at least {min, plural, one {# character} other {# characters}}.",
   "maxLength": "Use at most {max, plural, one {# character} other {# characters}}.",
   "min": "Enter {min, number} or more.",
-  "max": "Enter {max, number} or less."
+  "max": "Enter {max, number} or less.",
+  "password": "Use at least one letter and one number.",
+  "code": "Enter the six digits."
 }

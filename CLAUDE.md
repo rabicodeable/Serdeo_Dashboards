@@ -45,10 +45,11 @@ Follow the task loop and definition of done in `docs/PLAN.md`, then update `docs
 ## Commands
 ```
 pnpm install
-pnpm dev       # http://localhost:3000
+pnpm dev       # app on http://localhost:3000, sample-data API on port 4000
 pnpm check     # format, lint, folder rules, types, unit tests
 pnpm build
 pnpm e2e       # browser tests, needs Chrome
 ```
 First time: copy `apps/web/.env.example` to `apps/web/.env.local`.
+Demo sign-in: buttons on the sign-in page. Every code is `123456`.
 Add a shadcn component: `cd packages/ui`, then `pnpm dlx shadcn@latest add <name>`.

@@ -1,0 +1,14 @@
+{
+  "menu": "Main menu",
+  "more": "More",
+  "skip": "Skip to content",
+  "signOut": "Sign out",
+  "staff": "Serdeo team",
+  "readOnly": "Your subscription has ended. You can see everything, but not make changes.",
+  "nav": {
+    "home": "Home",
+    "jobs": "Jobs",
+    "overview": "Overview",
+    "businesses": "Businesses"
+  }
+}

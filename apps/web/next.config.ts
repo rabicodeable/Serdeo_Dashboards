@@ -17,8 +17,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  agentRules: false,
+  devIndicators: false,
   typedRoutes: true,
-  transpilePackages: ["@serdeo/contracts", "@serdeo/i18n", "@serdeo/ui"],
+  transpilePackages: [
+    "@serdeo/access",
+    "@serdeo/contracts",
+    "@serdeo/i18n",
+    "@serdeo/ui",
+  ],
   headers: () =>
     Promise.resolve([{ source: "/:path*", headers: securityHeaders }]),
 }

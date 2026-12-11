@@ -29,6 +29,7 @@ These override `REQUIREMENTS.md` where they differ.
 | D-62 | Data requests use the built-in `fetch` through one API client, with TanStack Query on top. No axios | 2026-12-11 |
 | D-63 | Every form is checked with Zod, with the same rules as the API. Dropdowns and date pickers are always our own components, never the browser's | 2026-12-11 |
 | D-64 | Sign in and sign up: Google, or email and password. Two columns: designed banner at the start side (left in English), form at the other | 2026-12-11 |
+| D-65 | Icons come from **Iconsax**. Only its line and filled styles, and only the icons we use, are built into `packages/ui` (`pnpm --filter @serdeo/ui icons`) | 2026-12-11 |
 | D-55 | One web app for both dashboards. After sign-in, the role decides which menu, pages and actions the user gets. Replaces D-41 | 2026-12-11 |
 
 ## Defaults: product
@@ -84,8 +85,11 @@ When managers are added: they can launch campaigns, with an owner-only setting.
 | D-57 | Four page templates and one shared version of each component (`FRONTEND.md` section 8) | Less code, same behaviour on every screen |
 | D-58 | Role checks sit next to each page's data, not in layouts | Next.js advice: layouts do not run again on every page change |
 | D-59 | No Next.js shared page cache (`cacheComponents`) | Every page is private and depends on the signed-in user and language |
-| D-60 | Super admins sign in with email, password and a second step only. Google is for business owners | A stolen Google account must not open the whole platform |
+| D-60 | **Confirmed by the user 2026-12-11.** Super admins sign in with email, password and a second step only. Google is for business owners | A stolen Google account must not open the whole platform |
 | D-61 | New package releases wait three days before we install them | Protects against hacked releases |
+| D-66 | No TanStack Table. Our own `DataTable` draws, the API sorts, filters and pages | One small component is enough when the server does the work |
+| D-67 | The sample-data API keeps a separate copy of the data for each sign-in | Demo viewers and tests never disturb each other |
+| D-68 | The browser calls only `/api/*` on the app's own address; `proxy.ts` passes it on to `API_URL` | The session cookie stays first-party and httpOnly, and the API address is not fixed at build time |
 
 ## Waiting on the client
 

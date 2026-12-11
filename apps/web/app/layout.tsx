@@ -1,3 +1,3 @@
 import "@/_app/styles/globals.css"
 
-export { RootLayout as default, generateMetadata } from "@/_app"
+export { RootLayout as default, generateMetadata, viewport } from "@/_app"

@@ -1,9 +1,9 @@
 "use client"
 
 import { cn } from "cn"
-import { CalendarIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
+import { CalendarIcon } from "@serdeo/ui/icons"
 import { Button } from "@serdeo/ui/components/button"
 import { Calendar } from "@serdeo/ui/components/calendar"
 import {

@@ -1,18 +1,33 @@
 import { defineConfig, devices } from "@playwright/test"
 
+const api = "http://localhost:4100"
 const baseURL = "http://localhost:3100"
 
+/** Runs the real production build against the sample-data API. Both have their own ports. */
 export default defineConfig({
   testDir: "e2e",
+  fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  use: { baseURL, channel: "chrome", trace: "retain-on-failure" },
+  use: {
+    baseURL,
+    channel: "chrome",
+    trace: "retain-on-failure",
+    contextOptions: { reducedMotion: "reduce" },
+  },
   projects: [
     { name: "desktop", use: devices["Desktop Chrome"] },
     { name: "phone", use: devices["Pixel 7"] },
   ],
-  webServer: {
-    command: "pnpm start --port 3100",
-    url: baseURL,
-    env: { COMPONENT_PAGE: "1" },
-  },
+  webServer: [
+    {
+      command: "pnpm --filter mock-api start",
+      url: `${api}/health`,
+      env: { PORT: "4100", MOCK_DELAY: "0" },
+    },
+    {
+      command: "pnpm start --port 3100",
+      url: `${baseURL}/sign-in`,
+      env: { API_URL: api, DEMO: "1" },
+    },
+  ],
 })

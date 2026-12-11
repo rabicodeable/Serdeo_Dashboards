@@ -9,5 +9,7 @@
   "minLength": "استخدم على الأقل {min, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} other {# حرفًا}}.",
   "maxLength": "استخدم كحد أقصى {max, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} other {# حرفًا}}.",
   "min": "أدخل {min, number} أو أكثر.",
-  "max": "أدخل {max, number} أو أقل."
+  "max": "أدخل {max, number} أو أقل.",
+  "password": "استخدم حرفًا واحدًا ورقمًا واحدًا على الأقل.",
+  "code": "أدخل الأرقام الستة."
 }

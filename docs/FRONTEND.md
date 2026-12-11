@@ -12,11 +12,12 @@ Covers the real Next.js frontend for the super-admin and business dashboards, ru
 | Structure | Feature-Sliced Design (FSD), checked by the Steiger linter |
 | UI | shadcn/ui (on Base UI, its current default) and Tailwind CSS, in one shared package |
 | Server data and cache | TanStack Query |
-| Tables | TanStack Table |
+| Tables | Our own `DataTable`; the API sorts, filters and pages (D-66) |
+| Icons | Iconsax, line and filled (D-65) |
 | Forms | React Hook Form with Zod |
 | Filters, tabs, pages | Kept in the URL (nuqs) |
 | Languages | next-intl, English and Arabic |
-| Charts | shadcn charts (Recharts) |
+| Charts | Our own `TrendChart` (bars or line) with a hidden table for screen readers. No chart library |
 | Tests | Vitest, Testing Library, Playwright |
 
 No Redux or Zustand: server data lives in TanStack Query, filters live in the URL, and the rest is local state. Exact versions are fixed when the project is created, after checking they work together.

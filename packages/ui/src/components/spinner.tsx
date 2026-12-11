@@ -1,11 +1,12 @@
 import { cn } from "cn"
-import { Loader2Icon } from "lucide-react"
+import { SpinnerIcon } from "@serdeo/ui/marks"
 
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
-    <Loader2Icon
+    <SpinnerIcon
       data-slot="spinner"
       role="status"
+      aria-hidden={undefined}
       aria-label="Loading"
       className={cn("size-4 animate-spin", className)}
       {...props}

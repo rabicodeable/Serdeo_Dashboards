@@ -1,0 +1,99 @@
+{
+  "overview": {
+    "title": "نظرة عامة",
+    "monthly": "الدخل الشهري",
+    "monthlyNote": "{change} عن الشهر الماضي",
+    "paying": "الشركات المشتركة",
+    "payingNote": "{count, plural, =0 {لا جديد هذا الشهر} other {+# خلال 30 يومًا}}",
+    "trials": "في الفترة التجريبية",
+    "trialsNote": "{count, plural, =0 {لا شيء ينتهي قريبًا} one {واحدة تنتهي خلال 3 أيام} two {اثنتان تنتهيان خلال 3 أيام} other {# تنتهي خلال 3 أيام}}",
+    "pastDue": "مدفوعات فاشلة",
+    "pastDueNote": "{amount} كل شهر",
+    "chart": "الدخل الشهري، آخر 12 شهرًا",
+    "currency": "كل المبالغ بالدولار الأمريكي",
+    "plans": "الدخل حسب الباقة",
+    "planCount": "{count, plural, one {شركة واحدة} two {شركتان} few {# شركات} other {# شركة}}",
+    "newest": "أحدث الشركات",
+    "all": "كل الشركات"
+  },
+  "businesses": {
+    "title": "الشركات",
+    "search": "ابحث عن شركة أو مالك أو مدينة",
+    "empty": "لا توجد شركات بعد",
+    "emptyHelp": "تظهر هنا التسجيلات الجديدة.",
+    "views": {
+      "label": "عروض الشركات",
+      "all": "الكل",
+      "paying": "مشتركة",
+      "trial": "تجريبية",
+      "attention": "بحاجة إلى متابعة"
+    },
+    "columns": {
+      "name": "الشركة",
+      "country": "الدولة",
+      "plan": "الباقة",
+      "status": "الحالة",
+      "monthly": "شهريًا",
+      "joined": "تاريخ الانضمام"
+    }
+  },
+  "plan": {
+    "starter": "الأساسية",
+    "business": "الأعمال",
+    "pro": "برو مع المساعد الذكي"
+  },
+  "status": {
+    "active": "نشطة",
+    "trial": "تجريبية",
+    "past-due": "فشل الدفع",
+    "ended": "انتهت التجربة",
+    "suspended": "موقوفة",
+    "cancelled": "ملغاة"
+  },
+  "business": {
+    "account": "الحساب",
+    "owner": "المالك",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "place": "المكان",
+    "joined": "تاريخ الانضمام",
+    "subscription": "الاشتراك",
+    "plan": "الباقة",
+    "price": "السعر الشهري",
+    "trialEnds": "تنتهي التجربة",
+    "usage": "الاستخدام",
+    "assistant": "محادثات المساعد الذكي هذا الشهر",
+    "assistantUsed": "{used, number} من {limit, number}",
+    "noAssistant": "غير مشمول في هذه الباقة",
+    "whatsapp": "واتساب",
+    "whatsappStatus": {
+      "connected": "مرتبط",
+      "error": "مشكلة في الاتصال",
+      "none": "غير مرتبط"
+    },
+    "jobs": "الأعمال",
+    "customers": "العملاء",
+    "history": "السجل",
+    "reason": "السبب: {reason}",
+    "events": {
+      "joined": "سجّلت",
+      "subscribed": "بدأت الدفع",
+      "suspended": "أُوقفت",
+      "reactivated": "نشطة من جديد"
+    }
+  },
+  "suspend": {
+    "action": "إيقاف",
+    "title": "إيقاف {name}؟",
+    "text": "يمكن للمالك تسجيل الدخول ورؤية كل شيء، لكن لا يمكنه إجراء تغييرات. وتتوقف الحجوزات الجديدة.",
+    "reason": "السبب، ويُحفظ في السجل",
+    "done": "تم إيقاف {name}"
+  },
+  "reactivate": {
+    "action": "إعادة التفعيل",
+    "title": "إعادة تفعيل {name}؟",
+    "text": "يمكن للمالك العمل مجددًا فورًا.",
+    "reason": "السبب، ويُحفظ في السجل",
+    "done": "{name} نشطة من جديد"
+  }
+}

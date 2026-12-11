@@ -1,0 +1,139 @@
+{
+  "title": "Jobs",
+  "search": "Search number, customer or service",
+  "new": "New job",
+  "empty": "No jobs yet",
+  "emptyHelp": "Book your first job. It shows up here and in the calendar.",
+  "views": {
+    "label": "Job views",
+    "all": "All",
+    "check": "To check",
+    "open": "Open",
+    "unpaid": "Not paid"
+  },
+  "columns": {
+    "number": "Job",
+    "customer": "Customer",
+    "service": "Service",
+    "date": "When",
+    "technician": "Technician",
+    "status": "Status",
+    "amount": "Price"
+  },
+  "nobody": "Not assigned",
+  "urgent": "Urgent",
+  "status": {
+    "awaiting": "Waiting for you",
+    "confirmed": "Confirmed",
+    "scheduled": "Scheduled",
+    "progress": "In progress",
+    "review": "To check",
+    "completed": "Waiting for payment",
+    "closed": "Paid",
+    "hold": "On hold",
+    "cancelled": "Cancelled"
+  },
+  "stages": {
+    "booked": "Booked",
+    "on-the-way": "On the way",
+    "working": "Working",
+    "check": "Your check",
+    "link-sent": "Link sent",
+    "paid": "Paid"
+  },
+  "step": "Step {current, number} of {total, number}",
+  "details": {
+    "visit": "Visit",
+    "date": "Date",
+    "time": "Time",
+    "technician": "Technician",
+    "address": "Address",
+    "source": "Booked from",
+    "notes": "Notes",
+    "customer": "Customer",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "price": "Price",
+    "service": "Service",
+    "tax": "Tax",
+    "total": "Total",
+    "photos": "Photos",
+    "noPhotos": "Photos appear here when the technician starts the work.",
+    "before": "Before",
+    "after": "After",
+    "takenAt": "Taken at {time}",
+    "checklist": "Checklist",
+    "done": "Done",
+    "notDone": "Not done",
+    "technicianNote": "Note from the technician",
+    "history": "History",
+    "office": "Office",
+    "reason": "Reason: {reason}"
+  },
+  "source": {
+    "manual": "Dashboard",
+    "widget": "Your website",
+    "page": "Booking page",
+    "whatsapp": "WhatsApp",
+    "ai": "AI assistant"
+  },
+  "events": {
+    "created": "Job booked",
+    "assigned": "Technician assigned",
+    "on-the-way": "On the way",
+    "arrived": "Arrived",
+    "working": "Work started",
+    "work-done": "Work finished",
+    "sent-back": "Sent back to the technician",
+    "link-sent": "Work approved, payment link sent",
+    "reminder-sent": "Payment reminder sent",
+    "paid": "Paid",
+    "cancelled": "Job cancelled",
+    "moved": "Moved to another time"
+  },
+  "checkBanner": {
+    "title": "The work is finished and waits for your check",
+    "text": "Look at the photos, then approve. {customer} gets a payment link on WhatsApp."
+  },
+  "approve": {
+    "action": "Approve and send link",
+    "title": "Approve {number}?",
+    "text": "{customer} gets a WhatsApp message with a link to pay {total}.",
+    "done": "Approved. Payment link sent to {customer}"
+  },
+  "sendBack": {
+    "action": "Send back",
+    "title": "Send {number} back?",
+    "text": "The technician gets your note and can fix the work.",
+    "reason": "What needs to be fixed?",
+    "done": "Sent back to the technician"
+  },
+  "remind": {
+    "action": "Send reminder",
+    "done": "Reminder sent to {customer}"
+  },
+  "cancel": {
+    "action": "Cancel job",
+    "title": "Cancel {number}?",
+    "text": "{customer} and the technician are told. This cannot be undone.",
+    "reason": "Why is it cancelled?",
+    "keep": "Keep job",
+    "done": "{number} is cancelled"
+  },
+  "create": {
+    "title": "New job",
+    "text": "Only free times are shown.",
+    "customer": "Customer",
+    "customerPlaceholder": "Search by name",
+    "service": "Service",
+    "date": "Day",
+    "start": "Time",
+    "startHelp": "Choose a service and a day to see free times.",
+    "noTimes": "No free times on this day. Try another day.",
+    "technician": "Technician",
+    "anyone": "Anyone who is free",
+    "notes": "Notes for the technician",
+    "submit": "Book job",
+    "done": "{number} is booked"
+  }
+}

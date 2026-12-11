@@ -9,9 +9,19 @@ import { ActionButton } from "./action-button"
 import { DateInput } from "./date-input"
 import { FormField } from "./form-field"
 import { SelectInput } from "./select-input"
-import { UiProvider } from "./ui-provider"
+import { UiProvider, type UiLabels } from "./ui-provider"
 
 afterEach(cleanup)
+
+// Every label is its own key, except the ones a test reads
+const labels = new Proxy(
+  {
+    chooseOption: "Choose an option",
+    chooseDate: "Choose a date",
+    loading: "Loading",
+  } as unknown as UiLabels,
+  { get: (known, key) => Reflect.get(known, key) ?? String(key) },
+)
 
 const show = (ui: React.ReactNode) =>
   render(
@@ -19,12 +29,7 @@ const show = (ui: React.ReactNode) =>
       dir="ltr"
       calendarLocale={enUS}
       formatDate={(day) => `day ${day}`}
-      labels={{
-        loading: "Loading",
-        optional: "optional",
-        chooseOption: "Choose an option",
-        chooseDate: "Choose a date",
-      }}
+      labels={labels}
     >
       {ui}
     </UiProvider>,
