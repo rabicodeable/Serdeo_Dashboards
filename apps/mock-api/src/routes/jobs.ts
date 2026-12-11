@@ -1,15 +1,19 @@
 import {
+  moveJobInput,
   newJobInput,
   reasonInput,
   type Job,
   type JobStatus,
 } from "@serdeo/contracts/job"
+import { isoDate } from "@serdeo/contracts/fields"
 import { findSlots } from "@serdeo/domain/availability"
 import { Hono, type Context } from "hono"
 import { randomUUID } from "node:crypto"
+import { type z } from "zod"
 
+import { addDays } from "../data/dates"
 import { toJob, toJobDetails } from "../data/job-view"
-import { type StoredJob } from "../data/workspace"
+import { type StoredJob, type Workspace } from "../data/workspace"
 import { answerList } from "../list"
 import { allow, body, Problem, type Env } from "../http"
 
@@ -49,6 +53,27 @@ const inStatus =
   (...statuses: JobStatus[]) =>
   (job: Job) =>
     statuses.includes(job.status)
+
+/** Checked again here: the time may be gone since the form was opened. */
+function takeTime(
+  c: Context<Env>,
+  service: Workspace["services"][number],
+  wanted: z.output<typeof moveJobInput>,
+  jobId?: string,
+) {
+  const { workspace } = c.get("session")
+  const slot = findSlots(
+    workspace.calendar(jobId),
+    service,
+    wanted.date,
+    workspace.earliest(wanted.date),
+  ).find(({ start }) => start === wanted.start)
+  const technicianId = wanted.technicianId || slot?.technicianIds[0]
+  if (!technicianId || !slot?.technicianIds.includes(technicianId)) {
+    throw new Problem("time-taken")
+  }
+  return technicianId
+}
 
 export const jobRoutes = new Hono<Env>()
   .get("/", allow("job.view"), (c) => {
@@ -96,17 +121,7 @@ export const jobRoutes = new Hono<Env>()
     const customer = workspace.customers.find((p) => p.id === input.customerId)
     if (!service || !customer) throw new Problem("not-found")
 
-    // Checked again here: the time may be gone since the form was opened
-    const slot = findSlots(
-      workspace.calendar(),
-      service,
-      input.date,
-      workspace.earliest(input.date),
-    ).find(({ start }) => start === input.start)
-    const technicianId = input.technicianId || slot?.technicianIds[0]
-    if (!slot || !technicianId || !slot.technicianIds.includes(technicianId)) {
-      throw new Problem("time-taken")
-    }
+    const technicianId = takeTime(c, service, input)
 
     const number =
       Math.max(0, ...workspace.jobs.map(({ id }) => Number(id))) + 1
@@ -135,7 +150,36 @@ export const jobRoutes = new Hono<Env>()
     workspace.jobs.push(job)
     return c.json(toJobDetails(workspace, job), 201)
   })
+  .get("/week", allow("job.view"), (c) => {
+    const { workspace } = c.get("session")
+    const from = isoDate.parse(c.req.query("from"))
+    const to = addDays(from, 7)
+    return c.json(
+      workspace.jobs
+        .filter(
+          ({ date, status }) =>
+            date >= from && date < to && status !== "cancelled",
+        )
+        .map((job) => toJob(workspace, job)),
+    )
+  })
   .get("/:id", allow("job.view"), (c) => answer(c, readJob(c)))
+  .post("/:id/move", allow("job.manage"), async (c: JobContext) => {
+    const { workspace } = c.get("session")
+    const job = readJob(c)
+    const input = await body(c, moveJobInput)
+    requireStatus(job, "awaiting", "confirmed", "scheduled", "hold")
+    const service = workspace.services.find(({ id }) => id === job.serviceId)
+    if (!service) throw new Problem("not-found")
+    Object.assign(job, {
+      technicianId: takeTime(c, service, input, job.id),
+      date: input.date,
+      start: input.start,
+      status: "scheduled",
+    })
+    record(c, job, "moved")
+    return answer(c, job)
+  })
   .post("/:id/approve", allow("job.approve"), (c: JobContext) => {
     const job = readJob(c)
     requireStatus(job, "review")

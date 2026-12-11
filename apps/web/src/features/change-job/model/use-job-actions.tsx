@@ -5,8 +5,9 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
+import { Dialog, DialogContent } from "@serdeo/ui/components/dialog"
 import { toast } from "@serdeo/ui/components/toast"
-import { SendIcon, UndoIcon } from "@serdeo/ui/icons"
+import { CalendarIcon, SendIcon, UndoIcon } from "@serdeo/ui/icons"
 import { CloseIcon } from "@serdeo/ui/marks"
 import { ActionButton } from "@serdeo/ui/patterns/action-button"
 import { ActionMenu } from "@serdeo/ui/patterns/action-menu"
@@ -15,6 +16,7 @@ import { changeJob, jobQueries, type JobAction } from "@/entities/job"
 import { useAction } from "@/shared/api"
 import { useCan } from "@/shared/auth"
 import { useFormat } from "@/shared/format"
+import { MoveJobForm } from "../ui/move-job-form"
 
 const cancellable: JobStatus[] = [
   "awaiting",
@@ -24,13 +26,15 @@ const cancellable: JobStatus[] = [
   "hold",
 ]
 
+const movable: JobStatus[] = ["awaiting", "confirmed", "scheduled", "hold"]
+
 /** What the user may do with this job now. The page decides where the parts go. */
 export function useJobActions(job: JobDetails) {
   const t = useTranslations("jobs")
   const can = useCan()
   const format = useFormat()
   const cache = useQueryClient()
-  const [open, setOpen] = useState<"approve" | "sendBack" | "cancel">()
+  const [open, setOpen] = useState<"approve" | "sendBack" | "cancel" | "move">()
 
   const names = { number: job.number, customer: job.customer.name }
   const done = {
@@ -51,9 +55,11 @@ export function useJobActions(job: JobDetails) {
   })
 
   const toCheck = can("job.approve") && job.status === "review"
+  const canMove = can("job.manage") && movable.includes(job.status)
+  const needsPlan = canMove && !job.technician
   const toPay = can("job.approve") && job.status === "completed"
 
-  const window = (name: NonNullable<typeof open>) => ({
+  const window = (name: "approve" | "sendBack" | "cancel") => ({
     open: open === name,
     onOpenChange: (next: boolean) => setOpen(next ? name : undefined),
     title: t(`${name}.title`, names),
@@ -81,11 +87,22 @@ export function useJobActions(job: JobDetails) {
         <SendIcon />
         {t("remind.action")}
       </ActionButton>
+    ) : needsPlan ? (
+      <ActionButton onClick={() => setOpen("move")}>
+        <CalendarIcon />
+        {t("move.plan")}
+      </ActionButton>
     ) : null,
 
     menu: (
       <ActionMenu
         actions={[
+          canMove &&
+            !needsPlan && {
+              label: t("move.action"),
+              icon: CalendarIcon,
+              onSelect: () => setOpen("move"),
+            },
           can("job.manage") &&
             cancellable.includes(job.status) && {
               label: t("cancel.action"),
@@ -99,6 +116,14 @@ export function useJobActions(job: JobDetails) {
 
     windows: (
       <>
+        <Dialog
+          open={open === "move"}
+          onOpenChange={(next) => setOpen(next ? "move" : undefined)}
+        >
+          <DialogContent className="sm:max-w-lg">
+            <MoveJobForm job={job} onDone={() => setOpen(undefined)} />
+          </DialogContent>
+        </Dialog>
         <ConfirmDialog
           {...window("approve")}
           description={t("approve.text", {

@@ -13,7 +13,7 @@ export const DetailsList = ({
         <div key={index} className="flex items-start justify-between gap-6">
           <dt className="shrink-0 text-muted-foreground">{label}</dt>
           <dd className="min-w-0 text-end font-medium wrap-anywhere">
-            {value}
+            {typeof value === "string" ? <bdi>{value}</bdi> : value}
           </dd>
         </div>
       ))}

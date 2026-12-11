@@ -18,6 +18,7 @@ const statuses = {
   "invalid-credentials": 401,
   "not-found": 404,
   offline: 503,
+  "phone-taken": 409,
   "read-only": 403,
   server: 500,
   "time-taken": 409,

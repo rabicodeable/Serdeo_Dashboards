@@ -1,6 +1,6 @@
 import { type SearchParams } from "nuqs/server"
 
-import { catalogQueries } from "@/entities/catalog"
+import { catalogQueries } from "@/shared/catalog"
 import { jobQueries } from "@/entities/job"
 import { Prefetch } from "@/shared/api/index.server"
 import { requirePermission } from "@/shared/auth/index.server"

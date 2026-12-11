@@ -3,7 +3,11 @@
 import { type JobStatus } from "@serdeo/contracts/job"
 import { useTranslations } from "next-intl"
 
-import { StatusBadge, type Tone } from "@serdeo/ui/patterns/status-badge"
+import {
+  StatusBadge,
+  toneColours,
+  type Tone,
+} from "@serdeo/ui/patterns/status-badge"
 
 const tones: Record<JobStatus, Tone> = {
   awaiting: "amber",
@@ -16,6 +20,9 @@ const tones: Record<JobStatus, Tone> = {
   hold: "neutral",
   cancelled: "red",
 }
+
+/** The same colours for a block in the calendar. */
+export const jobTone = (status: JobStatus) => toneColours[tones[status]]
 
 export function JobStatusBadge({ status }: { status: JobStatus }) {
   const t = useTranslations("jobs.status")

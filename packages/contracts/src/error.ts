@@ -10,6 +10,7 @@ export const errorCodes = [
   "invalid-credentials",
   "not-found",
   "offline",
+  "phone-taken",
   "read-only",
   "server",
   "time-taken",

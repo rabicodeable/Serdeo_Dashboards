@@ -21,6 +21,7 @@
     "@hookform/resolvers": "^7.0.0",
     "@serdeo/access": "workspace:*",
     "@serdeo/contracts": "workspace:*",
+    "@serdeo/domain": "workspace:*",
     "@serdeo/i18n": "workspace:*",
     "@serdeo/ui": "workspace:*",
     "@tanstack/react-query": "^5.108.0",

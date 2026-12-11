@@ -1,4 +1,6 @@
 import { type JobDetails, type JobStatus } from "@serdeo/contracts/job"
+import { type Customer as CustomerView } from "@serdeo/contracts/customer"
+import { sources } from "@serdeo/contracts/source"
 import { type Localized } from "@serdeo/contracts/fields"
 import { type Calendar, type Worker } from "@serdeo/domain/availability"
 
@@ -21,7 +23,10 @@ type Service = {
 
 type Technician = Worker & { name: string }
 
-type Customer = { id: string; name: string; phone: string; address: string }
+type Customer = Pick<
+  CustomerView,
+  "id" | "name" | "phone" | "email" | "address" | "notes" | "source" | "created"
+>
 
 type Visit = "waiting" | "on-the-way" | "working"
 
@@ -137,6 +142,11 @@ const customers: Customer[] = (
   name,
   phone: `+1 512 555 ${phone}`,
   address,
+  email: `${name.toLowerCase().replace(/[^a-z]+/g, ".")}@mail.example`,
+  notes:
+    index === 3 ? "Call reception first. Parking is behind the building." : "",
+  source: sources[index % sources.length] ?? "manual",
+  created: dayFromToday(-8 - index * index * 5),
 }))
 
 const tasks: Localized[] = [
@@ -369,14 +379,15 @@ export function createWorkspace(empty = false) {
     jobs,
     services: empty ? [] : services,
     technicians: empty ? [] : technicians,
-    customers: empty ? [] : customers,
+    customers: empty ? [] : structuredClone(customers),
 
-    calendar: (): Calendar => ({
+    /** `except` is a job that moves, so it does not block its own time. */
+    calendar: (except?: string): Calendar => ({
       hours: week(480, 1080, everyDay),
       holidays: [],
       workers: technicians,
       bookings: jobs.flatMap((job) =>
-        job.technicianId && job.status !== "cancelled"
+        job.technicianId && job.id !== except && job.status !== "cancelled"
           ? { ...job, technicianId: job.technicianId, buffer: 15 }
           : [],
       ),

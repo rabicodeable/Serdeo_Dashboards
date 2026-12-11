@@ -1,21 +1,16 @@
 "use client"
 
 import { type JobDetails } from "@serdeo/contracts/job"
-import { cn } from "cn"
 import { useTranslations } from "next-intl"
 
-import { buttonVariants } from "@serdeo/ui/components/button"
-import { CallIcon, WhatsAppIcon } from "@serdeo/ui/icons"
 import { DetailsList } from "@serdeo/ui/patterns/details-list"
 import { Person } from "@serdeo/ui/patterns/person"
 import { Section } from "@serdeo/ui/patterns/section"
 import { useFormat } from "@/shared/format"
-
-const contact = cn(buttonVariants({ variant: "outline" }))
+import { ContactButtons } from "@/shared/ui"
 
 export function CustomerSection({ job }: { job: JobDetails }) {
   const t = useTranslations("jobs.details")
-  const digits = job.customer.phone.replace(/\D/g, "")
 
   return (
     <Section title={t("customer")}>
@@ -23,20 +18,8 @@ export function CustomerSection({ job }: { job: JobDetails }) {
         name={job.customer.name}
         note={<bdi dir="ltr">{job.customer.phone}</bdi>}
       />
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <a href={`tel:+${digits}`} className={contact}>
-          <CallIcon />
-          {t("call")}
-        </a>
-        <a
-          href={`https://wa.me/${digits}`}
-          target="_blank"
-          rel="noreferrer"
-          className={contact}
-        >
-          <WhatsAppIcon />
-          {t("whatsapp")}
-        </a>
+      <div className="mt-4">
+        <ContactButtons phone={job.customer.phone} />
       </div>
     </Section>
   )

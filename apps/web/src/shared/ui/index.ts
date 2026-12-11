@@ -1,5 +1,6 @@
 export { AuthHeading } from "./auth-heading"
 export { BackLink } from "./back-link"
+export { ContactButtons } from "./contact-buttons"
 export { DashboardSkeleton } from "./dashboard-skeleton"
 export { LinkButton } from "./link-button"
 export { LoadError } from "./load-error"

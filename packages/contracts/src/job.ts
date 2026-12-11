@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { sources } from "./source"
 import { id, isoDate, localized, minutes, money, note, text } from "./fields"
 import { listOf } from "./list"
 
@@ -65,7 +66,7 @@ export const jobDetails = job.extend({
   customer: person.extend({ phone: z.string() }),
   address: z.string(),
   notes: z.string(),
-  source: z.enum(["manual", "widget", "page", "whatsapp", "ai"]),
+  source: z.enum(sources),
   technicianNote: z.string(),
   checklist: z.array(z.object({ label: localized, done: z.boolean() })),
   photos: z.array(
@@ -93,15 +94,22 @@ export const jobList = listOf(job)
 
 export const reasonInput = z.object({ reason: text(500) })
 
-export const newJobInput = z.object({
-  customerId: id,
-  serviceId: id,
+/** Where and when. Every form that books or moves a visit sends this. */
+const visitTime = {
   date: isoDate,
   /** "540" from the time list. The API turns it into minutes. */
   start: z.string().min(1).pipe(z.coerce.number<string>().pipe(minutes)),
   technicianId: z.string(),
+}
+
+export const newJobInput = z.object({
+  customerId: id,
+  serviceId: id,
+  ...visitTime,
   notes: note(),
 })
+
+export const moveJobInput = z.object(visitTime)
 
 /** Free start times, and who is free at each one. */
 export const slots = z.array(

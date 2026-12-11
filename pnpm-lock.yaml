@@ -303,6 +303,9 @@ importers:
       '@serdeo/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@serdeo/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@serdeo/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n

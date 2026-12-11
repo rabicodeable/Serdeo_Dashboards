@@ -13,6 +13,16 @@ export const note = (max = 500) => z.string().trim().max(max)
 
 export const email = filled.max(254).toLowerCase().pipe(z.email())
 
+/** May stay empty, but what is written must be right. */
+export const optionalEmail = z
+  .string()
+  .trim()
+  .max(254)
+  .toLowerCase()
+  .refine((value) => !value || z.email().safeParse(value).success, {
+    params: { message: "email" },
+  })
+
 /** International format, for example +15125550121. Spaces, dashes and brackets are removed. */
 export const phone = filled
   .transform((value) => value.replace(/[\s()-]/g, ""))

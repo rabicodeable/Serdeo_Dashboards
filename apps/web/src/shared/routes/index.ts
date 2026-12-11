@@ -11,6 +11,9 @@ export const routes = {
   resetPassword: "/reset-password",
 
   dashboard: "/dashboard",
+  calendar: "/calendar",
+  customers: "/customers",
+  customer: (id: string) => `/customers/${id}` as const,
   jobs: "/jobs",
   job: (id: string) => `/jobs/${id}` as const,
 

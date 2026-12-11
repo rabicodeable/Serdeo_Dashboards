@@ -6,7 +6,7 @@ import { currency } from "../data/workspace"
 import { allow, Problem, type Env } from "../http"
 
 export const catalogRoutes = new Hono<Env>()
-  .get("/services", allow("job.view"), (c) =>
+  .get("/services/options", allow("job.view"), (c) =>
     c.json(
       c
         .get("session")
@@ -19,16 +19,13 @@ export const catalogRoutes = new Hono<Env>()
         })),
     ),
   )
-  .get("/technicians", allow("job.view"), (c) =>
+  .get("/technicians/options", allow("job.view"), (c) =>
     c.json(
       c.get("session").workspace.technicians.map(({ id, name }) => ({
         id,
         name,
       })),
     ),
-  )
-  .get("/customers/options", allow("job.view"), (c) =>
-    c.json(c.get("session").workspace.customers),
   )
   .get("/availability", allow("job.view"), (c) => {
     const { workspace } = c.get("session")
@@ -37,6 +34,11 @@ export const catalogRoutes = new Hono<Env>()
     const service = workspace.services.find((s) => s.id === serviceId)
     if (!service) throw new Problem("not-found")
     return c.json(
-      findSlots(workspace.calendar(), service, date, workspace.earliest(date)),
+      findSlots(
+        workspace.calendar(c.req.query("jobId")),
+        service,
+        date,
+        workspace.earliest(date),
+      ),
     )
   })

@@ -1,0 +1,11 @@
+{
+  "title": "Calendar",
+  "views": { "label": "Calendar views", "day": "Day", "week": "Week" },
+  "today": "Today",
+  "previous": { "day": "Previous day", "week": "Previous week" },
+  "next": { "day": "Next day", "week": "Next week" },
+  "visits": "{count, plural, =0 {No visits} one {# visit} other {# visits}}",
+  "unassigned": "Not assigned",
+  "nothing": "No visits on this day",
+  "nothingHelp": "Book a job, or look at another day."
+}

@@ -12,7 +12,15 @@ const pages = {
     "/forgot-password",
     "/reset-password",
   ],
-  owner: ["/dashboard", "/jobs", "/jobs/580"],
+  owner: [
+    "/dashboard",
+    "/jobs",
+    "/jobs/580",
+    "/calendar",
+    "/calendar?view=week",
+    "/customers",
+    "/customers/1",
+  ],
   admin: ["/admin", "/admin/businesses", "/admin/businesses/1005"],
 } as const
 

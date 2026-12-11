@@ -51,8 +51,6 @@
     "source": "Booked from",
     "notes": "Notes",
     "customer": "Customer",
-    "call": "Call",
-    "whatsapp": "WhatsApp",
     "price": "Price",
     "service": "Service",
     "tax": "Tax",
@@ -135,5 +133,13 @@
     "notes": "Notes for the technician",
     "submit": "Book job",
     "done": "{number} is booked"
+  },
+  "move": {
+    "action": "Change time",
+    "plan": "Plan visit",
+    "title": "Plan {number}",
+    "text": "{customer} gets the new time on WhatsApp.",
+    "submit": "Save time",
+    "done": "{number} has a new time"
   }
 }

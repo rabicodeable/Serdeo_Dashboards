@@ -54,5 +54,9 @@
   "unauthenticated": {
     "title": "You are signed out",
     "help": "Sign in again to continue."
+  },
+  "phone-taken": {
+    "title": "This number already belongs to a customer",
+    "help": "Search for the number to open them."
   }
 }

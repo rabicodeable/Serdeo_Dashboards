@@ -179,7 +179,11 @@ function HeaderCell<Row>({
           onClick={() =>
             onSort({ by: column.id, desc: active ? !active.desc : false })
           }
-          className="inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          className={cn(
+            "inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+            // The arrow goes first, so the words line up with the numbers below
+            column.align === "end" && "flex-row-reverse",
+          )}
         >
           {column.header}
           <Arrow className={cn("size-3.5", !active && "opacity-0")} />

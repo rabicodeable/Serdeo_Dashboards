@@ -14,3 +14,6 @@ export const momentOn = (day: string, minutes: number) =>
   new Date(
     new Date(`${day}T00:00:00`).getTime() + minutes * 60_000,
   ).toISOString()
+
+export const addDays = (day: string, days: number) =>
+  new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10)

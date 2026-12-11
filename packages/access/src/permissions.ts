@@ -1,6 +1,8 @@
 /** Everything a person can be allowed to do. Code asks for these, never for a role. */
 export const permissions = [
   "dashboard.view",
+  "customer.view",
+  "customer.manage",
   "job.view",
   "job.manage",
   "job.approve",

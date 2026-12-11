@@ -40,5 +40,7 @@
     "title": "This page could not be loaded",
     "description": "Your data is safe. Please try again.",
     "action": "Try again"
-  }
+  },
+  "call": "Call",
+  "whatsapp": "WhatsApp"
 }

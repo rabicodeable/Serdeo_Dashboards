@@ -3,6 +3,7 @@ import { Hono } from "hono"
 import { onError, type Env } from "./http"
 import { authRoutes } from "./routes/auth"
 import { catalogRoutes } from "./routes/catalog"
+import { customerRoutes } from "./routes/customers"
 import { dashboardRoutes } from "./routes/dashboard"
 import { jobRoutes } from "./routes/jobs"
 import { photoRoutes } from "./routes/photos"
@@ -21,5 +22,6 @@ export const createApp = ({ delay = 0 } = {}) =>
     .route("/", catalogRoutes)
     .route("/", dashboardRoutes)
     .route("/", platformRoutes)
+    .route("/customers", customerRoutes)
     .route("/jobs", jobRoutes)
     .route("/photos", photoRoutes)

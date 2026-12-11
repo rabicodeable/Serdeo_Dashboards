@@ -9,7 +9,13 @@ import { AddIcon } from "@serdeo/ui/icons"
 import { CreateJobForm } from "./create-job-form"
 
 /** The button and its window. Place it once per page, in the header or the empty state. */
-export function CreateJob() {
+export function CreateJob({
+  customerId,
+  date,
+}: {
+  customerId?: string
+  date?: string
+}) {
   const t = useTranslations("jobs")
   const [open, setOpen] = useState(false)
 
@@ -21,7 +27,11 @@ export function CreateJob() {
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-lg">
-          <CreateJobForm onCancel={() => setOpen(false)} />
+          <CreateJobForm
+            customerId={customerId}
+            date={date}
+            onCancel={() => setOpen(false)}
+          />
         </DialogContent>
       </Dialog>
     </>

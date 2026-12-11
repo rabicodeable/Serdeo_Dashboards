@@ -18,11 +18,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   devIndicators: false,
   typedRoutes: true,
   transpilePackages: [
     "@serdeo/access",
     "@serdeo/contracts",
+    "@serdeo/domain",
     "@serdeo/i18n",
     "@serdeo/ui",
   ],

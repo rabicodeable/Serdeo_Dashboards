@@ -1,5 +1,11 @@
 import { type Permission } from "@serdeo/access/permissions"
-import { BusinessIcon, HomeIcon, JobsIcon } from "@serdeo/ui/icons"
+import {
+  CalendarIcon,
+  CustomersIcon,
+  BusinessIcon,
+  HomeIcon,
+  JobsIcon,
+} from "@serdeo/ui/icons"
 
 import { routes } from "@/shared/routes"
 
@@ -22,6 +28,13 @@ export const navigation = [
     tab: true,
   },
   {
+    id: "calendar",
+    href: routes.calendar,
+    icon: CalendarIcon,
+    permission: "job.view",
+    tab: true,
+  },
+  {
     id: "jobs",
     href: routes.jobs,
     icon: JobsIcon,
@@ -29,6 +42,13 @@ export const navigation = [
     tab: true,
   },
 
+  {
+    id: "customers",
+    href: routes.customers,
+    icon: CustomersIcon,
+    permission: "customer.view",
+    tab: true,
+  },
   {
     id: "overview",
     href: routes.admin,

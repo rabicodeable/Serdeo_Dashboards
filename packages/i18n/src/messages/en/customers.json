@@ -1,0 +1,42 @@
+{
+  "title": "Customers",
+  "search": "Search name, phone or address",
+  "new": "New customer",
+  "empty": "No customers yet",
+  "emptyHelp": "Add your first customer, or let them book. Everyone who books is saved here.",
+  "views": {
+    "label": "Customer views",
+    "all": "All",
+    "new": "New",
+    "owing": "Owe money"
+  },
+  "columns": {
+    "name": "Customer",
+    "source": "Found you by",
+    "created": "Since",
+    "jobs": "Jobs",
+    "owed": "Owes",
+    "paid": "Paid"
+  },
+  "since": "Customer since {date}",
+  "contact": "Contact",
+  "phone": "Phone",
+  "email": "Email",
+  "address": "Address",
+  "notes": "Notes",
+  "history": "Jobs",
+  "noHistory": "No jobs yet",
+  "noHistoryHelp": "Jobs for this customer show up here.",
+  "edit": "Edit",
+  "form": {
+    "new": "New customer",
+    "edit": "Edit customer",
+    "text": "The phone number is used for calls and WhatsApp.",
+    "name": "Name or company",
+    "phoneHint": "With the country code, for example +1 512 555 0121",
+    "add": "Add customer",
+    "save": "Save changes",
+    "added": "{name} is added",
+    "saved": "Changes are saved"
+  }
+}
