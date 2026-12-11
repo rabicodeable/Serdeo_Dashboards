@@ -20,6 +20,9 @@ export function useSession() {
   return session
 }
 
+/** Pages without sign-in show calendar days only, so the zone makes no difference there. */
+export const useTimeZone = () => use(SessionContext)?.timeZone ?? "UTC"
+
 /** `const can = useCan()`, then `can("job.approve")`. Hides things; the API decides. */
 export function useCan() {
   const session = useSession()

@@ -11,15 +11,16 @@ import {
   formatMoment,
   formatMoney,
   formatNumber,
+  formatPercent,
   formatTime,
   todayIn,
 } from "@serdeo/i18n/format"
-import { useSession } from "@/shared/auth"
+import { useTimeZone } from "@/shared/auth"
 
 /** Dates, times and money in the user's language and the time zone of the business. */
 export function useFormat() {
   const locale = useLocale()
-  const { timeZone } = useSession()
+  const timeZone = useTimeZone()
 
   return useMemo(
     () => ({
@@ -28,6 +29,7 @@ export function useFormat() {
       shortMoney: (minor: number, currency: string) =>
         formatMoney(minor, currency, locale, { short: true }),
       number: (value: number) => formatNumber(value, locale),
+      percent: (rate: number) => formatPercent(rate, locale),
       /** Growth against an earlier period, or nothing when there was none. */
       change: (now: number, before: number) =>
         before ? formatChange(now / before - 1, locale) : undefined,

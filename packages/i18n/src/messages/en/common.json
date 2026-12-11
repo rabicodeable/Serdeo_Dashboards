@@ -42,5 +42,9 @@
     "action": "Try again"
   },
   "call": "Call",
-  "whatsapp": "WhatsApp"
+  "whatsapp": "WhatsApp",
+  "linkCopied": "The link is copied",
+  "customerView": "See customer page",
+  "copyLink": "Copy link",
+  "print": "Print or save as PDF"
 }

@@ -58,5 +58,13 @@
   "phone-taken": {
     "title": "This number already belongs to a customer",
     "help": "Search for the number to open them."
+  },
+  "amount-too-high": {
+    "title": "This is more than the amount left",
+    "help": "Enter a smaller amount."
+  },
+  "has-payments": {
+    "title": "Return the payments first",
+    "help": "An invoice with money on it cannot be void. Record a refund, then try again."
   }
 }

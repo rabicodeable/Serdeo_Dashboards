@@ -1,1 +1,1 @@
-export { JobLoading as default } from "@/_pages/job"
+export { JobLoading as default } from "@/_pages/business/job"

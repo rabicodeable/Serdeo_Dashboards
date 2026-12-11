@@ -20,6 +20,11 @@ const pages = {
     "/calendar?view=week",
     "/customers",
     "/customers/1",
+    "/quotes",
+    "/quotes/new",
+    "/invoices",
+    "/invoices/new",
+    "/payments",
   ],
   admin: ["/admin", "/admin/businesses", "/admin/businesses/1005"],
 } as const

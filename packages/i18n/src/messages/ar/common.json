@@ -42,5 +42,9 @@
     "action": "إعادة المحاولة"
   },
   "call": "اتصال",
-  "whatsapp": "واتساب"
+  "whatsapp": "واتساب",
+  "linkCopied": "تم نسخ الرابط",
+  "customerView": "عرض صفحة العميل",
+  "copyLink": "نسخ الرابط",
+  "print": "طباعة أو حفظ PDF"
 }

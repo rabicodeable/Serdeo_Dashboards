@@ -77,6 +77,8 @@ export const jobDetails = job.extend({
       at: minutes,
     }),
   ),
+  /** Made when the work is approved. */
+  invoice: z.object({ id, number: z.string() }).nullable(),
   tax: money,
   total: money,
   events: z.array(

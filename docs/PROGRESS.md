@@ -2,9 +2,9 @@
 
 Update at the end of every work session. Keep it short.
 
-**Current phase:** Frontend build. F1 to F3 done, F4 started (`FRONTEND.md`, section 11)
+**Current phase:** Frontend build. F1 to F3 done, F4 and F5 in progress (`FRONTEND.md`, section 11)
 **Last updated:** 2026-12-11
-**Next task:** Calendar, then Customers, Quotes, Invoices and the other pages below. Copy the pattern of Jobs (`_pages/jobs`, `_pages/job`)
+**Next task:** Services, Team, Leads, Settings, then the other pages below. Copy the pattern of Jobs (`_pages/business/jobs`, `_pages/business/job`)
 
 ## Phases
 
@@ -24,7 +24,7 @@ Done means: English and Arabic, phone, tablet and computer, loading, empty and e
 | Dashboard | Done | To do |
 |---|---|---|
 | Sign-in | Sign in, sign up, code, forgot and reset password. Google is simulated | Real Google client ID |
-| Business | Home, Jobs, Job details, New job | Calendar, Customers, Customer, Import, Leads, Quotes, Invoices, Payments, Services, Team, Inbox, AI assistant, Marketing, Reports, Settings, Help, Onboarding, public quote and payment pages |
+| Business | Home, Calendar, Jobs, Job, New job, Move job, Customers, Customer, Quotes, Invoices, Payments, public quote and payment page | Services, Team, Leads, Settings, Import, Inbox, AI assistant, Marketing, Reports, Help, Onboarding |
 | Super admin | Overview, Businesses, Business details | Subscriptions, Billing, Usage, Integrations, Marketing, Support, Health, Settings |
 
 ## Design approval
@@ -61,3 +61,4 @@ Still sample or simulated: prices, payments, WhatsApp sending, AI replies, expor
 | 2026-12-11 | UI kit published. Frontend plan updated after research: page templates, reuse rules, UI rules (D-56 to D-58) |
 | 2026-12-11 | F1: project, theme, English and Arabic, security headers, form checks, own dropdown and date picker, lint and folder rules, unit and browser tests |
 | 2026-12-11 | F2 and F3: shared components, Iconsax, sample-data API, permissions, app menu and phone tab bar, sign-in pages, Home, Jobs, super-admin Overview and Businesses. 76 browser tests |
+| 2026-12-11 | Calendar, moving a job, Customers, Quotes, Invoices, Payments, document editor, the page a customer opens from a link. 128 browser tests |

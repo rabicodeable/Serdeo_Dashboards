@@ -15,3 +15,10 @@ export const formatChange = (ratio: number, locale: Locale) =>
 export const formatCountry = (code: string, locale: Locale) =>
   new Intl.DisplayNames(locales[locale].intl, { type: "region" }).of(code) ??
   code
+
+/** Rates are stored in hundredths of a percent: 825 is 8.25%. */
+export const formatPercent = (rate: number, locale: Locale) =>
+  new Intl.NumberFormat(locales[locale].intl, {
+    style: "percent",
+    maximumFractionDigits: 2,
+  }).format(rate / 10_000)

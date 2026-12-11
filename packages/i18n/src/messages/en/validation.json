@@ -11,5 +11,9 @@
   "min": "Enter {min, number} or more.",
   "max": "Enter {max, number} or less.",
   "password": "Use at least one letter and one number.",
-  "code": "Enter the six digits."
+  "code": "Enter the six digits.",
+  "amount": "Enter an amount, for example 120.",
+  "aboveZero": "Enter more than 0.",
+  "percent": "Enter 0 to 100.",
+  "accept": "Accept the price and the terms to continue."
 }

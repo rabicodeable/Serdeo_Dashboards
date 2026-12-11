@@ -1,4 +1,4 @@
 export {
   ResetPasswordPage as default,
   generateMetadata,
-} from "@/_pages/reset-password"
+} from "@/_pages/account/reset-password"

@@ -16,6 +16,15 @@ export const routes = {
   customer: (id: string) => `/customers/${id}` as const,
   jobs: "/jobs",
   job: (id: string) => `/jobs/${id}` as const,
+  quotes: "/quotes",
+  newQuote: "/quotes/new",
+  quote: (id: string) => `/quotes/${id}` as const,
+  editQuote: (id: string) => `/quotes/${id}/edit` as const,
+  invoices: "/invoices",
+  newInvoice: "/invoices/new",
+  invoice: (id: string) => `/invoices/${id}` as const,
+  editInvoice: (id: string) => `/invoices/${id}/edit` as const,
+  payments: "/payments",
 
   admin: "/admin",
   businesses: "/admin/businesses",
@@ -30,7 +39,9 @@ const publicPaths: string[] = [
   routes.resetPassword,
 ]
 
-export const isPublicPath = (path: string) => publicPaths.includes(path)
+/** Links that a business sends to its customers start with /p/. */
+export const isPublicPath = (path: string) =>
+  publicPaths.includes(path) || path.startsWith("/p/")
 
 /** Carries the address of the page, so an ended session can come back to it. */
 export const pathHeader = "x-serdeo-path"

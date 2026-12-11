@@ -66,7 +66,8 @@
     "technicianNote": "Note from the technician",
     "history": "History",
     "office": "Office",
-    "reason": "Reason: {reason}"
+    "reason": "Reason: {reason}",
+    "invoice": "Invoice"
   },
   "source": {
     "manual": "Dashboard",

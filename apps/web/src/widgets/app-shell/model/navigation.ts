@@ -1,6 +1,9 @@
 import { type Permission } from "@serdeo/access/permissions"
 import {
   CalendarIcon,
+  InvoiceIcon,
+  PaymentIcon,
+  QuoteIcon,
   CustomersIcon,
   BusinessIcon,
   HomeIcon,
@@ -48,6 +51,24 @@ export const navigation = [
     icon: CustomersIcon,
     permission: "customer.view",
     tab: true,
+  },
+  {
+    id: "quotes",
+    href: routes.quotes,
+    icon: QuoteIcon,
+    permission: "quote.view",
+  },
+  {
+    id: "invoices",
+    href: routes.invoices,
+    icon: InvoiceIcon,
+    permission: "invoice.view",
+  },
+  {
+    id: "payments",
+    href: routes.payments,
+    icon: PaymentIcon,
+    permission: "payment.view",
   },
   {
     id: "overview",

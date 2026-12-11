@@ -87,14 +87,14 @@ apps/web/
 │  │  ├─ navigation/                 One menu list. Each item has its permission
 │  │  └─ styles/globals.css
 │  ├─ _pages/
-│  │  ├─ auth/                       sign-in, sign-up, verify, reset-password
+│  │  ├─ account/                    sign-in, sign-up, verify, reset-password
 │  │  ├─ business/                   onboarding, dashboard, calendar, jobs, job, customers,
 │  │  │                              customer, customer-import, leads, quotes, quote, invoices,
 │  │  │                              invoice, payments, services, team, inbox, ai-assistant,
 │  │  │                              marketing, reports, settings, help
 │  │  ├─ admin/                      overview, businesses, business, subscriptions, billing,
 │  │  │                              usage, integrations, marketing, support, health, settings
-│  │  └─ public/                     quote, pay
+│  │  └─ public/                     customer-document (quote or invoice behind a link)
 │  ├─ widgets/
 │  │  ├─ app-shell/                  Sidebar, header, account banners
 │  │  ├─ command-menu/               Ctrl K

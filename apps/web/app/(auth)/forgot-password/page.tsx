@@ -1,4 +1,4 @@
 export {
   ForgotPasswordPage as default,
   generateMetadata,
-} from "@/_pages/forgot-password"
+} from "@/_pages/account/forgot-password"

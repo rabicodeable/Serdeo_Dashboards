@@ -4,6 +4,11 @@ import { sources } from "@serdeo/contracts/source"
 import { type Localized } from "@serdeo/contracts/fields"
 import { type Calendar, type Worker } from "@serdeo/domain/availability"
 
+import {
+  addSampleBilling,
+  type StoredInvoice,
+  type StoredQuote,
+} from "./billing"
 import { dayFromToday, momentOn } from "./dates"
 
 /* Sample data of one business. All people and figures are invented. */
@@ -372,11 +377,20 @@ function createJob(row: Row, index: number): StoredJob {
 
 export type Workspace = ReturnType<typeof createWorkspace>
 
-export function createWorkspace(empty = false) {
+export function createWorkspace({ name = "", empty = false } = {}) {
   const jobs = empty ? [] : [...past.toReversed(), ...today].map(createJob)
 
-  return {
+  const workspace = {
     jobs,
+    quotes: [] as StoredQuote[],
+    invoices: [] as StoredInvoice[],
+    business: {
+      name,
+      address: "2200 E Cesar Chavez St, Austin, 78702",
+      phone: "+1 512 555 0100",
+      taxNumber: "74-5550199",
+    },
+    billing: { taxRate, quoteDays: 30, invoiceDays: 14 },
     services: empty ? [] : services,
     technicians: empty ? [] : technicians,
     customers: empty ? [] : structuredClone(customers),
@@ -401,4 +415,6 @@ export function createWorkspace(empty = false) {
       return now.getHours() * 60 + now.getMinutes() + 10
     },
   }
+  if (!empty) addSampleBilling(workspace)
+  return workspace
 }

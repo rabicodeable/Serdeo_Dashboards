@@ -64,13 +64,19 @@ export function startSession(account: Account) {
     account,
     permissions: roles[account.role],
     business: account.business ? { readOnly: account.readOnly ?? false } : null,
-    workspace: createWorkspace(account.empty),
+    workspace: createWorkspace({
+      name: account.business ?? "",
+      empty: account.empty,
+    }),
     platform: createPlatform(),
   })
   const oldest = sessions.keys().next().value
   if (sessions.size > limit && oldest) sessions.delete(oldest)
   return token
 }
+
+export const allWorkspaces = () =>
+  [...sessions.values()].map(({ workspace }) => workspace)
 
 export const findSession = (token?: string) =>
   token ? sessions.get(token) : undefined

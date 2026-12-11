@@ -1,4 +1,5 @@
 import auth from "./auth.json"
+import billing from "./billing.json"
 import calendar from "./calendar.json"
 import common from "./common.json"
 import customers from "./customers.json"
@@ -11,6 +12,7 @@ import validation from "./validation.json"
 
 export default {
   auth,
+  billing,
   calendar,
   common,
   customers,

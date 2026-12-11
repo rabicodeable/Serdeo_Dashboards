@@ -1,3 +1,19 @@
 @import "@serdeo/ui/theme.css";
 
 @source "../../";
+
+/* Printing a quote or invoice prints the paper only, not the app around it. */
+@media print {
+  body:has([data-paper]) {
+    visibility: hidden;
+    background: white;
+  }
+
+  [data-paper] {
+    visibility: visible;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+}

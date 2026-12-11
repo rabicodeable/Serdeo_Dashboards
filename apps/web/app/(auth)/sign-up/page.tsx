@@ -1,1 +1,4 @@
-export { SignUpPage as default, generateMetadata } from "@/_pages/sign-up"
+export {
+  SignUpPage as default,
+  generateMetadata,
+} from "@/_pages/account/sign-up"

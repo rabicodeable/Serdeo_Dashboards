@@ -11,6 +11,9 @@
     "overview": "نظرة عامة",
     "businesses": "الشركات",
     "calendar": "التقويم",
-    "customers": "العملاء"
+    "customers": "العملاء",
+    "quotes": "عروض الأسعار",
+    "invoices": "الفواتير",
+    "payments": "المدفوعات"
   }
 }

@@ -180,7 +180,7 @@ function HeaderCell<Row>({
             onSort({ by: column.id, desc: active ? !active.desc : false })
           }
           className={cn(
-            "inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+            "inline-flex items-center gap-1 rounded align-middle outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
             // The arrow goes first, so the words line up with the numbers below
             column.align === "end" && "flex-row-reverse",
           )}

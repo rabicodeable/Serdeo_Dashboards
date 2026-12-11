@@ -1,0 +1,331 @@
+{
+  "search": "Search number or customer",
+  "columns": {
+    "quote": "Quote",
+    "invoice": "Invoice",
+    "customer": "Customer",
+    "created": "Created",
+    "validUntil": "Valid until",
+    "issued": "Issued",
+    "due": "Due",
+    "date": "Date",
+    "method": "Method",
+    "status": "Status",
+    "total": "Total",
+    "balance": "Balance",
+    "amount": "Amount"
+  },
+  "quotes": {
+    "title": "Quotes",
+    "new": "New quote",
+    "empty": "No quotes yet",
+    "emptyHelp": "Write a quote and send it. The customer approves it from a link, with a deposit if you want.",
+    "depositDue": "Deposit not paid",
+    "count": "{count, plural, one {# quote} other {# quotes}}",
+    "figures": {
+      "waiting": "Waiting for customer",
+      "changes": "Changes asked",
+      "approved": "Approved",
+      "expired": "Expired"
+    },
+    "views": {
+      "label": "Quote views",
+      "all": "All",
+      "open": "Open",
+      "approved": "Approved",
+      "draft": "Drafts"
+    }
+  },
+  "invoices": {
+    "title": "Invoices",
+    "new": "New invoice",
+    "empty": "No invoices yet",
+    "emptyHelp": "Approve a finished job and its invoice is made for you, or write one yourself.",
+    "count": "{count, plural, one {# invoice} other {# invoices}}",
+    "figures": {
+      "unpaid": "Not paid yet",
+      "overdue": "Overdue",
+      "issued": "Issued in 30 days",
+      "draft": "Drafts"
+    },
+    "views": {
+      "label": "Invoice views",
+      "all": "All",
+      "unpaid": "Unpaid",
+      "overdue": "Overdue",
+      "draft": "Drafts"
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "text": "Money goes straight to your own account",
+    "search": "Search customer, invoice or reference",
+    "empty": "No payments yet",
+    "emptyHelp": "Payments by card arrive here by themselves. Record cash and transfers on the invoice.",
+    "count": "{count, plural, one {# payment} other {# payments}}",
+    "returned": "{amount} returned",
+    "figures": {
+      "received": "Received in 30 days",
+      "card": "By card",
+      "manual": "Cash and transfers",
+      "failed": "Failed"
+    },
+    "views": {
+      "label": "Payment views",
+      "all": "All",
+      "received": "Received",
+      "refunded": "Refunded",
+      "failed": "Failed"
+    }
+  },
+  "quoteStatus": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "viewed": "Seen",
+    "changes": "Changes asked",
+    "approved": "Approved",
+    "declined": "Declined",
+    "expired": "Expired"
+  },
+  "invoiceStatus": {
+    "draft": "Draft",
+    "unpaid": "Unpaid",
+    "partial": "Partly paid",
+    "overdue": "Overdue",
+    "paid": "Paid",
+    "void": "Void"
+  },
+  "paymentStatus": {
+    "received": "Received",
+    "refunded": "Refunded",
+    "failed": "Failed"
+  },
+  "method": {
+    "card": "Card",
+    "cash": "Cash",
+    "bank": "Bank transfer",
+    "cheque": "Cheque"
+  },
+  "paper": {
+    "quote": "Quote",
+    "invoice": "Invoice",
+    "draft": "Draft",
+    "version": "Version {version, number}",
+    "taxNumber": "Tax number {number}",
+    "preparedFor": "Prepared for",
+    "billedTo": "Billed to",
+    "created": "Date",
+    "validUntil": "Valid until",
+    "issued": "Issued",
+    "due": "Due",
+    "item": "Item",
+    "quantity": "Quantity",
+    "price": "Price",
+    "amount": "Amount",
+    "add": "Add this to my order",
+    "optional": "Optional, not included",
+    "optionalChosen": "Optional, included",
+    "subtotal": "Subtotal",
+    "discount": "Discount {rate}",
+    "tax": "Tax {rate}",
+    "total": "Total",
+    "deposit": "Deposit to confirm {rate}",
+    "paid": "Paid",
+    "balance": "Balance due"
+  },
+  "form": {
+    "new": { "quotes": "New quote", "invoices": "New invoice" },
+    "edit": { "quotes": "Edit quote", "invoices": "Edit invoice" },
+    "save": "Save draft",
+    "saved": "Draft saved",
+    "customer": "Customer",
+    "customerLabel": "Who is it for?",
+    "customerPlaceholder": "Search by name",
+    "items": "Items",
+    "item": "Item",
+    "quantity": "Quantity",
+    "price": "Price",
+    "optional": "The customer may leave this out",
+    "remove": "Remove item",
+    "addItem": "Add item",
+    "addService": "Add a service",
+    "noteTitle": "Notes and terms",
+    "note": "Text for the customer",
+    "noteHelp": "Printed below the total.",
+    "totals": "Total",
+    "discount": "Discount",
+    "deposit": "Deposit to confirm",
+    "depositHelp": "The customer pays this after approving. Use 0 for no deposit.",
+    "quoteDays": "Valid for (days)",
+    "invoiceDays": "To be paid within (days)"
+  },
+  "quote": {
+    "details": "Details",
+    "share": "Customer link and PDF",
+    "signedBy": "Approved by",
+    "deposit": "Deposit",
+    "received": "Received",
+    "waiting": "Not paid yet",
+    "changes": "The customer asked for a change",
+    "expired": "This quote has expired",
+    "expiredHelp": "The customer can still see it but cannot approve it. Change it to send a new version.",
+    "depositDue": "Waiting for the deposit",
+    "depositDueHelp": "The quote stays approved. The customer can pay from the same link."
+  },
+  "invoice": {
+    "draft": "Draft invoice",
+    "payments": "Payments",
+    "noPayments": "No payments yet.",
+    "job": "Job",
+    "void": "This invoice is void",
+    "overdue": "This invoice is overdue",
+    "overdueHelp": "It was due on {date}. Send a reminder or call the customer."
+  },
+  "payment": {
+    "balance": "{amount} is still to be paid.",
+    "amount": "Amount",
+    "method": "How was it paid?",
+    "date": "Date received",
+    "reference": "Reference",
+    "referenceHelp": "For example a receipt or transfer number."
+  },
+  "refund": { "payment": "Which payment?", "reason": "Why is it returned?" },
+  "steps": {
+    "edit": { "action": "Edit", "title": "", "text": "", "done": "" },
+    "revise": { "action": "Change quote", "title": "", "text": "", "done": "" },
+    "send": {
+      "action": "Send quote",
+      "title": "Send {number}?",
+      "text": "{customer} gets a link on WhatsApp to read and approve it.",
+      "done": "{number} is sent"
+    },
+    "resend": {
+      "action": "Send again",
+      "title": "",
+      "text": "",
+      "done": "{number} is sent again"
+    },
+    "approve": {
+      "action": "Record approval",
+      "title": "Record the approval of {number}?",
+      "text": "Use this when {customer} agreed by phone or in person.",
+      "done": "{number} is approved",
+      "reason": "Who approved it, and how?"
+    },
+    "decline": {
+      "action": "Mark as declined",
+      "title": "Mark {number} as declined?",
+      "text": "{customer} can no longer approve it from the link.",
+      "done": "{number} is declined"
+    },
+    "copy": {
+      "action": "Copy",
+      "title": "",
+      "text": "",
+      "done": "A copy is ready as a draft"
+    },
+    "invoice": {
+      "action": "Create invoice",
+      "title": "",
+      "text": "",
+      "done": "The draft invoice is ready"
+    },
+    "deposit": {
+      "action": "Record deposit",
+      "title": "Record the deposit for {number}?",
+      "text": "Use this when {customer} paid the deposit in cash or by transfer.",
+      "done": "The deposit is recorded"
+    },
+    "issue": {
+      "action": "Issue and send",
+      "title": "Issue this invoice?",
+      "text": "It gets the next number and can no longer be changed. {customer} gets the payment link on WhatsApp.",
+      "done": "The invoice is issued and sent"
+    },
+    "remind": {
+      "action": "Send reminder",
+      "title": "",
+      "text": "",
+      "done": "Reminder sent to {customer}"
+    },
+    "payment": {
+      "action": "Record payment",
+      "title": "Record a payment",
+      "text": "",
+      "done": "The payment is recorded"
+    },
+    "refund": {
+      "action": "Record refund",
+      "title": "Record a refund",
+      "text": "Return card payments in Stripe or Tap first. Then record it here, so your figures stay right.",
+      "done": "The refund is recorded"
+    },
+    "void": {
+      "action": "Void invoice",
+      "title": "Void {number}?",
+      "text": "The number stays in your records and the payment link stops working. You can then make a corrected invoice.",
+      "done": "{number} is void",
+      "reason": "Why is it void?"
+    },
+    "correct": {
+      "action": "Make corrected invoice",
+      "title": "",
+      "text": "",
+      "done": "The corrected draft is ready"
+    },
+    "delete": {
+      "action": "Delete draft",
+      "title": "Delete this draft?",
+      "text": "It cannot be brought back.",
+      "done": "The draft is deleted"
+    }
+  },
+  "public": {
+    "title": "Your document",
+    "quoteHeading": "Your quote from {business}",
+    "invoiceHeading": "Your invoice from {business}",
+    "secure": "You pay on a secure payment page.",
+    "pay": "Pay {amount}",
+    "payDeposit": "Pay deposit {amount}",
+    "answer": "Your answer",
+    "name": "Your full name",
+    "nameHelp": "Your name works as your signature.",
+    "accept": "I accept the price and the terms",
+    "approve": "Approve quote",
+    "askChanges": "Ask for changes",
+    "askChangesText": "The business gets your message and sends you a new version.",
+    "askChangesLabel": "What should change?",
+    "askChangesSend": "Send message",
+    "decline": "No, thank you",
+    "declineTitle": "Decline this quote?",
+    "declineText": "The business will know that you do not want to go ahead.",
+    "approved": {
+      "title": "Thank you, the quote is approved",
+      "text": "The business will contact you to plan the work. Questions? Call {phone}."
+    },
+    "changes": {
+      "title": "Your message was sent",
+      "text": "You will get a new version soon. Questions? Call {phone}."
+    },
+    "declined": {
+      "title": "This quote was declined",
+      "text": "Changed your mind? Call {phone}."
+    },
+    "expired": {
+      "title": "This quote has expired",
+      "text": "Call {phone} to get a new one."
+    },
+    "paid": {
+      "title": "This invoice is paid. Thank you",
+      "text": "Questions? Call {phone}."
+    },
+    "void": {
+      "title": "This invoice was cancelled",
+      "text": "You do not need to pay. Questions? Call {phone}."
+    },
+    "failed": {
+      "title": "The payment did not go through",
+      "text": "No money was taken. Try again, or use another card."
+    }
+  }
+}

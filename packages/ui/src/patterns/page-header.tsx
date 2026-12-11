@@ -38,7 +38,7 @@ export const PageHeader = ({
 
 /** The main action of a list on phones: above the tab bar, near the thumb. */
 export const FloatingAction = ({ children }: { children: ReactNode }) => (
-  <div className="fixed end-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 md:hidden [&_button]:h-13 [&_button]:rounded-2xl [&_button]:px-5 [&_button]:text-base [&_button]:shadow-lg [&_button]:shadow-primary/30">
+  <div className="fixed end-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 md:hidden [&_:is(a,button)]:h-13 [&_:is(a,button)]:rounded-2xl [&_:is(a,button)]:px-5 [&_:is(a,button)]:text-base [&_:is(a,button)]:shadow-lg [&_:is(a,button)]:shadow-primary/30">
     {children}
   </div>
 )

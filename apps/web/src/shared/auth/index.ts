@@ -1,1 +1,6 @@
-export { SessionProvider, useCan, useSession } from "./session-provider"
+export {
+  SessionProvider,
+  useCan,
+  useSession,
+  useTimeZone,
+} from "./session-provider"

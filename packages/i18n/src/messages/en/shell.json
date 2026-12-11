@@ -11,6 +11,9 @@
     "overview": "Overview",
     "businesses": "Businesses",
     "calendar": "Calendar",
-    "customers": "Customers"
+    "customers": "Customers",
+    "quotes": "Quotes",
+    "invoices": "Invoices",
+    "payments": "Payments"
   }
 }

@@ -19,5 +19,5 @@ export function useNavigation() {
       active: isActive(item.href, path),
     }))
 
-  return { items, tabs: items.filter(({ tab }) => tab).slice(0, 4) }
+  return { items, tabs: items.filter((item) => "tab" in item).slice(0, 4) }
 }

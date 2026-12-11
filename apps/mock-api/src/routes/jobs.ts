@@ -11,6 +11,7 @@ import { Hono, type Context } from "hono"
 import { randomUUID } from "node:crypto"
 import { type z } from "zod"
 
+import { invoiceForJob } from "../data/billing"
 import { addDays } from "../data/dates"
 import { toJob, toJobDetails } from "../data/job-view"
 import { type StoredJob, type Workspace } from "../data/workspace"
@@ -184,6 +185,7 @@ export const jobRoutes = new Hono<Env>()
     const job = readJob(c)
     requireStatus(job, "review")
     job.status = "completed"
+    invoiceForJob(c.get("session").workspace, job)
     record(c, job, "link-sent")
     return answer(c, job)
   })

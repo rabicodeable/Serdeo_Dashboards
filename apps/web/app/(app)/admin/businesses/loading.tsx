@@ -1,1 +1,1 @@
-export { BusinessesLoading as default } from "@/_pages/admin-businesses"
+export { BusinessesLoading as default } from "@/_pages/admin/businesses"

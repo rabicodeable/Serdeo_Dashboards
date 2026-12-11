@@ -49,6 +49,9 @@ export function toJobDetails(
 ): JobDetails {
   const { id, name, phone } = find(workspace.customers, stored.customerId)
   const tax = taxOn(stored.price, taxRate)
+  const invoice = workspace.invoices.find(
+    ({ jobId, state }) => jobId === stored.id && state === "issued",
+  )
   const { address, notes, source, technicianNote, checklist, photos } = stored
 
   return {
@@ -63,6 +66,7 @@ export function toJobDetails(
     customer: { id, name, phone },
     tax,
     total: stored.price + tax,
+    invoice: invoice ? { id: invoice.id, number: invoice.number } : null,
     events: stored.events.toReversed(),
   }
 }

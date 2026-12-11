@@ -1,5 +1,10 @@
 export { formatDate } from "./date"
 export { addDays, weekOf } from "./days"
-export { formatMoney } from "./money"
-export { formatChange, formatCountry, formatNumber } from "./number"
+export { currencyDecimals, formatMoney } from "./money"
+export {
+  formatChange,
+  formatCountry,
+  formatNumber,
+  formatPercent,
+} from "./number"
 export { formatMoment, formatTime, todayIn } from "./time"

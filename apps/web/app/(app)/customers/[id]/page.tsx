@@ -1,1 +1,4 @@
-export { CustomerPage as default, generateMetadata } from "@/_pages/customer"
+export {
+  CustomerPage as default,
+  generateMetadata,
+} from "@/_pages/business/customer"

@@ -1,1 +1,1 @@
-export { generateMetadata, JobPage as default } from "@/_pages/job"
+export { generateMetadata, JobPage as default } from "@/_pages/business/job"

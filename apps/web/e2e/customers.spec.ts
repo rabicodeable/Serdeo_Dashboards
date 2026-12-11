@@ -59,7 +59,10 @@ test("customers who owe money are easy to find", async ({ page }) => {
   await owing.click()
   await expect(page).toHaveURL(/view=owing/)
   await expect(
-    page.locator("main").getByText("Olivia Bennett").filter({ visible: true }),
+    page
+      .locator("main")
+      .getByText("Greenway Offices LLC")
+      .filter({ visible: true }),
   ).toHaveCount(0)
   await expect(page.locator("main").locator(rows)).toHaveCount(count)
 })

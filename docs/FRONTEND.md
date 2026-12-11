@@ -158,7 +158,7 @@ Rules:
 | Empty | Replaces the whole table. Says what to do next, with one main action |
 | Confirmation | Only for serious actions. Names the item and the result. Dangerous: focus starts on the safe button. Deleting an account: type its name |
 | Undo | Better than a confirmation when the action can be reversed |
-| Toasts | Top corner, newest first, at most 3. Success closes after 5 seconds. Errors and toasts with a button stay |
+| Toasts | Top on phones, bottom corner on larger screens so they never cover the page buttons. Newest first, at most 3. Success closes after 5 seconds. Errors and toasts with a button stay |
 | Forms | Error under the field, saying how to fix it. Focus goes to the first error. Typed text is never lost |
 | Details page | Title, status and main action at the top. Progress, then tabs, then facts at the side |
 | Phone | Tables become cards. Main touch targets are 44 px, small ones at least 36 px |

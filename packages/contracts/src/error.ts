@@ -1,11 +1,13 @@
 import { z } from "zod"
 
 export const errorCodes = [
+  "amount-too-high",
   "code-wrong",
   "conflict",
   "email-taken",
   "expired",
   "forbidden",
+  "has-payments",
   "invalid",
   "invalid-credentials",
   "not-found",

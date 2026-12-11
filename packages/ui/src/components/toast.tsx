@@ -61,7 +61,7 @@ function ToastList() {
     <ToastPrimitive.Root
       key={item.id}
       toast={item}
-      swipeDirection={["up", "right", "left"]}
+      swipeDirection={["up", "down", "right", "left"]}
       className={cn(
         "flex items-start gap-3 rounded-xl border bg-popover p-3.5 shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         "transition duration-200 data-ending-style:-translate-y-2 data-ending-style:opacity-0 data-limited:hidden data-starting-style:-translate-y-4 data-starting-style:opacity-0",
@@ -87,7 +87,7 @@ export function Toaster() {
   return (
     <ToastPrimitive.Provider toastManager={manager} limit={3}>
       <ToastPrimitive.Portal>
-        <ToastPrimitive.Viewport className="fixed inset-x-4 top-[max(1rem,env(safe-area-inset-top))] z-60 flex flex-col gap-2.5 outline-none sm:start-auto sm:w-92">
+        <ToastPrimitive.Viewport className="fixed inset-x-4 top-[max(1rem,env(safe-area-inset-top))] z-60 flex flex-col gap-2.5 outline-none sm:start-auto sm:top-auto sm:bottom-6 sm:w-92">
           <ToastList />
         </ToastPrimitive.Viewport>
       </ToastPrimitive.Portal>

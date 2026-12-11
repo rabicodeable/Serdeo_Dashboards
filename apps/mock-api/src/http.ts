@@ -9,11 +9,13 @@ import { findSession, type SignedIn } from "./sessions"
 export type Env = { Variables: { session: SignedIn } }
 
 const statuses = {
+  "amount-too-high": 422,
   "code-wrong": 422,
   conflict: 409,
   "email-taken": 409,
   expired: 410,
   forbidden: 403,
+  "has-payments": 409,
   invalid: 422,
   "invalid-credentials": 401,
   "not-found": 404,

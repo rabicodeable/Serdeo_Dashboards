@@ -1,10 +1,11 @@
 import { type Dashboard } from "@serdeo/contracts/dashboard"
-import { taxOn } from "@serdeo/domain/tax"
 import { Hono } from "hono"
 
+import { balanceOf } from "../data/billing"
+import { toPayments } from "../data/billing-view"
 import { dayFromToday } from "../data/dates"
 import { toJob } from "../data/job-view"
-import { currency, taxRate } from "../data/workspace"
+import { currency } from "../data/workspace"
 import { allow, type Env } from "../http"
 
 export const dashboardRoutes = new Hono<Env>().get(
@@ -13,17 +14,22 @@ export const dashboardRoutes = new Hono<Env>().get(
   (c) => {
     const { workspace } = c.get("session")
     const { jobs } = workspace
-    const withTax = (amount: number) => amount + taxOn(amount, taxRate)
-    const sum = (rows: typeof jobs) =>
-      rows.reduce((total, { price }) => total + withTax(price), 0)
+    // Money comes from invoices and payments, never from the price of a job
+    const payments = toPayments(workspace).filter(
+      ({ status }) => status !== "failed",
+    )
+    const income = (test: (date: string) => boolean) =>
+      payments
+        .filter(({ date }) => test(date))
+        .reduce((sum, { amount, refunded }) => sum + amount - refunded, 0)
+    const unpaid = workspace.invoices
+      .map((invoice) => balanceOf(workspace, invoice))
+      .filter((balance) => balance > 0)
 
     const between = (from: number, to: number) =>
       jobs.filter(
         ({ date }) => date > dayFromToday(from) && date <= dayFromToday(to),
       )
-    const paid = (rows: typeof jobs) =>
-      rows.filter(({ status }) => status === "closed")
-    const unpaid = jobs.filter(({ status }) => status === "completed")
     const count = (status: string) =>
       jobs.filter((job) => job.status === status).length
 
@@ -31,12 +37,17 @@ export const dashboardRoutes = new Hono<Env>().get(
       currency,
       income: Array.from({ length: 30 }, (_, index) => {
         const date = dayFromToday(index - 29)
-        return { date, amount: sum(paid(jobs).filter((j) => j.date === date)) }
+        return { date, amount: income((day) => day === date) }
       }),
-      incomeBefore: sum(paid(between(-60, -30))),
+      incomeBefore: income(
+        (day) => day > dayFromToday(-60) && day <= dayFromToday(-30),
+      ),
       jobsThisMonth: between(-30, 0).length,
       jobsMonthBefore: between(-60, -30).length,
-      unpaid: { count: unpaid.length, amount: sum(unpaid) },
+      unpaid: {
+        count: unpaid.length,
+        amount: unpaid.reduce((sum, balance) => sum + balance, 0),
+      },
       toCheck: count("review"),
       toConfirm: count("awaiting"),
       today: jobs

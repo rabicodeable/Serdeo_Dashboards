@@ -1,7 +1,7 @@
 import { type Customer } from "@serdeo/contracts/customer"
-import { taxOn } from "@serdeo/domain/tax"
 
-import { currency, taxRate, type Workspace } from "./workspace"
+import { balanceOf, paidOn } from "./billing"
+import { currency, type Workspace } from "./workspace"
 
 /** A customer with the figures counted from their jobs. */
 export function toCustomer(
@@ -12,16 +12,18 @@ export function toCustomer(
     ({ customerId, status }) =>
       customerId === stored.id && status !== "cancelled",
   )
-  const sum = (status: string) =>
-    jobs
-      .filter((job) => job.status === status)
-      .reduce((total, { price }) => total + price + taxOn(price, taxRate), 0)
+  const invoices = workspace.invoices.filter(
+    ({ customerId }) => customerId === stored.id,
+  )
 
   return {
     ...stored,
     currency,
     jobs: jobs.length,
-    paid: sum("closed"),
-    owed: sum("completed"),
+    paid: invoices.reduce((sum, invoice) => sum + paidOn(invoice), 0),
+    owed: invoices.reduce(
+      (sum, invoice) => sum + balanceOf(workspace, invoice),
+      0,
+    ),
   }
 }

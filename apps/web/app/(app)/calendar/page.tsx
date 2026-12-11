@@ -1,1 +1,4 @@
-export { CalendarPage as default, generateMetadata } from "@/_pages/calendar"
+export {
+  CalendarPage as default,
+  generateMetadata,
+} from "@/_pages/business/calendar"
