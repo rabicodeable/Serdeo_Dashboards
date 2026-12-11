@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { MenuIcon } from "@serdeo/ui/icons"
+import { useNotificationCounts } from "@/features/read-notifications"
 import { type Icon } from "@serdeo/ui/lib/create-icon"
 import { useNavigation } from "../model/use-navigation"
 import { MoreSheet } from "./more-sheet"
@@ -17,19 +18,25 @@ const TabContent = ({
   icon: Glyph,
   label,
   active,
+  dot = false,
 }: {
   icon: Icon
   label: string
   active: boolean
+  /** Something new behind this tab. */
+  dot?: boolean
 }) => (
   <>
     <span
       className={cn(
-        "grid h-7 w-14 place-items-center rounded-full transition-colors",
+        "relative grid h-7 w-14 place-items-center rounded-full transition-colors",
         active && "bg-accent",
       )}
     >
       <Glyph filled={active} className="size-5.5" />
+      {dot && (
+        <span className="absolute end-3 top-0.5 size-2 rounded-full bg-destructive ring-2 ring-card" />
+      )}
     </span>
     {label}
   </>
@@ -40,6 +47,8 @@ export function TabBar() {
   const t = useTranslations("shell")
   const { items, tabs } = useNavigation()
   const [open, setOpen] = useState(false)
+  const counts = useNotificationCounts()
+  const news = counts.unread + counts.inbox + counts.leads > 0
   // "More" is active on the pages that have no tab of their own
   const onMore = items.some(
     (item) => item.active && !tabs.some(({ id }) => id === item.id),
@@ -74,6 +83,7 @@ export function TabBar() {
               icon={MenuIcon}
               label={t("more")}
               active={open || onMore}
+              dot={news}
             />
           </button>
         </li>

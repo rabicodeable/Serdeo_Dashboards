@@ -7,4 +7,4 @@ export {
   formatNumber,
   formatPercent,
 } from "./number"
-export { formatMoment, formatTime, todayIn } from "./time"
+export { formatAgo, formatMoment, formatTime, todayIn } from "./time"

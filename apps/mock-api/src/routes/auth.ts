@@ -137,7 +137,9 @@ export const authRoutes = new Hono<Env>()
     return c.json({})
   })
   .post("/auth/stop-viewing", allow(), (c) => {
-    c.get("session").viewing = null
+    const session = c.get("session")
+    session.viewing = null
+    session.notifications = null
     return c.json({})
   })
   .post("/auth/sign-out", (c) => {

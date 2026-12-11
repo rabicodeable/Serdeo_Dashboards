@@ -1,3 +1,4 @@
+import { type Notification } from "@serdeo/contracts/notification"
 import { type Feature } from "@serdeo/access/features"
 import { type Permission } from "@serdeo/access/permissions"
 import { roles, type Role } from "@serdeo/access/roles"
@@ -29,6 +30,8 @@ export type SignedIn = {
   viewing: { id: string; name: string; until: number } | null
   operations: Operations
   workspace: Workspace
+  /** Made on first use. */
+  notifications: Notification[] | null
   platform: Platform
 }
 
@@ -71,6 +74,7 @@ export function startSession(account: Account) {
   const session: SignedIn = {
     account,
     viewing: null,
+    notifications: null,
     platform,
     operations: createOperations(platform.businesses),
     workspace: createWorkspace({
@@ -119,6 +123,7 @@ export function startViewing(
 ) {
   const minutes = session.operations.rules.viewMinutes
   session.workspace = createWorkspace({ name: business.name })
+  session.notifications = null
   session.viewing = { ...business, until: Date.now() + minutes * 60_000 }
 }
 

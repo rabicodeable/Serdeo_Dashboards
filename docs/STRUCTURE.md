@@ -94,11 +94,10 @@ apps/web/
 │  │  │  └─ billing/                 quotes, quote, invoices, invoice, edit-document, payments
 │  │  ├─ admin/                      overview, businesses, business, subscriptions, billing,
 │  │  │                              usage, integrations, marketing, support, health, settings
+│  │  ├─ notifications/              The full list, for both roles
 │  │  └─ public/                     customer-document (quote or invoice behind a link)
 │  ├─ widgets/
-│  │  ├─ app-shell/                  Sidebar, header, account banners
-│  │  ├─ command-menu/               Ctrl K
-│  │  ├─ notifications/
+│  │  ├─ app-shell/                  Sidebar, header, account banners, phone tools
 │  │  └─ document-editor/            Quotes and invoices use the same editor
 │  ├─ features/                      Actions used on more than one page
 │  │  ├─ book-job/
@@ -110,7 +109,9 @@ apps/web/
 │  │  ├─ export-list/
 │  │  ├─ suspend-business/
 │  │  ├─ view-as-owner/
-│  │  └─ switch-language/
+│  │  ├─ switch-language/
+│  │  ├─ read-notifications/         Bell, unread counts
+│  │  └─ search-everything/          Search menu, Ctrl K
 │  ├─ entities/                      Business objects: data, status badge, small display parts
 │  │  ├─ session/
 │  │  ├─ job/

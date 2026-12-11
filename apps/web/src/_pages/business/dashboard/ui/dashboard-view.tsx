@@ -18,6 +18,7 @@ import { StateMessage } from "@serdeo/ui/patterns/state-message"
 import { TrendChart } from "@serdeo/ui/patterns/trend-chart"
 import { CreateJob } from "@/features/create-job"
 import { useCan, useSession } from "@/shared/auth"
+import { PhoneTools } from "@/widgets/app-shell"
 import { useFormat } from "@/shared/format"
 import { routes } from "@/shared/routes"
 import { DashboardSkeleton, LoadError, MoreLink } from "@/shared/ui"
@@ -56,7 +57,12 @@ function LoadedDashboard({ data }: { data: Dashboard }) {
       <PageHeader
         title={t("hello", { name: user.name.split(" ")[0] ?? "" })}
         description={format.date(format.today(), { dateStyle: "full" })}
-        actions={can("job.manage") && <CreateJob />}
+        actions={
+          <>
+            <PhoneTools />
+            {can("job.manage") && <CreateJob />}
+          </>
+        }
       />
 
       <Checklist items={data.checklist} />

@@ -98,6 +98,8 @@ When managers are added: they can launch campaigns, with an owner-only setting.
 | D-74 | After sign-up the owner goes through 4 set-up steps (business, services, hours, areas). Only the first is required; each step is saved by itself, and a checklist on Home stays until all 7 items are done | ONB-04: steps can be skipped and resumed |
 | D-75 | Choosing a trade suggests its typical services in English and Arabic. A service that keeps its template name keeps both languages | ONB-03, and Arabic customers see Arabic names |
 | D-76 | Customer import: the API checks every row twice (check, then import) and never trusts the first answer. A phone number without a country code gets the business country code. Same phone means the same customer: skip or update, and an empty cell never wipes saved data. Imported customers never get marketing until they agree | BD-E17, BD-E18, CRM-07, consent rules |
+| D-77 | Notifications carry only a kind, a record ID and a name. The app builds the text and the link itself, never from a link sent by the API. They are checked every 30 seconds | No unsafe links from the server, the text is always in the reader's language, and real-time push can come later without changing the screens |
+| D-78 | The search menu (Ctrl+K or ⌘K) is our own small dialog, with no new library. The API searches only the kinds of record the person may see, and actions show only with permission | One less dependency; rule 1 (the server decides what is found) |
 
 ## Waiting on the client
 

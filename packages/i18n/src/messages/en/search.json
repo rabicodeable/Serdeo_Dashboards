@@ -1,0 +1,26 @@
+{
+  "open": "Search",
+  "title": "Search Serdeo",
+  "placeholder": "Search customers, jobs, invoices or pages",
+  "results": "Results",
+  "close": "Esc",
+  "nothing": "Nothing found for \"{text}\". Try a name, a phone number or a number like J-0580.",
+  "found": "{count, plural, one {# result} other {# results}}",
+  "keys": "↑ ↓ to move · Enter to open · Esc to close",
+  "groups": {
+    "customer": "Customers",
+    "job": "Jobs",
+    "quote": "Quotes",
+    "invoice": "Invoices",
+    "lead": "Enquiries",
+    "business": "Businesses",
+    "ticket": "Questions",
+    "pages": "Pages",
+    "actions": "Actions"
+  },
+  "actions": {
+    "quote": "New quote",
+    "invoice": "New invoice",
+    "import": "Import customers"
+  }
+}

@@ -4,7 +4,9 @@ import { useTranslations } from "next-intl"
 import { type ReactNode } from "react"
 
 import { LockIcon } from "@serdeo/ui/icons"
+import { CommandMenu } from "@/features/search-everything"
 import { useSession } from "@/shared/auth"
+import { useNavigation } from "../model/use-navigation"
 import { Sidebar } from "./sidebar"
 import { TabBar } from "./tab-bar"
 import { ViewingBar } from "./viewing-bar"
@@ -13,6 +15,7 @@ import { ViewingBar } from "./viewing-bar"
 export function AppShell({ children }: { children: ReactNode }) {
   const t = useTranslations("shell")
   const { business, viewing } = useSession()
+  const { items } = useNavigation()
 
   return (
     <>
@@ -40,6 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
       <TabBar />
+      <CommandMenu pages={items} />
     </>
   )
 }

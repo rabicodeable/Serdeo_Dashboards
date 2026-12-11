@@ -1,0 +1,28 @@
+{
+  "title": "Notifications",
+  "readAll": "Mark all as read",
+  "all": "See all notifications",
+  "unread": "Unread",
+  "unreadCount": "{count, plural, one {# unread} other {# unread}}",
+  "caughtUp": "You're all caught up",
+  "empty": "No notifications yet",
+  "emptyHelp": "New bookings, payments and messages show up here.",
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier"
+  },
+  "kinds": {
+    "booking": "New booking from {subject}",
+    "job-done": "{subject} is finished. Check the photos and approve it",
+    "quote-approved": "Quote {subject} was approved",
+    "payment": "{subject} paid {amount}",
+    "payment-failed": "A payment from {subject} did not go through",
+    "message": "New WhatsApp message from {subject}",
+    "lead": "New enquiry from {subject}",
+    "review": "{subject} left a review",
+    "business-joined": "{subject} signed up",
+    "ticket": "New question from {subject}",
+    "billing-failed": "The subscription payment of {subject} failed"
+  }
+}

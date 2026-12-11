@@ -1,0 +1,28 @@
+{
+  "title": "الإشعارات",
+  "readAll": "تعليم الكل كمقروء",
+  "all": "عرض كل الإشعارات",
+  "unread": "غير مقروء",
+  "unreadCount": "{count, plural, zero {لا شيء غير مقروء} one {إشعار واحد غير مقروء} two {إشعاران غير مقروءين} few {# إشعارات غير مقروءة} many {# إشعارًا غير مقروء} other {# إشعار غير مقروء}}",
+  "caughtUp": "لا يوجد جديد",
+  "empty": "لا توجد إشعارات بعد",
+  "emptyHelp": "تظهر هنا الحجوزات والمدفوعات والرسائل الجديدة.",
+  "groups": {
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "earlier": "سابقًا"
+  },
+  "kinds": {
+    "booking": "حجز جديد من {subject}",
+    "job-done": "انتهى العمل {subject}. راجع الصور ووافق عليه",
+    "quote-approved": "تمت الموافقة على عرض السعر {subject}",
+    "payment": "دفع {subject} مبلغ {amount}",
+    "payment-failed": "لم تنجح دفعة من {subject}",
+    "message": "رسالة واتساب جديدة من {subject}",
+    "lead": "استفسار جديد من {subject}",
+    "review": "أضاف {subject} تقييمًا",
+    "business-joined": "سجّل {subject}",
+    "ticket": "سؤال جديد من {subject}",
+    "billing-failed": "فشلت دفعة اشتراك {subject}"
+  }
+}

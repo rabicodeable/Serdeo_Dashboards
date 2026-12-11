@@ -35,6 +35,7 @@ export const routes = {
   reviews: "/marketing/reviews",
   reports: "/reports",
   help: "/help",
+  notifications: "/notifications",
   question: (id: string) => `/help/${id}` as const,
   services: "/services",
   team: "/team",

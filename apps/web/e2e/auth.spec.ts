@@ -69,6 +69,8 @@ test("a new owner signs up, starts empty, and can reset the password", async ({
   await page.goto("/jobs")
   await expect(page.getByText("No jobs yet")).toBeVisible()
 
+  // Leave the app first, so its background checks cannot redirect the next page
+  await page.goto("about:blank")
   await page.context().clearCookies()
   await page.goto("/forgot-password")
   await page.getByLabel("Email").fill(email)

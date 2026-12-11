@@ -4,7 +4,7 @@ Update at the end of every work session. Keep it short.
 
 **Current phase:** Frontend build. F1 to F3 done, F4 and F5 in progress (`FRONTEND.md`, section 11)
 **Last updated:** 2026-12-11
-**Next task:** notifications and the command menu, then the leads board. After that the final check: speed, accessibility, Arabic review, security review
+**Next task:** the leads board. After that the final check: speed, accessibility, Arabic review, security review
 
 ## Phases
 
@@ -24,7 +24,7 @@ Done means: English and Arabic, phone, tablet and computer, loading, empty and e
 | Dashboard | Done | To do |
 |---|---|---|
 | Sign-in | Sign in, sign up, code, forgot and reset password. Google is simulated | Real Google client ID |
-| Business | Home, Calendar, Jobs, Job, New job, Move job, Customers, Customer, Quotes, Invoices, Payments, public quote and payment page, Services, Team, Leads, Settings, Inbox, AI assistant, Marketing, Reports, Help, Set-up steps, Import customers | Notifications, command menu, leads board |
+| Business | Home, Calendar, Jobs, Job, New job, Move job, Customers, Customer, Quotes, Invoices, Payments, public quote and payment page, Services, Team, Leads, Settings, Inbox, AI assistant, Marketing, Reports, Help, Set-up steps, Import customers, Notifications, Search menu | Leads board |
 | Super admin | Overview, Businesses, Business details (plan, trial, credits, notes, view as owner), Subscriptions, Billing (prices, plans, coupons), Usage, Integrations, Marketing, Support and ticket, System health, Settings (rules, team, audit log) | Nothing for this scope |
 
 ## Design approval
@@ -65,3 +65,4 @@ Still sample or simulated: prices, payments, WhatsApp sending, AI replies, expor
 | 2026-12-11 | Services, Team, Leads, Settings, Inbox, AI assistant, Marketing, Reports, Help. Plan features lock pages (`session.features`). Quotes and invoices keep their own tax rate and business details. 260 browser tests |
 | 2026-12-12 | All super-admin pages. View as owner is read-only and audited. 248 browser tests on the changed pages, 9 sample-API tests |
 | 2026-12-12 | Set-up steps after sign-up (trade templates, hours, areas), set-up checklist on Home, customer import from CSV. 274 browser tests on the changed pages, 11 sample-API tests |
+| 2026-12-12 | Notifications (bell, page, unread counts on the menu) and a search menu (Ctrl+K) on every page. 13 sample-API tests |

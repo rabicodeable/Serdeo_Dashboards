@@ -5,6 +5,8 @@ import { useLocale } from "next-intl"
 import { useMemo } from "react"
 
 import {
+  addDays,
+  formatAgo,
   formatChange,
   formatCountry,
   formatDate,
@@ -37,7 +39,12 @@ export function useFormat() {
         formatDate(day, locale, options),
       time: (minutes: number) => formatTime(minutes, locale),
       moment: (moment: string) => formatMoment(moment, locale, timeZone),
+      /** "5 min. ago". Changes with time, so the page and the server may differ by a minute. */
+      ago: (moment: string) => formatAgo(moment, locale, timeZone),
       today: () => todayIn(timeZone),
+      /** The calendar day of a moment, in the time zone of the business. */
+      dayOf: (moment: string) => todayIn(timeZone, new Date(moment)),
+      addDays,
       country: (code: string) => formatCountry(code, locale),
       /** A name the business wrote in both languages. */
       name: (text: Localized) => text[locale] || text.en,

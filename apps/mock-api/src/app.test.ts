@@ -4,6 +4,8 @@ import { invoiceDetails, invoiceList } from "@serdeo/contracts/billing"
 import { settings } from "@serdeo/contracts/settings"
 import { jobDetails, jobList } from "@serdeo/contracts/job"
 import { session } from "@serdeo/contracts/auth"
+import { notifications } from "@serdeo/contracts/notification"
+import { searchResults } from "@serdeo/contracts/search"
 import { describe, expect, it } from "vitest"
 
 import { createApp } from "./app"
@@ -272,5 +274,47 @@ describe("customer import", () => {
       await (await get("/customers?q=nora", cookie)).json(),
     )
     expect(found.items[0]).toMatchObject({ source: "import", marketing: false })
+  })
+})
+
+describe("notifications and search", () => {
+  const list = async (cookie: string) =>
+    notifications.parse(await (await get("/notifications", cookie)).json())
+
+  it("keeps read notifications read, for this sign-in only", async () => {
+    const cookie = await signIn()
+    const first = await list(cookie)
+    expect(first.unread).toBe(4)
+    const [one] = first.items
+    await post("/notifications/read", { ids: [one?.id] }, cookie)
+    expect((await list(cookie)).unread).toBe(3)
+    await post("/notifications/read", {}, cookie)
+    expect((await list(cookie)).unread).toBe(0)
+    expect((await list(await signIn())).unread).toBe(4)
+  })
+
+  it("finds only what the person may see", async () => {
+    const find = async (q: string, cookie: string) =>
+      searchResults.parse(
+        await (await get(`/search?q=${encodeURIComponent(q)}`, cookie)).json(),
+      )
+    const owner = await signIn()
+    const found = await find("olivia", owner)
+    expect(found.some(({ kind }) => kind === "customer")).toBe(true)
+    expect(found.every(({ title, detail }) => title || detail)).toBe(true)
+    expect(await find("o", owner)).toEqual([])
+    expect((await find("512", owner)).length).toBeGreaterThan(0)
+
+    const first = await post("/auth/sign-in", {
+      email: "admin@serdeo.example",
+      password,
+    })
+    const step = first.headers.get("set-cookie")?.split(";")[0] ?? ""
+    const done = await post("/auth/verify", { code: "123456" }, step)
+    const admin =
+      done.headers.getSetCookie().find((c) => c.startsWith("session=")) ?? ""
+    const kinds = new Set((await find("ma", admin)).map(({ kind }) => kind))
+    expect(kinds.has("customer")).toBe(false)
+    expect(kinds.has("business")).toBe(true)
   })
 })

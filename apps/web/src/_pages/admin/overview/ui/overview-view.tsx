@@ -15,6 +15,7 @@ import { Dots } from "@serdeo/ui/patterns/dots"
 import { rowLink } from "@serdeo/ui/patterns/data-table"
 import { Meter } from "@serdeo/ui/patterns/meter"
 import { PageHeader } from "@serdeo/ui/patterns/page-header"
+import { PhoneTools } from "@/widgets/app-shell"
 import { Avatar } from "@serdeo/ui/patterns/person"
 import { Section } from "@serdeo/ui/patterns/section"
 import { StatCard, StatGrid } from "@serdeo/ui/patterns/stat-card"
@@ -44,6 +45,7 @@ function LoadedOverview({ data }: { data: PlatformOverview }) {
       <PageHeader
         title={t("overview.title")}
         description={t("overview.currency")}
+        actions={<PhoneTools />}
       />
 
       <StatGrid>

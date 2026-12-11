@@ -37,5 +37,10 @@
     "title": "You are viewing {name}.",
     "text": "Nothing can be changed. Closes {time}.",
     "stop": "Stop viewing"
+  },
+  "search": "Search",
+  "counts": {
+    "inbox": "{count, plural, one {# chat waiting} other {# chats waiting}}",
+    "leads": "{count, plural, one {# new enquiry} other {# new enquiries}}"
   }
 }

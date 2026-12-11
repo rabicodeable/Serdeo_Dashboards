@@ -11,10 +11,12 @@ import inbox from "./inbox.json"
 import jobs from "./jobs.json"
 import leads from "./leads.json"
 import marketing from "./marketing.json"
+import notifications from "./notifications.json"
 import plans from "./plans.json"
 import platform from "./platform.json"
 import reports from "./reports.json"
 import schedule from "./schedule.json"
+import search from "./search.json"
 import services from "./services.json"
 import settings from "./settings.json"
 import setup from "./setup.json"
@@ -37,10 +39,12 @@ export default {
   jobs,
   leads,
   marketing,
+  notifications,
   plans,
   platform,
   reports,
   schedule,
+  search,
   services,
   settings,
   setup,

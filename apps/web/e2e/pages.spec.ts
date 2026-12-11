@@ -54,6 +54,7 @@ const pages = {
     "/settings/connections",
     "/settings/plan",
     "/settings/security",
+    "/notifications",
   ],
   admin: [
     "/admin",
@@ -70,6 +71,7 @@ const pages = {
     "/admin/marketing",
     "/admin/health",
     "/admin/settings",
+    "/notifications",
     "/admin/settings/staff",
     "/admin/settings/audit",
   ],
@@ -78,7 +80,7 @@ const pages = {
 for (const [who, paths] of Object.entries(pages)) {
   for (const path of paths) {
     for (const language of ["en", "ar"] as const) {
-      test(`${path} in ${language}`, async ({ page }) => {
+      test(`${who} ${path} in ${language}`, async ({ page }) => {
         const problems = watchProblems(page)
         await setLanguage(page, language)
         if (who !== "nobody") await signInAs(page, who as "owner" | "admin")
