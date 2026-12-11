@@ -1,0 +1,13 @@
+{
+  "required": "Fill in this field.",
+  "invalid": "Check this value.",
+  "option": "Choose one of the options.",
+  "email": "Enter a full email address, for example name@company.com.",
+  "phone": "Enter the number with its country code, for example +1 512 555 0121.",
+  "date": "Choose a valid date.",
+  "dateInPast": "Choose today or a later date.",
+  "minLength": "Use at least {min, plural, one {# character} other {# characters}}.",
+  "maxLength": "Use at most {max, plural, one {# character} other {# characters}}.",
+  "min": "Enter {min, number} or more.",
+  "max": "Enter {max, number} or less."
+}

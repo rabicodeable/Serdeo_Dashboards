@@ -1,0 +1,21 @@
+{
+  "name": "@serdeo/i18n",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./locales": "./src/locales.ts",
+    "./messages": "./src/messages/index.ts",
+    "./format": "./src/format/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@serdeo/config": "workspace:*",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "appName": "Serdeo",
+  "language": "Language",
+  "loading": "Loading",
+  "optional": "optional",
+  "chooseOption": "Choose an option",
+  "chooseDate": "Choose a date",
+  "notFound": {
+    "title": "Page not found",
+    "description": "The link may be old, or the page has moved.",
+    "action": "Go to the home page"
+  },
+  "error": {
+    "title": "This page could not be loaded",
+    "description": "Your data is safe. Please try again.",
+    "action": "Try again"
+  }
+}

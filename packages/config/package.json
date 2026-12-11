@@ -1,0 +1,21 @@
+{
+  "name": "@serdeo/config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint/base": "./eslint/base.js",
+    "./eslint/react": "./eslint/react.js",
+    "./eslint/next": "./eslint/next.js",
+    "./typescript/*": "./typescript/*"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.0",
+    "@next/eslint-plugin-next": "16.5.1",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "typescript-eslint": "8.75.0"
+  },
+  "peerDependencies": {
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

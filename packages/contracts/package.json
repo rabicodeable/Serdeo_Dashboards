@@ -1,0 +1,22 @@
+{
+  "name": "@serdeo/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./fields": "./src/fields.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@serdeo/config": "workspace:*",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . && steiger ./src --fail-on-warnings",
+    "typecheck": "next typegen && tsc",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.0",
+    "@serdeo/contracts": "workspace:*",
+    "@serdeo/i18n": "workspace:*",
+    "@serdeo/ui": "workspace:*",
+    "lucide-react": "catalog:",
+    "next": "16.5.1",
+    "next-intl": "4.16.4",
+    "react": "catalog:",
+    "react-day-picker": "^10.0.2",
+    "react-dom": "catalog:",
+    "react-hook-form": "catalog:",
+    "server-only": "^0.0.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@feature-sliced/steiger-plugin": "0.8.2",
+    "@playwright/test": "1.65.2",
+    "@serdeo/config": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "steiger": "0.10.0",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

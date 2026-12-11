@@ -1,0 +1,5 @@
+{
+  "extends": "@serdeo/config/typescript/base.json",
+  "compilerOptions": { "paths": { "@serdeo/ui/*": ["./src/*"] } },
+  "include": ["src", "vitest.config.ts"]
+}
