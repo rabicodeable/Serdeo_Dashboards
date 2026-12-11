@@ -23,6 +23,19 @@
     "assistant": "المساعد الذكي",
     "marketing": "التسويق",
     "reports": "التقارير",
-    "help": "المساعدة"
+    "help": "المساعدة",
+    "subscriptions": "الاشتراكات",
+    "billing": "الفوترة",
+    "usage": "الاستخدام",
+    "integrations": "الربط",
+    "support": "الدعم",
+    "growth": "التسويق",
+    "health": "حالة النظام",
+    "platformSettings": "الإعدادات"
+  },
+  "viewing": {
+    "title": "أنت تعرض {name}.",
+    "text": "لا يمكن تغيير شيء. يُغلق {time}.",
+    "stop": "إيقاف العرض"
   }
 }

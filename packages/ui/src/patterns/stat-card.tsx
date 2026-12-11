@@ -22,10 +22,10 @@ export const StatCard = ({
   <Card className="relative py-0 transition-shadow has-[a:hover]:shadow-md">
     <CardContent className="flex flex-col gap-1 p-4 md:p-5">
       <span className="flex items-center justify-between gap-2 text-muted-foreground">
-        <span className="truncate">{label}</span>
+        <span className="line-clamp-2">{label}</span>
         <Glyph className="size-5 text-primary" />
       </span>
-      <span className="truncate text-xl font-semibold tracking-tight tabular-nums md:text-2xl rtl:tracking-normal">
+      <span className="text-xl leading-tight font-semibold tracking-tight tabular-nums md:text-2xl rtl:tracking-normal">
         {value}
       </span>
       {note && (

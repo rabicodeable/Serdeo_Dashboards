@@ -52,7 +52,24 @@ const pages = {
     "/settings/plan",
     "/settings/security",
   ],
-  admin: ["/admin", "/admin/businesses", "/admin/businesses/1005"],
+  admin: [
+    "/admin",
+    "/admin/businesses",
+    "/admin/businesses/1005",
+    "/admin/subscriptions",
+    "/admin/billing",
+    "/admin/billing/plans",
+    "/admin/billing/coupons",
+    "/admin/usage",
+    "/admin/integrations",
+    "/admin/support",
+    "/admin/support/2040",
+    "/admin/marketing",
+    "/admin/health",
+    "/admin/settings",
+    "/admin/settings/staff",
+    "/admin/settings/audit",
+  ],
 } as const
 
 for (const [who, paths] of Object.entries(pages)) {

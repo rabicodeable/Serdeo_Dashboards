@@ -1,14 +1,13 @@
 "use client"
 
 import { type BusinessDetails } from "@serdeo/contracts/platform"
-import { useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { Button } from "@serdeo/ui/components/button"
 import { toast } from "@serdeo/ui/components/toast"
 import { ConfirmDialog } from "@serdeo/ui/patterns/confirm-dialog"
-import { businessQueries, changeBusiness } from "@/entities/business"
+import { changeBusiness, useStoreBusiness } from "@/entities/business"
 import { useAction } from "@/shared/api"
 import { useCan } from "@/shared/auth"
 import { useFormat } from "@/shared/format"
@@ -18,7 +17,7 @@ export function ChangeBusiness({ business }: { business: BusinessDetails }) {
   const t = useTranslations("platform")
   const can = useCan()
   const format = useFormat()
-  const cache = useQueryClient()
+  const store = useStoreBusiness()
   const [open, setOpen] = useState(false)
 
   const action = business.status === "suspended" ? "reactivate" : "suspend"
@@ -27,11 +26,11 @@ export function ChangeBusiness({ business }: { business: BusinessDetails }) {
   const name = format.name(business.name)
 
   const { mutateAsync } = useAction({
-    mutationFn: (reason: string) => changeBusiness(business.id, shown, reason),
+    mutationFn: (reason: string) =>
+      changeBusiness(business.id, shown, { reason }),
     onSuccess: async (updated) => {
       toast.success({ title: t(`${shown}.done`, { name }) })
-      await cache.invalidateQueries({ queryKey: businessQueries.all })
-      cache.setQueryData(businessQueries.details(business.id).queryKey, updated)
+      await store(updated)
     },
   })
 

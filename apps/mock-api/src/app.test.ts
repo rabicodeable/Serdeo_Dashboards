@@ -139,3 +139,58 @@ describe("settings", () => {
     expect((await change("constructor", {})).status).toBe(404)
   })
 })
+
+describe("super admin", () => {
+  const signInAdmin = async () => {
+    const first = await post("/auth/sign-in", {
+      email: "admin@serdeo.example",
+      password,
+    })
+    const step = first.headers.get("set-cookie")?.split(";")[0] ?? ""
+    const done = await post("/auth/verify", { code: "123456" }, step)
+    return (
+      done.headers.getSetCookie().find((c) => c.startsWith("session=")) ?? ""
+    )
+  }
+
+  it("looks at a business without changing it, then leaves", async () => {
+    const cookie = await signInAdmin()
+    const list = (await (await get("/businesses", cookie)).json()) as {
+      items: { id: string }[]
+    }
+    const path = `/businesses/${list.items[0]?.id}/view-as`
+    const reason = "Owner asked for help"
+
+    const wrong = await post(path, { reason, code: "000000" }, cookie)
+    expect(wrong.status).toBe(422)
+    expect((await post(path, { reason, code: "123456" }, cookie)).status).toBe(
+      200,
+    )
+
+    const viewing = session.parse(await (await get("/session", cookie)).json())
+    expect(viewing.viewing).not.toBeNull()
+    expect((await get("/jobs", cookie)).status).toBe(200)
+    const change = await post("/jobs/any/approve", {}, cookie)
+    expect(await change.json()).toEqual({ code: "read-only" })
+
+    expect((await post("/auth/stop-viewing", {}, cookie)).status).toBe(200)
+    expect((await get("/jobs", cookie)).status).toBe(403)
+  })
+
+  it("never turns off the last admin who can sign in", async () => {
+    const cookie = await signInAdmin()
+    const staff = (await (await get("/platform/staff", cookie)).json()) as {
+      id: string
+    }[]
+    const results = []
+    for (const person of staff) {
+      const response = await post(
+        `/platform/staff/${person.id}/active`,
+        { active: false },
+        cookie,
+      )
+      results.push(response.status)
+    }
+    expect(results.at(-1)).toBe(409)
+  })
+})

@@ -37,7 +37,11 @@
       "joined": "Joined"
     }
   },
-  "plan": { "starter": "Starter", "business": "Business", "pro": "Pro AI" },
+  "plan": {
+    "starter": "Starter",
+    "business": "Business",
+    "pro": "Pro AI"
+  },
   "status": {
     "active": "Active",
     "trial": "Trial",
@@ -75,7 +79,11 @@
       "joined": "Signed up",
       "subscribed": "Started to pay",
       "suspended": "Suspended",
-      "reactivated": "Active again"
+      "reactivated": "Active again",
+      "plan-changed": "Plan changed",
+      "trial-extended": "Trial extended",
+      "credits-granted": "AI credits given",
+      "viewed": "Viewed as owner"
     }
   },
   "suspend": {

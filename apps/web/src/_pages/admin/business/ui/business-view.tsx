@@ -10,11 +10,18 @@ import { Meter } from "@serdeo/ui/patterns/meter"
 import { PageHeader } from "@serdeo/ui/patterns/page-header"
 import { Section } from "@serdeo/ui/patterns/section"
 import { Timeline } from "@serdeo/ui/patterns/timeline"
-import { businessQueries, BusinessStatusBadge } from "@/entities/business"
-import { ChangeBusiness } from "@/features/change-business"
+import {
+  businessQueries,
+  BusinessStatusBadge,
+  changeBusiness,
+  useStoreBusiness,
+} from "@/entities/business"
+import { BusinessMenu, ChangeBusiness } from "@/features/change-business"
+import { useAction } from "@/shared/api"
+import { useCan } from "@/shared/auth"
 import { useFormat } from "@/shared/format"
 import { routes } from "@/shared/routes"
-import { BackLink, DashboardSkeleton, LoadError } from "@/shared/ui"
+import { BackLink, DashboardSkeleton, LoadError, StaffNotes } from "@/shared/ui"
 
 export function BusinessView({ id }: { id: string }) {
   const query = useQuery(businessQueries.details(id))
@@ -26,6 +33,13 @@ export function BusinessView({ id }: { id: string }) {
 function LoadedBusiness({ business }: { business: BusinessDetails }) {
   const t = useTranslations("platform")
   const format = useFormat()
+  const tActions = useTranslations("admin.actions")
+  const can = useCan()
+  const note = useAction({
+    mutationFn: (text: string) =>
+      changeBusiness(business.id, "notes", { text }),
+    onSuccess: useStoreBusiness(),
+  })
   const { assistant } = business
 
   return (
@@ -42,7 +56,12 @@ function LoadedBusiness({ business }: { business: BusinessDetails }) {
             ]}
           />
         }
-        actions={<ChangeBusiness business={business} />}
+        actions={
+          <>
+            <ChangeBusiness business={business} />
+            <BusinessMenu business={business} />
+          </>
+        }
       />
 
       <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-3">
@@ -77,6 +96,19 @@ function LoadedBusiness({ business }: { business: BusinessDetails }) {
               />
             </div>
           </Section>
+
+          <StaffNotes
+            notes={business.notes}
+            texts={{
+              title: tActions("notes"),
+              help: tActions("notesHelp"),
+              write: tActions("writeNote"),
+              save: tActions("saveNote"),
+            }}
+            onAdd={
+              can("platform.business.manage") ? note.mutateAsync : undefined
+            }
+          />
 
           <Section title={t("business.history")}>
             <Timeline

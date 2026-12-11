@@ -10,6 +10,7 @@ export const errorCodes = [
   "forbidden",
   "has-jobs",
   "has-payments",
+  "last-admin",
   "invalid",
   "invalid-credentials",
   "no-audience",

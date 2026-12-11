@@ -1,8 +1,10 @@
 import { type Feature } from "@serdeo/access/features"
 import { can, type Permission } from "@serdeo/access/permissions"
 import { type ErrorCode } from "@serdeo/contracts/error"
+import { type AuditEntry } from "@serdeo/contracts/staff"
 import { type Context, type ErrorHandler, type MiddlewareHandler } from "hono"
 import { getCookie } from "hono/cookie"
+import { randomUUID } from "node:crypto"
 import { ZodError, type z } from "zod"
 
 import { findSession, type SignedIn } from "./sessions"
@@ -19,6 +21,7 @@ const statuses = {
   forbidden: 403,
   "has-jobs": 409,
   "has-payments": 409,
+  "last-admin": 409,
   invalid: 422,
   "invalid-credentials": 401,
   "no-audience": 422,
@@ -64,6 +67,11 @@ export const allow =
     if (!session) throw new Problem("unauthenticated")
     if (!isOwnClient(c)) throw new Problem("forbidden")
 
+    // Looking at a business never changes it. Only leaving is possible
+    const leaves = c.req.path === "/auth/stop-viewing"
+    if (session.viewing && c.req.method !== "GET" && !leaves) {
+      throw new Problem("read-only")
+    }
     if (permission && !can(session, permission)) {
       const onlyLocked = session.permissions.includes(permission)
       throw new Problem(onlyLocked ? "read-only" : "forbidden")
@@ -74,6 +82,22 @@ export const allow =
     c.set("session", session)
     await next()
   }
+
+/** Every action of Serdeo staff is kept, with the reason. */
+export const record = (
+  c: Context<Env>,
+  type: AuditEntry["type"],
+  subject: string,
+  reason = "",
+) =>
+  c.get("session").operations.log.push({
+    id: randomUUID(),
+    type,
+    by: c.get("session").account.name,
+    at: new Date().toISOString(),
+    subject,
+    reason,
+  })
 
 export const body = async <T extends z.ZodType>(c: Context, schema: T) =>
   schema.parse(await c.req.json().catch(() => null))

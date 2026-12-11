@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto"
 
 import { featuresOf } from "./data/plans"
 import { createPlatform, type Platform } from "./data/platform"
+import { createOperations, type Operations } from "./data/operations"
 import { createWorkspace, type Workspace } from "./data/workspace"
 
 export type Account = {
@@ -23,7 +24,10 @@ export type SignedIn = {
   account: Account
   permissions: readonly Permission[]
   features: readonly Feature[]
-  business: { readOnly: boolean } | null
+  business: { id: string; name: string; readOnly: boolean } | null
+  /** The business Serdeo staff look at, and until when. */
+  viewing: { id: string; name: string; until: number } | null
+  operations: Operations
   workspace: Workspace
   platform: Platform
 }
@@ -63,21 +67,35 @@ const limit = 500
 
 export function startSession(account: Account) {
   const token = randomUUID()
-  const workspace = createWorkspace({
-    name: account.business ?? "",
-    empty: account.empty,
-  })
-  sessions.set(token, {
+  const platform = createPlatform()
+  const session: SignedIn = {
     account,
-    permissions: roles[account.role],
-    business: account.business ? { readOnly: account.readOnly ?? false } : null,
-    workspace,
-    // Read each time: a new plan works right away
-    get features() {
-      return account.business ? featuresOf(workspace.settings) : []
+    viewing: null,
+    platform,
+    operations: createOperations(platform.businesses),
+    workspace: createWorkspace({
+      name: account.business ?? "",
+      empty: account.empty,
+    }),
+    // These are read each time: a new plan, or looking at a business, works right away
+    get permissions() {
+      return roles[session.viewing ? "owner" : account.role]
     },
-    platform: createPlatform(),
-  })
+    get business() {
+      if (session.viewing) return { ...session.viewing, readOnly: true }
+      return account.business
+        ? {
+            id: "1",
+            name: account.business,
+            readOnly: account.readOnly ?? false,
+          }
+        : null
+    },
+    get features() {
+      return session.business ? featuresOf(session.workspace.settings) : []
+    },
+  }
+  sessions.set(token, session)
   const oldest = sessions.keys().next().value
   if (sessions.size > limit && oldest) sessions.delete(oldest)
   return token
@@ -86,7 +104,22 @@ export function startSession(account: Account) {
 export const allWorkspaces = () =>
   [...sessions.values()].map(({ workspace }) => workspace)
 
-export const findSession = (token?: string) =>
-  token ? sessions.get(token) : undefined
+export function findSession(token?: string) {
+  const session = token ? sessions.get(token) : undefined
+  if (session?.viewing && session.viewing.until < Date.now()) {
+    session.viewing = null
+  }
+  return session
+}
+
+/** Shows Serdeo staff what the owner of a business sees. */
+export function startViewing(
+  session: SignedIn,
+  business: { id: string; name: string },
+) {
+  const minutes = session.operations.rules.viewMinutes
+  session.workspace = createWorkspace({ name: business.name })
+  session.viewing = { ...business, until: Date.now() + minutes * 60_000 }
+}
 
 export const endSession = (token?: string) => token && sessions.delete(token)

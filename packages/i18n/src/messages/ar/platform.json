@@ -79,7 +79,11 @@
       "joined": "سجّلت",
       "subscribed": "بدأت الدفع",
       "suspended": "أُوقفت",
-      "reactivated": "نشطة من جديد"
+      "reactivated": "نشطة من جديد",
+      "plan-changed": "تغيرت الباقة",
+      "trial-extended": "مُددت التجربة",
+      "credits-granted": "مُنح رصيد للمساعد",
+      "viewed": "عُرض كمالك"
     }
   },
   "suspend": {

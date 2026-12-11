@@ -38,7 +38,8 @@ type ListViewProps<Row> = {
   }>
   state: ListState
   onChange: (patch: Record<string, unknown>) => void
-  views: { label: string; options: { value: string; label: string }[] }
+  /** Leave out when there is only one. */
+  views?: { label: string; options: { value: string; label: string }[] }
   searchPlaceholder: string
   filters?: Filter[]
   columns: Column<Row>[]
@@ -78,15 +79,17 @@ export function ListView<Row>({
 
   return (
     <div className="flex flex-col gap-4">
-      <ViewTabs
-        label={views.label}
-        value={state.view}
-        onChange={(view) => onChange({ view })}
-        options={views.options.map((option) => ({
-          ...option,
-          count: data?.counts[option.value],
-        }))}
-      />
+      {views && (
+        <ViewTabs
+          label={views.label}
+          value={state.view}
+          onChange={(view) => onChange({ view })}
+          options={views.options.map((option) => ({
+            ...option,
+            count: data?.counts[option.value],
+          }))}
+        />
+      )}
 
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <SearchInput

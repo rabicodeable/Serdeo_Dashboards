@@ -15,7 +15,7 @@ import { allow, body, Problem, type Env } from "../http"
 import { accounts, endSession, startSession, type Account } from "../sessions"
 
 /** In the demo every code is the same. The sign-in page says so. */
-const demoCode = "123456"
+export const demoCode = "123456"
 
 const cookie = { httpOnly: true, path: "/", sameSite: "Lax" } as const
 
@@ -63,20 +63,20 @@ const signIn = (c: Context, account: Account) => {
 
 export const authRoutes = new Hono<Env>()
   .get("/session", allow(), (c) => {
-    const { account, permissions, features } = c.get("session")
+    const { account, permissions, features, business, viewing } =
+      c.get("session")
     return c.json({
       user: { id: account.email, name: account.name, email: account.email },
       permissions: [...permissions],
       features: [...features],
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      business: account.business
-        ? {
-            id: "1",
-            name: account.business,
-            currency: "USD",
-            readOnly: account.readOnly ?? false,
-          }
-        : null,
+      viewing: viewing && { until: new Date(viewing.until).toISOString() },
+      business: business && {
+        id: business.id,
+        name: business.name,
+        readOnly: business.readOnly,
+        currency: "USD",
+      },
     } satisfies Session)
   })
   .post("/auth/sign-in", async (c) => {
@@ -134,6 +134,10 @@ export const authRoutes = new Hono<Env>()
     const { code, password } = await body(c, resetPasswordInput)
     const account = takeStep(c, code, true)
     accounts.set(account.email, { ...account, password })
+    return c.json({})
+  })
+  .post("/auth/stop-viewing", allow(), (c) => {
+    c.get("session").viewing = null
     return c.json({})
   })
   .post("/auth/sign-out", (c) => {

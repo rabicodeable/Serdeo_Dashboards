@@ -43,6 +43,19 @@ export const routes = {
   admin: "/admin",
   businesses: "/admin/businesses",
   business: (id: string) => `/admin/businesses/${id}` as const,
+  subscriptions: "/admin/subscriptions",
+  platformBilling: "/admin/billing",
+  platformPlans: "/admin/billing/plans",
+  platformCoupons: "/admin/billing/coupons",
+  usage: "/admin/usage",
+  integrations: "/admin/integrations",
+  support: "/admin/support",
+  ticket: (id: string) => `/admin/support/${id}` as const,
+  growth: "/admin/marketing",
+  health: "/admin/health",
+  platformSettings: "/admin/settings",
+  platformStaff: "/admin/settings/staff",
+  platformAudit: "/admin/settings/audit",
 } as const
 
 const publicPaths: string[] = [

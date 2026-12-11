@@ -34,6 +34,19 @@ export const permissions = [
   "platform.overview.view",
   "platform.business.view",
   "platform.business.manage",
+  /** Look at a business with the eyes of its owner. */
+  "platform.business.view-as",
+  "platform.billing.view",
+  "platform.billing.manage",
+  "platform.usage.view",
+  "platform.support.view",
+  "platform.support.manage",
+  "platform.marketing.view",
+  "platform.marketing.manage",
+  "platform.health.view",
+  "platform.health.manage",
+  "platform.settings.view",
+  "platform.settings.manage",
 ] as const
 
 export type Permission = (typeof permissions)[number]

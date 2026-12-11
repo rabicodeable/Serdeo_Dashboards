@@ -23,6 +23,19 @@
     "assistant": "AI assistant",
     "marketing": "Marketing",
     "reports": "Reports",
-    "help": "Help"
+    "help": "Help",
+    "subscriptions": "Subscriptions",
+    "billing": "Billing",
+    "usage": "Usage",
+    "integrations": "Integrations",
+    "support": "Support",
+    "growth": "Marketing",
+    "health": "System health",
+    "platformSettings": "Settings"
+  },
+  "viewing": {
+    "title": "You are viewing {name}.",
+    "text": "Nothing can be changed. Closes {time}.",
+    "stop": "Stop viewing"
   }
 }

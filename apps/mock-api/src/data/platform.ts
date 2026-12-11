@@ -21,7 +21,7 @@ type Country = {
   arabic?: boolean
 }
 
-const countries: Record<string, Country> = {
+export const countries: Record<string, Country> = {
   US: {
     currency: "USD",
     cities: ["Austin", "Denver", "Tampa", "Phoenix"],
@@ -77,7 +77,7 @@ const countries: Record<string, Country> = {
 }
 
 const planIds = ["starter", "business", "pro"] as const
-const assistantLimits = { starter: 0, business: 300, pro: 2000 }
+export const assistantLimits = { starter: 0, business: 300, pro: 2000 }
 
 const trades = [
   ["Plumbing", "للسباكة"],
@@ -141,8 +141,15 @@ const statuses: BusinessStatus[] = [
 
 export type StoredBusiness = BusinessDetails
 
-const isPaying = ({ status }: Business) =>
+export const isPaying = ({ status }: Business) =>
   status === "active" || status === "past-due"
+
+/** The price follows the plan and the country. */
+export function priceOf(country: string, plan: (typeof planIds)[number]) {
+  const { prices, usd } = countries[country] as Country
+  const price = prices[planIds.indexOf(plan)] ?? 0
+  return { price, monthly: Math.round(price * usd) }
+}
 
 function createBusiness(
   index: number,
@@ -210,6 +217,7 @@ function createBusiness(
     assistant: { used: limit && random.below(limit), limit },
     jobs: random.below(900),
     customers: random.below(400),
+    notes: [],
     events: [
       { id: "1", type: "joined", by: owner, at: momentOn(joined, 600) },
       ...(paying

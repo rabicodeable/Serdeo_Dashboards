@@ -35,6 +35,7 @@ export function TicketConversation({
   back,
   side,
   note,
+  aside,
 }: {
   source: TicketSource
   id: string
@@ -42,6 +43,8 @@ export function TicketConversation({
   /** Whose messages are on the own side. */
   side: "business" | "serdeo"
   note?: (ticket: TicketDetails) => ReactNode
+  /** Cards next to the messages, or below them on phones. */
+  aside?: (ticket: TicketDetails) => ReactNode
 }) {
   const t = useTranslations("tickets")
   const format = useFormat()
@@ -92,26 +95,33 @@ export function TicketConversation({
           )
         }
       />
-      <Card className="max-w-3xl gap-0 py-0">
-        <Conversation label={t("messages")} size={messages.length}>
-          {messages.map(({ id: key, from, author, text, at }) => (
-            <Bubble
-              key={key}
-              side={from === side ? "own" : "other"}
-              meta={<Dots items={[author, format.moment(at)]} />}
-            >
-              {text}
-            </Bubble>
-          ))}
-        </Conversation>
-        <div className="border-t p-4">
-          <Composer
-            label={t(status === "closed" ? "writeAgain" : "write")}
-            sendLabel={t("send")}
-            onSend={reply.mutateAsync}
-          />
-        </div>
-      </Card>
+      <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-3">
+        <Card className="gap-0 py-0 lg:col-span-2">
+          <Conversation label={t("messages")} size={messages.length}>
+            {messages.map(({ id: key, from, author, text, at }) => (
+              <Bubble
+                key={key}
+                side={from === side ? "own" : "other"}
+                meta={<Dots items={[author, format.moment(at)]} />}
+              >
+                {text}
+              </Bubble>
+            ))}
+          </Conversation>
+          <div className="border-t p-4">
+            <Composer
+              label={t(status === "closed" ? "writeAgain" : "write")}
+              sendLabel={t("send")}
+              onSend={reply.mutateAsync}
+            />
+          </div>
+        </Card>
+        {aside && (
+          <div className="flex flex-col gap-4 md:gap-6">
+            {aside(ticket.data)}
+          </div>
+        )}
+      </div>
     </>
   )
 }

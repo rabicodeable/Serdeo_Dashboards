@@ -1,3 +1,5 @@
 export { businessQueries } from "./api/business-queries"
-export { changeBusiness } from "./api/change-business"
+export { changeBusiness, viewAsOwner } from "./api/change-business"
+export { useStoreBusiness } from "./api/use-store-business"
+export { BusinessLink } from "./ui/business-link"
 export { BusinessStatusBadge } from "./ui/business-status-badge"

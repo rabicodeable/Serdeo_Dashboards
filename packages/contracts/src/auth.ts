@@ -29,6 +29,8 @@ export const session = z.object({
   permissions: z.array(z.enum(permissions)),
   /** What the plan of the business includes. */
   features: z.array(z.enum(features)),
+  /** Set while Serdeo staff look at a business. Nothing can be changed then. */
+  viewing: z.object({ until: z.iso.datetime() }).nullable(),
   /** Of the business, so everyone in the office sees the same times. */
   timeZone: z.string(),
   /** Empty for Serdeo staff. */

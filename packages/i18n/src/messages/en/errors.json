@@ -90,5 +90,9 @@
   "no-audience": {
     "title": "Nobody can get this campaign",
     "help": "Change who gets it or how it is sent."
+  },
+  "last-admin": {
+    "title": "Someone must stay in charge",
+    "help": "Add another person who has signed in, then try again."
   }
 }

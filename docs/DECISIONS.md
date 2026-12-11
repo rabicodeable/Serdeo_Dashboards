@@ -90,6 +90,11 @@ When managers are added: they can launch campaigns, with an owner-only setting.
 | D-66 | No TanStack Table. Our own `DataTable` draws, the API sorts, filters and pages | One small component is enough when the server does the work |
 | D-67 | The sample-data API keeps a separate copy of the data for each sign-in | Demo viewers and tests never disturb each other |
 | D-68 | The browser calls only `/api/*` on the app's own address; `proxy.ts` passes it on to `API_URL` | The session cookie stays first-party and httpOnly, and the API address is not fixed at build time |
+| D-69 | The page reads plan features from `session.features`; locked pages show `PlanNeeded`. The API also refuses | One source for what a plan includes, enforced on the server |
+| D-70 | Quotes and invoices keep their own tax rate and business details when saved | Changing settings never changes an issued document (rule 6) |
+| D-71 | "View as owner" needs a reason and the sign-in code, is read-only, ends after the time set in platform settings, and is written to the audit log | Staff can help an owner without being able to change their data |
+| D-72 | Every super-admin change (plan, trial, credits, prices, staff) asks for a reason and writes an audit entry | Rule 8; the audit log shows who did what and why |
+| D-73 | The last active admin who has signed in cannot be turned off | The platform can never be left without an admin |
 
 ## Waiting on the client
 

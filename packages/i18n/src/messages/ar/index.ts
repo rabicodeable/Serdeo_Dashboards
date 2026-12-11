@@ -1,3 +1,4 @@
+import admin from "./admin.json"
 import assistant from "./assistant.json"
 import auth from "./auth.json"
 import billing from "./billing.json"
@@ -22,6 +23,7 @@ import tickets from "./tickets.json"
 import validation from "./validation.json"
 
 export default {
+  admin,
   assistant,
   auth,
   billing,
