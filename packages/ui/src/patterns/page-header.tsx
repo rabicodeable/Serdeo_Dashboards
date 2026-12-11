@@ -21,7 +21,7 @@ export const PageHeader = ({
     {back}
     <div className="min-w-0 flex-1">
       <div className="flex items-center gap-2.5">
-        <h1 className="truncate text-xl font-semibold tracking-tight md:text-2xl rtl:tracking-normal">
+        <h1 className="line-clamp-2 text-xl leading-tight font-semibold tracking-tight md:text-2xl rtl:tracking-normal">
           {title}
         </h1>
         {badge}

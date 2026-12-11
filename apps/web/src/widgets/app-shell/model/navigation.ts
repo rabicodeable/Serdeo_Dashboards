@@ -1,13 +1,22 @@
 import { type Permission } from "@serdeo/access/permissions"
 import {
+  AiIcon,
   CalendarIcon,
   InvoiceIcon,
   PaymentIcon,
   QuoteIcon,
   CustomersIcon,
   BusinessIcon,
+  HelpIcon,
   HomeIcon,
   JobsIcon,
+  LeadsIcon,
+  MarketingIcon,
+  MessageIcon,
+  ReportsIcon,
+  ServicesIcon,
+  SettingsIcon,
+  TeamIcon,
 } from "@serdeo/ui/icons"
 
 import { routes } from "@/shared/routes"
@@ -53,6 +62,18 @@ export const navigation = [
     tab: true,
   },
   {
+    id: "inbox",
+    href: routes.inbox,
+    icon: MessageIcon,
+    permission: "inbox.view",
+  },
+  {
+    id: "leads",
+    href: routes.leads,
+    icon: LeadsIcon,
+    permission: "lead.view",
+  },
+  {
     id: "quotes",
     href: routes.quotes,
     icon: QuoteIcon,
@@ -69,6 +90,48 @@ export const navigation = [
     href: routes.payments,
     icon: PaymentIcon,
     permission: "payment.view",
+  },
+  {
+    id: "assistant",
+    href: routes.assistant,
+    icon: AiIcon,
+    permission: "assistant.view",
+  },
+  {
+    id: "marketing",
+    href: routes.marketing,
+    icon: MarketingIcon,
+    permission: "marketing.view",
+  },
+  {
+    id: "reports",
+    href: routes.reports,
+    icon: ReportsIcon,
+    permission: "report.view",
+  },
+  {
+    id: "services",
+    href: routes.services,
+    icon: ServicesIcon,
+    permission: "service.view",
+  },
+  {
+    id: "team",
+    href: routes.team,
+    icon: TeamIcon,
+    permission: "team.view",
+  },
+  {
+    id: "settings",
+    href: routes.settings,
+    icon: SettingsIcon,
+    permission: "settings.view",
+  },
+  {
+    id: "help",
+    href: routes.help,
+    icon: HelpIcon,
+    permission: "support.view",
   },
   {
     id: "overview",

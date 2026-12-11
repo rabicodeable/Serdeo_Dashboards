@@ -46,5 +46,7 @@
   "linkCopied": "تم نسخ الرابط",
   "customerView": "عرض صفحة العميل",
   "copyLink": "نسخ الرابط",
-  "print": "طباعة أو حفظ PDF"
+  "print": "طباعة أو حفظ PDF",
+  "saveChanges": "حفظ التغييرات",
+  "changesSaved": "تم حفظ التغييرات"
 }

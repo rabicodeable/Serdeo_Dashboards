@@ -1,0 +1,7 @@
+{
+  "closed": "مغلق",
+  "from": "{day}، من",
+  "to": "{day}، إلى",
+  "addDay": "أضف تاريخًا",
+  "removeDay": "إزالة {day}"
+}

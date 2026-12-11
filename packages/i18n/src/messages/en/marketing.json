@@ -1,0 +1,107 @@
+{
+  "title": "Marketing",
+  "text": "Bring customers back and win new ones",
+  "parts": {
+    "label": "Parts of marketing",
+    "campaigns": "Campaigns",
+    "codes": "Promo codes",
+    "reviews": "Reviews"
+  },
+  "views": { "label": "Campaign views", "all": "All" },
+  "status": {
+    "draft": "Draft",
+    "scheduled": "Scheduled",
+    "sent": "Sent",
+    "cancelled": "Cancelled"
+  },
+  "channel": { "email": "Email", "whatsapp": "WhatsApp" },
+  "audience": {
+    "all": "All customers",
+    "quiet": "No visit for 90 days",
+    "plumbing": "Had a plumbing job",
+    "hvac": "Had a heating or cooling job"
+  },
+  "when": {
+    "now": "Right now",
+    "later": "On another day",
+    "draft": "Not yet, save a draft"
+  },
+  "columns": {
+    "name": "Campaign",
+    "status": "Status",
+    "channel": "Sent by",
+    "date": "Date",
+    "sent": "Received it",
+    "opened": "Opened it",
+    "bookings": "Booked",
+    "left": "Want no more messages"
+  },
+  "campaign": {
+    "new": "New campaign",
+    "edit": "Edit campaign",
+    "search": "Search campaigns",
+    "bookings": "{count, plural, one {# booking} other {# bookings}}",
+    "empty": "No campaigns yet",
+    "emptyHelp": "Write to customers who have not booked for a while, or tell everyone about an offer.",
+    "formText": "Only customers who agreed to marketing get it.",
+    "nameHelp": "Only you see this.",
+    "audience": "Who gets it",
+    "reach": "{reached, plural, =0 {No one} one {# customer} other {# customers}} will get this. {leftOut, plural, =0 {Nobody is} one {# is} other {# are}} left out without permission for marketing.",
+    "messageEn": "Message in English",
+    "messageAr": "Message in Arabic",
+    "messageArHelp": "Without it, everyone gets the English text.",
+    "promoCode": "Promo code",
+    "when": "When to send",
+    "income": "Income from it",
+    "stop": "Cancel campaign",
+    "stopped": "The campaign is cancelled",
+    "submit": {
+      "now": "Send to {count, plural, one {# customer} other {# customers}}",
+      "later": "Schedule for {count, plural, one {# customer} other {# customers}}",
+      "draft": "Save draft"
+    },
+    "done": {
+      "now": "The campaign is sent",
+      "later": "The campaign is scheduled",
+      "draft": "The draft is saved"
+    }
+  },
+  "promo": {
+    "new": "New promo code",
+    "edit": "Edit promo code",
+    "search": "Search codes",
+    "code": "Code",
+    "codeHelp": "Letters and numbers, for example SPRING10.",
+    "type": "Kind of discount",
+    "types": { "percent": "Percent", "amount": "Fixed amount" },
+    "value": "Discount",
+    "from": "Valid from",
+    "until": "Valid until",
+    "uses": "Used",
+    "usedOf": "{used, number} of {max, number}",
+    "maxUses": "How many times",
+    "maxUsesHelp": "0 means no limit.",
+    "active": "Active",
+    "activeFor": "Code {code} is active",
+    "save": "Save code",
+    "saved": "{code} is saved",
+    "formText": "Customers enter it when they book.",
+    "empty": "No promo codes yet",
+    "emptyHelp": "Give a discount for a season or for a first booking.",
+    "views": {
+      "label": "Code views",
+      "active": "Can be used",
+      "ended": "Ended or off"
+    }
+  },
+  "reviews": {
+    "sent": "Requests sent",
+    "opened": "Link opened",
+    "lastDays": "Last 30 days",
+    "on": "Ask for a review after each job",
+    "onHelp": "Customers get one message after they have paid.",
+    "link": "Your review link",
+    "linkHelp": "From your Google Business profile. It starts with https.",
+    "hours": "Hours after the payment"
+  }
+}

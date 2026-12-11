@@ -16,6 +16,8 @@ export const customer = z.object({
   address: z.string(),
   notes: z.string(),
   source: z.enum(sources),
+  /** Agreed to get marketing messages. */
+  marketing: z.boolean(),
   created: isoDate,
   currency: z.string(),
   jobs: z.number().int(),
@@ -36,6 +38,7 @@ export const customerInput = z.object({
   email: optionalEmail,
   address: text(200),
   notes: note(),
+  marketing: z.boolean(),
 })
 
 export type Customer = z.infer<typeof customer>

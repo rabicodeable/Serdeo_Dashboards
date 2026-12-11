@@ -2,6 +2,7 @@ import {
   type InvoiceDetails,
   type QuoteDetails,
 } from "@serdeo/contracts/billing"
+import { type Settings } from "@serdeo/contracts/settings"
 import { documentTotals } from "@serdeo/domain/document"
 import { randomBytes } from "node:crypto"
 
@@ -27,6 +28,10 @@ type StoredDocument = {
   days: number
   note: string
   token: string
+  /** Fixed when it is written. New settings never change an old document. */
+  taxRate: number
+  /** Filled in when it is sent or issued. */
+  business?: Settings["profile"]
 }
 
 export type StoredInvoice = StoredDocument & {
@@ -82,13 +87,10 @@ export const toPayment = (
   failed: false,
 })
 
-export const totalsOf = (
-  workspace: Workspace,
-  document: StoredInvoice | StoredQuote,
-) =>
+export const totalsOf = (document: StoredInvoice | StoredQuote) =>
   documentTotals(document.lines, {
     discount: document.discount,
-    tax: workspace.billing.taxRate,
+    tax: document.taxRate,
     deposit: "deposit" in document ? document.deposit : 0,
   })
 
@@ -98,17 +100,15 @@ export const paidOn = ({ payments }: StoredInvoice) =>
     .reduce((sum, { amount, refunded }) => sum + amount - refunded, 0)
 
 /** Only an issued invoice can be owed. */
-export const balanceOf = (workspace: Workspace, invoice: StoredInvoice) =>
-  invoice.state === "issued"
-    ? totalsOf(workspace, invoice).total - paidOn(invoice)
-    : 0
+export const balanceOf = (invoice: StoredInvoice) =>
+  invoice.state === "issued" ? totalsOf(invoice).total - paidOn(invoice) : 0
 
 export const dueOn = ({ issued, days }: StoredInvoice) =>
   issued && addDays(issued, days)
 
-export function invoiceStatus(workspace: Workspace, invoice: StoredInvoice) {
+export function invoiceStatus(invoice: StoredInvoice) {
   if (invoice.state !== "issued") return invoice.state
-  if (balanceOf(workspace, invoice) <= 0) return "paid"
+  if (balanceOf(invoice) <= 0) return "paid"
   if ((dueOn(invoice) ?? "") < dayFromToday(0)) return "overdue"
   return paidOn(invoice) ? "partial" : "unpaid"
 }
@@ -127,6 +127,7 @@ export const nextNumber = (prefix: string, documents: StoredDocument[]) => {
 }
 
 export function draftInvoice(
+  { settings }: Workspace,
   input: Pick<StoredInvoice, "customerId" | "lines"> & Partial<StoredInvoice>,
 ): StoredInvoice {
   return {
@@ -139,7 +140,8 @@ export function draftInvoice(
     quoteId: null,
     voidReason: "",
     discount: 0,
-    days: 14,
+    days: settings.documents.invoiceDays,
+    taxRate: settings.documents.taxRate,
     note: "",
     token: "",
     ...input,
@@ -155,6 +157,7 @@ export function issue(
   invoice.state = "issued"
   invoice.issued = date
   invoice.token = newToken()
+  invoice.business = { ...workspace.settings.profile }
 }
 
 /** Approving a job makes its invoice. */
@@ -164,7 +167,7 @@ export function invoiceForJob(
   date?: string,
 ) {
   const service = workspace.services.find(({ id }) => id === job.serviceId)
-  const invoice = draftInvoice({
+  const invoice = draftInvoice(workspace, {
     customerId: job.customerId,
     jobId: job.id,
     days: 7,
@@ -178,14 +181,15 @@ export function invoiceForJob(
 const methods = ["card", "card", "cash", "card", "bank"] as const
 
 export function addSampleBilling(workspace: Workspace) {
-  const { jobs, invoices, quotes, billing } = workspace
+  const { jobs, invoices, quotes } = workspace
+  const { quoteDays, taxRate } = workspace.settings.documents
 
   const billed = jobs.filter(
     ({ status }) => status === "closed" || status === "completed",
   )
   for (const [index, job] of billed.entries()) {
     const invoice = invoiceForJob(workspace, job, job.date)
-    const { total } = totalsOf(workspace, invoice)
+    const { total } = totalsOf(invoice)
     const method = methods[index % methods.length] ?? "card"
     const reference = method === "card" ? "Stripe" : ""
     if (job.status === "closed") {
@@ -194,21 +198,21 @@ export function addSampleBilling(workspace: Workspace) {
   }
 
   // The newest invoices show every state
-  const unpaid = invoices.filter((item) => balanceOf(workspace, item) > 0)
+  const unpaid = invoices.filter((item) => balanceOf(item) > 0)
   const [late, , , part] = unpaid
   late?.payments.push({
-    ...toPayment(totalsOf(workspace, late).total, "card", dayFromToday(-2)),
+    ...toPayment(totalsOf(late).total, "card", dayFromToday(-2)),
     reference: "Stripe",
     failed: true,
   })
   part?.payments.push(toPayment(10_000, "cash", part.issued ?? undefined))
 
-  const paid = invoices.filter((item) => !balanceOf(workspace, item))
+  const paid = invoices.filter((item) => !balanceOf(item))
   const returned = paid.at(-3)?.payments[0]
   if (returned) returned.refunded = returned.amount
 
   invoices.push(
-    draftInvoice({
+    draftInvoice(workspace, {
       customerId: "4",
       lines: [
         line("AC maintenance", 12_900, 400),
@@ -250,8 +254,9 @@ export function addSampleBilling(workspace: Workspace) {
       status,
       version: 1,
       created,
-      validUntil: addDays(created, billing.quoteDays),
-      days: billing.quoteDays,
+      validUntil: addDays(created, quoteDays),
+      days: quoteDays,
+      taxRate,
       discount: 0,
       deposit: 0,
       depositPaid: false,

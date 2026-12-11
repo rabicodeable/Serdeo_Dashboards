@@ -66,5 +66,29 @@
   "has-payments": {
     "title": "Return the payments first",
     "help": "An invoice with money on it cannot be void. Record a refund, then try again."
+  },
+  "has-jobs": {
+    "title": "This person still has jobs",
+    "help": "Give the jobs ahead to someone else, then try again."
+  },
+  "password-wrong": {
+    "title": "This is not your current password",
+    "help": "Check it and try again."
+  },
+  "payments-off": {
+    "title": "Card payments are not possible right now",
+    "help": "Please contact the business to pay another way."
+  },
+  "plan-needed": {
+    "title": "Your plan does not include this",
+    "help": "You can change your plan in Settings."
+  },
+  "code-taken": {
+    "title": "This code already exists",
+    "help": "Choose another one."
+  },
+  "no-audience": {
+    "title": "Nobody can get this campaign",
+    "help": "Change who gets it or how it is sent."
   }
 }

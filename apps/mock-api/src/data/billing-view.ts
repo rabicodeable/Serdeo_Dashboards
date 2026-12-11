@@ -31,11 +31,11 @@ const customerOf = (
 }
 
 const paper = (workspace: Workspace, stored: StoredInvoice | StoredQuote) => ({
-  business: workspace.business,
+  business: stored.business ?? workspace.settings.profile,
   customer: customerOf(workspace, stored),
   lines: stored.lines,
   discount: stored.discount,
-  taxRate: workspace.billing.taxRate,
+  taxRate: stored.taxRate,
   days: stored.days,
   note: stored.note,
   link: stored.token && `/p/${stored.token}`,
@@ -52,7 +52,7 @@ export function toQuote(workspace: Workspace, stored: StoredQuote): Quote {
     status: quoteStatus(stored),
     customer: { id, name },
     currency,
-    total: totalsOf(workspace, stored).total,
+    total: totalsOf(stored).total,
     created: stored.created,
     validUntil: stored.validUntil,
     depositDue:
@@ -86,11 +86,11 @@ export function toInvoice(
   return {
     id: stored.id,
     number: stored.number,
-    status: invoiceStatus(workspace, stored),
+    status: invoiceStatus(stored),
     customer: { id, name },
     currency,
-    total: totalsOf(workspace, stored).total,
-    balance: balanceOf(workspace, stored),
+    total: totalsOf(stored).total,
+    balance: balanceOf(stored),
     issued: stored.issued,
     due: dueOn(stored),
   }

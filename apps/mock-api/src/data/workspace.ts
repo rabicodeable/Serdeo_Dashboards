@@ -2,35 +2,52 @@ import { type JobDetails, type JobStatus } from "@serdeo/contracts/job"
 import { type Customer as CustomerView } from "@serdeo/contracts/customer"
 import { sources } from "@serdeo/contracts/source"
 import { type Localized } from "@serdeo/contracts/fields"
-import { type Calendar, type Worker } from "@serdeo/domain/availability"
+import { type ServiceRecord } from "@serdeo/contracts/service"
+import { type TicketDetails } from "@serdeo/contracts/ticket"
+import { type Member } from "@serdeo/contracts/team"
+import { type Calendar } from "@serdeo/domain/availability"
 
 import {
   addSampleBilling,
   type StoredInvoice,
   type StoredQuote,
 } from "./billing"
+import { sampleTickets } from "./tickets"
+import {
+  sampleCampaigns,
+  samplePromoCodes,
+  sampleReviews,
+  type StoredCampaign,
+  type StoredPromoCode,
+} from "./growth"
 import { dayFromToday, momentOn } from "./dates"
+import {
+  openWeek,
+  sampleLeads,
+  sampleSettings,
+  toHours,
+  type StoredLead,
+} from "./office"
+import { sampleAssistant, sampleChats, type StoredChat } from "./talk"
 
 /* Sample data of one business. All people and figures are invented. */
 
 export const currency = "USD"
-export const taxRate = 825
 
-type Service = {
-  id: string
-  name: Localized
-  trade: "plumbing" | "hvac"
-  skill: string
-  duration: number
-  buffer: number
-  price: number
-}
-
-type Technician = Worker & { name: string }
+type Service = Omit<ServiceRecord, "currency">
+type Technician = Omit<Member, "upcoming">
 
 type Customer = Pick<
   CustomerView,
-  "id" | "name" | "phone" | "email" | "address" | "notes" | "source" | "created"
+  | "id"
+  | "name"
+  | "phone"
+  | "email"
+  | "address"
+  | "notes"
+  | "source"
+  | "marketing"
+  | "created"
 >
 
 type Visit = "waiting" | "on-the-way" | "working"
@@ -63,20 +80,24 @@ const service = (
   id: string,
   en: string,
   ar: string,
-  trade: Service["trade"],
+  skill: Service["skill"],
   duration: number,
   price: number,
+  more: Partial<Service> = {},
 ): Service => ({
   id,
   name: { en, ar },
-  trade,
-  skill: trade,
+  skill,
+  priceType: "fixed",
+  price,
   duration,
   buffer: 15,
-  price,
+  online: true,
+  active: true,
+  ...more,
 })
 
-const services = [
+const services: Service[] = [
   service("1", "Leak repair", "إصلاح تسرب", "plumbing", 60, 14_900),
   service("2", "Drain cleaning", "تنظيف المجاري", "plumbing", 90, 18_900),
   service(
@@ -86,45 +107,40 @@ const services = [
     "plumbing",
     240,
     128_000,
+    { priceType: "from", online: false },
   ),
   service("4", "AC maintenance", "صيانة المكيف", "hvac", 90, 12_900),
   service("5", "Emergency callout", "زيارة طارئة", "plumbing", 60, 24_900),
 ]
 
-const week = (opens: number, closes: number, days: number[]) =>
-  Object.fromEntries(days.map((day) => [day, [opens, closes] as const]))
+const technician = (
+  id: string,
+  name: string,
+  skills: Technician["skills"],
+  hours: Technician["hours"],
+  daysOff: string[] = [],
+): Technician => ({
+  id,
+  name,
+  skills,
+  hours,
+  daysOff,
+  phone: `+1 512 555 014${id}`,
+  email: `${name.toLowerCase().replace(" ", ".")}@blueflow.example`,
+  active: true,
+})
 
-const everyDay = [0, 1, 2, 3, 4, 5, 6]
-
-const technicians: Technician[] = [
-  {
-    id: "1",
-    name: "Ali Hassan",
-    skills: ["plumbing"],
-    hours: week(480, 1080, everyDay),
-    daysOff: [],
-  },
-  {
-    id: "2",
-    name: "Maria Lopez",
-    skills: ["hvac"],
-    hours: week(480, 1020, everyDay),
-    daysOff: [],
-  },
-  {
-    id: "3",
-    name: "James Reed",
-    skills: ["plumbing"],
-    hours: week(540, 1080, everyDay),
-    daysOff: [],
-  },
-  {
-    id: "4",
-    name: "Priya Shah",
-    skills: ["hvac", "plumbing"],
-    hours: week(480, 1020, [1, 2, 3, 4, 5]),
-    daysOff: [dayFromToday(0)],
-  },
+const technicians = [
+  technician("1", "Ali Hassan", ["plumbing"], openWeek(480, 1080)),
+  technician("2", "Maria Lopez", ["hvac"], openWeek(480, 1020)),
+  technician("3", "James Reed", ["plumbing"], openWeek(540, 1080)),
+  technician(
+    "4",
+    "Priya Shah",
+    ["hvac", "plumbing"],
+    openWeek(480, 1020, [1, 2, 3, 4, 5]),
+    [dayFromToday(0)],
+  ),
 ]
 
 const customers: Customer[] = (
@@ -151,6 +167,7 @@ const customers: Customer[] = (
   notes:
     index === 3 ? "Call reception first. Parking is behind the building." : "",
   source: sources[index % sources.length] ?? "manual",
+  marketing: index % 4 !== 3,
   created: dayFromToday(-8 - index * index * 5),
 }))
 
@@ -305,7 +322,7 @@ const past: Row[] = Array.from({ length: 120 }, (_, index) => {
     day: -1 - Math.floor(index / 2),
     start: 540 + (index % 6) * 60,
     technician:
-      services[serviceIndex]?.trade === "hvac" ? 2 : index % 2 ? 1 : 3,
+      services[serviceIndex]?.skill === "hvac" ? 2 : index % 2 ? 1 : 3,
     status: pastStatus(index),
     more: { source: index % 3 ? "manual" : "whatsapp" },
   }
@@ -330,7 +347,7 @@ function createJob(row: Row, index: number): StoredJob {
   ) => ({
     id: `${kind}-${view}`,
     kind,
-    url: `/api/photos/${visitService.trade}/${kind}/${view}`,
+    url: `/api/photos/${visitService.skill}/${kind}/${view}`,
     at,
   })
 
@@ -384,22 +401,25 @@ export function createWorkspace({ name = "", empty = false } = {}) {
     jobs,
     quotes: [] as StoredQuote[],
     invoices: [] as StoredInvoice[],
-    business: {
-      name,
-      address: "2200 E Cesar Chavez St, Austin, 78702",
-      phone: "+1 512 555 0100",
-      taxNumber: "74-5550199",
-    },
-    billing: { taxRate, quoteDays: 30, invoiceDays: 14 },
-    services: empty ? [] : services,
-    technicians: empty ? [] : technicians,
+    chats: empty ? ([] as StoredChat[]) : sampleChats(),
+    assistant: sampleAssistant(),
+    campaigns: empty ? ([] as StoredCampaign[]) : sampleCampaigns(),
+    promoCodes: empty ? ([] as StoredPromoCode[]) : samplePromoCodes(),
+    reviews: sampleReviews(empty),
+    tickets: empty ? ([] as TicketDetails[]) : sampleTickets(name),
+    leads: empty ? ([] as StoredLead[]) : sampleLeads(),
+    settings: sampleSettings(name, empty),
+    services: empty ? [] : structuredClone(services),
+    technicians: empty ? [] : structuredClone(technicians),
     customers: empty ? [] : structuredClone(customers),
 
     /** `except` is a job that moves, so it does not block its own time. */
     calendar: (except?: string): Calendar => ({
-      hours: week(480, 1080, everyDay),
-      holidays: [],
-      workers: technicians,
+      hours: toHours(workspace.settings.hours.hours),
+      holidays: workspace.settings.hours.holidays,
+      workers: workspace.technicians
+        .filter(({ active }) => active)
+        .map((person) => ({ ...person, hours: toHours(person.hours) })),
       bookings: jobs.flatMap((job) =>
         job.technicianId && job.id !== except && job.status !== "cancelled"
           ? { ...job, technicianId: job.technicianId, buffer: 15 }

@@ -1,4 +1,4 @@
 export {
   InvoicesPage as default,
   generateMetadata,
-} from "@/_pages/business/invoices"
+} from "@/_pages/business/billing/invoices"

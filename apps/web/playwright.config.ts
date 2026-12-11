@@ -7,6 +7,9 @@ const baseURL = "http://localhost:3100"
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
+  // Two browsers leave room for the servers on a laptop with four cores
+  workers: 2,
+  expect: { timeout: 10_000 },
   forbidOnly: Boolean(process.env.CI),
   use: {
     baseURL,

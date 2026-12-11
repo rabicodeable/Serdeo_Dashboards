@@ -1,0 +1,35 @@
+{
+  "search": "Search questions",
+  "messages": "Messages",
+  "write": "Write an answer",
+  "writeAgain": "Write to open it again",
+  "send": "Send",
+  "close": "Close question",
+  "closed": "The question is closed",
+  "views": { "label": "Question views", "all": "All" },
+  "status": { "open": "Open", "answered": "Answered", "closed": "Closed" },
+  "topic": {
+    "billing": "Invoices and payments",
+    "bookings": "Bookings and calendar",
+    "whatsapp": "WhatsApp",
+    "assistant": "AI assistant",
+    "other": "Something else"
+  },
+  "columns": {
+    "subject": "Subject",
+    "topic": "About",
+    "status": "Status",
+    "updated": "Last message",
+    "business": "Business"
+  },
+  "help": {
+    "title": "Help",
+    "text": "Ask the Serdeo team",
+    "ask": "Ask a question",
+    "formText": "We answer here and by email.",
+    "question": "What happened?",
+    "questionHelp": "Please do not send passwords or card numbers.",
+    "empty": "No questions yet",
+    "emptyHelp": "If something is not clear, ask us."
+  }
+}

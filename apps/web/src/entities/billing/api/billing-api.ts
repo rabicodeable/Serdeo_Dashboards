@@ -13,19 +13,14 @@ import {
   type DocumentKind,
   type quoteAnswer,
 } from "@serdeo/contracts/billing"
-import { keepPreviousData, queryOptions } from "@tanstack/react-query"
+import { queryOptions } from "@tanstack/react-query"
 import { type z } from "zod"
 
 import { api } from "@/shared/api"
-import { type ListSearch } from "@/shared/list"
+import { listQuery } from "@/shared/list"
 
-const listQuery = <T extends z.ZodType>(name: string, schema: T) => ({
-  list: (search: ListSearch) =>
-    queryOptions({
-      queryKey: [name, "list", search],
-      queryFn: ({ signal }) => api(schema, `/${name}`, { search, signal }),
-      placeholderData: keepPreviousData,
-    }),
+const listQueries = <T extends z.ZodType>(name: string, schema: T) => ({
+  list: listQuery(name, schema),
 
   summary: queryOptions({
     queryKey: [name, "summary"],
@@ -44,16 +39,16 @@ const detailsQuery =
     })
 
 export const quoteQueries = {
-  ...listQuery("quotes", quoteList),
+  ...listQueries("quotes", quoteList),
   details: detailsQuery("quotes", quoteDetails),
 }
 
 export const invoiceQueries = {
-  ...listQuery("invoices", invoiceList),
+  ...listQueries("invoices", invoiceList),
   details: detailsQuery("invoices", invoiceDetails),
 }
 
-export const paymentQueries = listQuery("payments", paymentList)
+export const paymentQueries = listQueries("payments", paymentList)
 
 export const billingSettingsQuery = queryOptions({
   queryKey: ["billing-settings"],

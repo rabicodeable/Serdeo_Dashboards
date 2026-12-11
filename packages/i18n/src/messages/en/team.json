@@ -1,0 +1,39 @@
+{
+  "title": "Team",
+  "text": "Who does the work, with their skills and hours",
+  "new": "New team member",
+  "search": "Search name or phone",
+  "empty": "No team members yet",
+  "emptyHelp": "Add the people who visit your customers. Their hours decide which times are free.",
+  "stopped": "{name} gets no new jobs",
+  "restored": "{name} can get jobs again",
+  "days": "{count, plural, one {# day a week} other {# days a week}}",
+  "jobs": "{count, plural, =0 {No jobs} one {# job} other {# jobs}}",
+  "views": {
+    "label": "Team views",
+    "active": "Active",
+    "inactive": "Not active"
+  },
+  "columns": {
+    "name": "Name",
+    "skills": "Skills",
+    "days": "Works",
+    "off": "Next day off",
+    "upcoming": "Jobs ahead"
+  },
+  "form": {
+    "text": "Free times follow these skills and hours.",
+    "name": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "skillsHelp": "Only jobs that need one of these skills.",
+    "hours": "Working hours",
+    "daysOff": "Days off",
+    "save": "Save",
+    "saved": "{name} is saved",
+    "stop": "Deactivate",
+    "stopHelp": "For people who left. Their old jobs stay in the history.",
+    "restore": "Activate",
+    "restoreHelp": "Give this person jobs again."
+  }
+}

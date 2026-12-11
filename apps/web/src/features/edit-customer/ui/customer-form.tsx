@@ -4,11 +4,13 @@ import { customerInput, type Customer } from "@serdeo/contracts/customer"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { Controller } from "react-hook-form"
 
 import { Input } from "@serdeo/ui/components/input"
 import { Textarea } from "@serdeo/ui/components/textarea"
 import { toast } from "@serdeo/ui/components/toast"
 import { FormField } from "@serdeo/ui/patterns/form-field"
+import { SwitchRow } from "@serdeo/ui/patterns/switch-row"
 import { customerQueries, saveCustomer } from "@/entities/customer"
 import { FormWindow, useAppForm, useFormAction } from "@/shared/form"
 import { routes } from "@/shared/routes"
@@ -30,6 +32,7 @@ export function CustomerForm({
     email: customer?.email ?? "",
     address: customer?.address ?? "",
     notes: customer?.notes ?? "",
+    marketing: customer?.marketing ?? false,
   })
   const { control } = form
   const action = useFormAction(form, {
@@ -77,6 +80,18 @@ export function CustomerForm({
       <FormField control={control} name="notes" label={t("notes")} optional>
         {(field) => <Textarea {...field} />}
       </FormField>
+      <Controller
+        control={control}
+        name="marketing"
+        render={({ field }) => (
+          <SwitchRow
+            title={t("form.marketing")}
+            text={t("form.marketingHelp")}
+            checked={field.value}
+            onChange={field.onChange}
+          />
+        )}
+      />
     </FormWindow>
   )
 }

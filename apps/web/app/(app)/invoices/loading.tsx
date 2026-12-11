@@ -1,1 +1,1 @@
-export { InvoicesLoading as default } from "@/_pages/business/invoices"
+export { InvoicesLoading as default } from "@/_pages/business/billing/invoices"

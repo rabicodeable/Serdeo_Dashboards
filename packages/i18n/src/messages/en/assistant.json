@@ -1,0 +1,82 @@
+{
+  "title": "AI assistant",
+  "text": "Answers customers on WhatsApp and on your website",
+  "on": "On",
+  "off": "Off",
+  "isOn": "The assistant is on",
+  "isOff": "The assistant is off",
+  "turnOff": "Turn off",
+  "turnOffTitle": "Turn off the assistant?",
+  "turnOffText": "You answer every chat yourself. Chats it was answering move to \"Needs you\".",
+  "tabs": {
+    "label": "Assistant settings",
+    "overview": "Overview",
+    "behaviour": "Behaviour",
+    "questions": "Questions",
+    "website": "Website",
+    "test": "Test"
+  },
+  "results": {
+    "chats": "Chats answered",
+    "bookings": "Bookings made",
+    "leads": "New leads",
+    "handedOver": "Passed to you",
+    "thisMonth": "This month"
+  },
+  "credits": {
+    "title": "AI credits",
+    "label": "Used this month",
+    "usedOf": "{used, number} of {limit, number}",
+    "help": "One answer uses one credit. Without credits the assistant stops and chats wait for you. Customers never see an error.",
+    "low": "Most of this month's credits are used",
+    "lowHelp": "When they run out, new chats wait for you in the inbox.",
+    "empty": "The credits have run out",
+    "emptyHelp": "The assistant has stopped. New chats wait for you in the inbox."
+  },
+  "behaviour": {
+    "tone": "How it sounds",
+    "tones": {
+      "friendly": "Friendly",
+      "formal": "Formal",
+      "short": "Short and direct"
+    },
+    "instructions": "Your own instructions",
+    "instructionsHelp": "Prices, hours and free times come from your account. You do not need to write them here.",
+    "book": "Book a visit",
+    "bookHelp": "Only free times from your calendar.",
+    "change": "Move or cancel a booking",
+    "changeHelp": "Only for the customer who made the booking.",
+    "pay": "Send a payment link",
+    "payHelp": "Only for invoices you have issued.",
+    "rules": {
+      "auto": "Do it right away",
+      "ask": "Ask me first",
+      "off": "Not allowed"
+    }
+  },
+  "questions": {
+    "help": "Common questions with your answer. The assistant uses them in both languages.",
+    "question": "Question",
+    "answer": "Answer",
+    "add": "Add a question",
+    "remove": "Remove question {number}"
+  },
+  "website": {
+    "codeTitle": "Add the chat to your website",
+    "codeHelp": "Paste this code before the closing body tag of every page.",
+    "copy": "Copy code",
+    "copied": "The code is copied",
+    "show": "Show the chat on my website",
+    "showHelp": "Turn it off without removing the code.",
+    "greetingEn": "Greeting in English",
+    "greetingAr": "Greeting in Arabic",
+    "sites": "Your websites",
+    "sitesHelp": "One address on each line. The chat does not load anywhere else."
+  },
+  "test": {
+    "help": "Write as a customer, in English or Arabic. Nothing is booked or sent. For now this preview uses sample answers.",
+    "label": "Test chat",
+    "write": "Ask something",
+    "send": "Send"
+  }
+}

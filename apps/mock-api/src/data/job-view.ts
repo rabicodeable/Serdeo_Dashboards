@@ -2,7 +2,7 @@ import { type Job, type JobDetails } from "@serdeo/contracts/job"
 import { taxOn } from "@serdeo/domain/tax"
 
 import { Problem } from "../http"
-import { currency, taxRate, type StoredJob, type Workspace } from "./workspace"
+import { currency, type StoredJob, type Workspace } from "./workspace"
 
 const stageOf = ({ status, visit }: StoredJob): JobDetails["stage"] => {
   if (status === "closed") return "paid"
@@ -48,7 +48,7 @@ export function toJobDetails(
   stored: StoredJob,
 ): JobDetails {
   const { id, name, phone } = find(workspace.customers, stored.customerId)
-  const tax = taxOn(stored.price, taxRate)
+  const tax = taxOn(stored.price, workspace.settings.documents.taxRate)
   const invoice = workspace.invoices.find(
     ({ jobId, state }) => jobId === stored.id && state === "issued",
   )

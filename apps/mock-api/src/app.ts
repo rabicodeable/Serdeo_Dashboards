@@ -7,9 +7,13 @@ import { customerLinkRoutes } from "./routes/customer-link"
 import { catalogRoutes } from "./routes/catalog"
 import { customerRoutes } from "./routes/customers"
 import { dashboardRoutes } from "./routes/dashboard"
+import { growthRoutes } from "./routes/growth"
 import { jobRoutes } from "./routes/jobs"
+import { officeRoutes } from "./routes/office"
 import { photoRoutes } from "./routes/photos"
 import { platformRoutes } from "./routes/platform"
+import { supportRoutes } from "./routes/support"
+import { talkRoutes } from "./routes/talk"
 
 /** The same addresses and answers the real API will have. Data lives in memory. */
 export const createApp = ({ delay = 0 } = {}) =>
@@ -25,6 +29,10 @@ export const createApp = ({ delay = 0 } = {}) =>
     .route("/", dashboardRoutes)
     .route("/", platformRoutes)
     .route("/", billingRoutes)
+    .route("/", officeRoutes)
+    .route("/", talkRoutes)
+    .route("/", growthRoutes)
+    .route("/", supportRoutes)
     .route("/public", customerLinkRoutes)
     .route("/customers", customerRoutes)
     .route("/jobs", jobRoutes)

@@ -35,17 +35,17 @@ function find(c: Context<Env>): Found {
 }
 
 /** What has to be paid through this link now. */
-const toPay = ({ workspace, quote, invoice }: Found) => {
-  if (invoice) return balanceOf(workspace, invoice)
+const toPay = ({ quote, invoice }: Found) => {
+  if (invoice) return balanceOf(invoice)
   return quote.status === "approved" && !quote.depositPaid
-    ? totalsOf(workspace, quote).deposit
+    ? totalsOf(quote).deposit
     : 0
 }
 
 /** A job is finished when its invoice is fully paid. */
 export function closePaidJob(workspace: Workspace, invoice: StoredInvoice) {
   const job = workspace.jobs.find(({ id }) => id === invoice.jobId)
-  if (job?.status !== "completed" || balanceOf(workspace, invoice) > 0) return
+  if (job?.status !== "completed" || balanceOf(invoice) > 0) return
   job.status = "closed"
   job.events.push({
     id: randomUUID(),
@@ -94,7 +94,11 @@ export const customerLinkRoutes = new Hono<Env>()
     return answer(c, found)
   })
   .post("/documents/:token/checkout", (c) => {
-    if (toPay(find(c)) <= 0) throw new Problem("conflict")
+    const found = find(c)
+    if (toPay(found) <= 0) throw new Problem("conflict")
+    if (!found.workspace.settings.connections.card) {
+      throw new Problem("payments-off")
+    }
     return c.json({ url: `/api/public/checkout/${c.req.param("token")}` })
   })
 

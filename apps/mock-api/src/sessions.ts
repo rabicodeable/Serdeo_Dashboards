@@ -1,7 +1,9 @@
+import { type Feature } from "@serdeo/access/features"
 import { type Permission } from "@serdeo/access/permissions"
 import { roles, type Role } from "@serdeo/access/roles"
 import { randomUUID } from "node:crypto"
 
+import { featuresOf } from "./data/plans"
 import { createPlatform, type Platform } from "./data/platform"
 import { createWorkspace, type Workspace } from "./data/workspace"
 
@@ -20,6 +22,7 @@ export type Account = {
 export type SignedIn = {
   account: Account
   permissions: readonly Permission[]
+  features: readonly Feature[]
   business: { readOnly: boolean } | null
   workspace: Workspace
   platform: Platform
@@ -60,14 +63,19 @@ const limit = 500
 
 export function startSession(account: Account) {
   const token = randomUUID()
+  const workspace = createWorkspace({
+    name: account.business ?? "",
+    empty: account.empty,
+  })
   sessions.set(token, {
     account,
     permissions: roles[account.role],
     business: account.business ? { readOnly: account.readOnly ?? false } : null,
-    workspace: createWorkspace({
-      name: account.business ?? "",
-      empty: account.empty,
-    }),
+    workspace,
+    // Read each time: a new plan works right away
+    get features() {
+      return account.business ? featuresOf(workspace.settings) : []
+    },
     platform: createPlatform(),
   })
   const oldest = sessions.keys().next().value

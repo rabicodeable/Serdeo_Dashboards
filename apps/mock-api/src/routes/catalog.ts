@@ -10,7 +10,8 @@ export const catalogRoutes = new Hono<Env>()
     c.json(
       c
         .get("session")
-        .workspace.services.map(({ id, name, duration, price }) => ({
+        .workspace.services.filter(({ active }) => active)
+        .map(({ id, name, duration, price }) => ({
           id,
           name,
           duration,

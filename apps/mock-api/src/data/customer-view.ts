@@ -21,9 +21,6 @@ export function toCustomer(
     currency,
     jobs: jobs.length,
     paid: invoices.reduce((sum, invoice) => sum + paidOn(invoice), 0),
-    owed: invoices.reduce(
-      (sum, invoice) => sum + balanceOf(workspace, invoice),
-      0,
-    ),
+    owed: invoices.reduce((sum, invoice) => sum + balanceOf(invoice), 0),
   }
 }

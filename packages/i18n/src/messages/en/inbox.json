@@ -1,0 +1,71 @@
+{
+  "title": "Inbox",
+  "text": "WhatsApp and website chats together",
+  "search": "Search chats",
+  "choose": "Choose a chat",
+  "chooseHelp": "Messages from WhatsApp and your website are on the list.",
+  "empty": "No chats here",
+  "emptyHelp": "New messages show up by themselves.",
+  "visitor": "Website visitor",
+  "unread": "New messages:",
+  "messages": "Messages",
+  "takeOver": "Take over",
+  "handBack": "Let the assistant answer",
+  "reopen": "Open again",
+  "close": "Close chat",
+  "call": "Call",
+  "openCustomer": "Open customer",
+  "saveLead": "Save as lead",
+  "leadSaved": "Saved. You can find this person in Leads.",
+  "write": "Write a message",
+  "writeNote": "Write a private note",
+  "send": "Send",
+  "addNote": "Add note",
+  "views": {
+    "label": "Chat views",
+    "open": "Open",
+    "needs": "Needs you",
+    "closed": "Closed"
+  },
+  "channel": { "whatsapp": "WhatsApp", "website": "Website" },
+  "mode": {
+    "assistant": "AI answers",
+    "needs": "Needs you",
+    "team": "You answer",
+    "closed": "Closed"
+  },
+  "from": {
+    "assistant": "AI assistant",
+    "team": "Team",
+    "note": "Private note"
+  },
+  "kind": {
+    "label": "What to write",
+    "message": "Message",
+    "note": "Private note"
+  },
+  "reason": {
+    "discount": "The customer asked for a lower price",
+    "person": "The customer wants to talk to a person",
+    "credits": "The AI credits have run out",
+    "help": "The assistant waits. Your answer takes over this chat."
+  },
+  "event": {
+    "taken-over": "You took over. The assistant is quiet here.",
+    "handed-back": "The assistant answers again.",
+    "closed": "The chat is closed.",
+    "reopened": "The chat is open again.",
+    "marketing-stopped": "This customer gets no more marketing messages."
+  },
+  "template": {
+    "label": "Choose a ready message",
+    "why": "The customer has not written for 24 hours, so WhatsApp only allows approved messages. Meta charges for each one.",
+    "reminder": "Reminder about the booking",
+    "invoice": "Invoice is ready to pay",
+    "followUp": "Do you still need help?"
+  },
+  "cannot": {
+    "gone": "This visitor left no contact details, so you cannot answer.",
+    "disconnected": "WhatsApp is not connected. Connect it in Settings to answer."
+  }
+}

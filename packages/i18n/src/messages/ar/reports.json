@@ -1,0 +1,47 @@
+{
+  "title": "التقارير",
+  "download": "تنزيل",
+  "nothing": "لا يوجد شيء في هذه الفترة.",
+  "range": {
+    "label": "الفترة",
+    "days": "{count, plural, few {# أيام} other {# يومًا}}"
+  },
+  "tabs": {
+    "label": "التقارير",
+    "money": "المال",
+    "bookings": "الحجوزات",
+    "team": "الفريق",
+    "customers": "العملاء"
+  },
+  "csv": { "date": "التاريخ", "name": "الاسم" },
+  "change": "{change} مقارنة بالفترة السابقة",
+  "inPeriod": "في هذه الفترة",
+  "income": "الدخل",
+  "received": "المدفوعات المستلمة",
+  "averageJob": "متوسط قيمة العمل",
+  "completedJobs": "{count, plural, =0 {لا أعمال مكتملة} one {عمل مكتمل} two {عملان مكتملان} few {# أعمال مكتملة} other {# عملًا مكتملًا}}",
+  "unpaid": "لم يُدفع بعد",
+  "invoices": "{count, plural, =0 {لا فواتير} one {فاتورة واحدة} two {فاتورتان} few {# فواتير} other {# فاتورة}}",
+  "incomeByDay": "الدخل عبر الوقت",
+  "byService": "العمل المكتمل حسب الخدمة",
+  "byMethod": "طرق دفع العملاء",
+  "bookings": "الحجوزات",
+  "completed": "المكتملة",
+  "cancelled": "الملغاة",
+  "bookingsByDay": "الحجوزات عبر الوقت",
+  "funnel": "من العميل المحتمل إلى قبول العرض",
+  "steps": {
+    "leads": "عملاء محتملون جدد",
+    "quotes": "عروض مرسلة",
+    "approved": "عروض مقبولة"
+  },
+  "bySource": "مصادر الحجوزات",
+  "booked": "الوقت المحجوز",
+  "hours": "{hours, number} س",
+  "workValue": "قيمة العمل",
+  "newCustomers": "عملاء جدد",
+  "activeCustomers": "لديهم زيارة",
+  "returningCustomers": "عادوا من جديد",
+  "returningHelp": "لديهم زيارة سابقة",
+  "topCustomers": "العملاء الأكثر دفعًا"
+}

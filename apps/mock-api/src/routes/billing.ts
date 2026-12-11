@@ -76,7 +76,7 @@ const summary = <T>(rows: T[], amount: (row: T) => number) => ({
 
 export const billingRoutes = new Hono<Env>()
   .get("/billing/settings", allow("invoice.view"), (c) =>
-    c.json({ currency, ...workspaceOf(c).billing }),
+    c.json({ currency, ...workspaceOf(c).settings.documents }),
   )
 
   .get("/quotes", allow("quote.view"), (c) => {
@@ -123,8 +123,10 @@ export const billingRoutes = new Hono<Env>()
   .post("/quotes", allow("quote.manage"), async (c) => {
     const { quotes } = workspaceOf(c)
     const { lines, ...input } = await body(c, documentInput)
+    const { documents } = workspaceOf(c).settings
     const quote: StoredQuote = {
       ...input,
+      taxRate: documents.taxRate,
       id: newToken(),
       number: nextNumber("Q", quotes),
       lines: toLines(lines),
@@ -155,6 +157,8 @@ export const billingRoutes = new Hono<Env>()
       validUntil: dayFromToday(input.days),
       message: "",
       token: "",
+      taxRate: workspaceOf(c).settings.documents.taxRate,
+      business: undefined,
     })
     return answer(c, "quotes", quote)
   })
@@ -169,6 +173,7 @@ export const billingRoutes = new Hono<Env>()
     const quote = readQuote(c)
     check(quote.status === "draft")
     quote.status = "sent"
+    quote.business = { ...workspaceOf(c).settings.profile }
     quote.token = newToken()
     return answer(c, "quotes", quote)
   })
@@ -202,6 +207,7 @@ export const billingRoutes = new Hono<Env>()
     const quote = readQuote(c)
     const copy: StoredQuote = {
       ...quote,
+      business: undefined,
       id: newToken(),
       number: nextNumber("Q", quotes),
       lines: quote.lines.map((line) => ({
@@ -226,16 +232,17 @@ export const billingRoutes = new Hono<Env>()
     const quote = readQuote(c)
     const { invoice } = toQuoteDetails(workspace, quote)
     check(quote.status === "approved" && !invoice)
-    const draft = draftInvoice({
+    const draft = draftInvoice(workspace, {
       customerId: quote.customerId,
+      taxRate: quote.taxRate,
       quoteId: quote.id,
       lines: copyLines(quote),
       discount: quote.discount,
-      days: workspace.billing.invoiceDays,
+      days: workspace.settings.documents.invoiceDays,
       note: quote.note,
     })
     if (quote.depositPaid) {
-      const { deposit } = totalsOf(workspace, quote)
+      const { deposit } = totalsOf(quote)
       draft.payments.push(toPayment(deposit, "card", undefined, quote.number))
     }
     workspace.invoices.push(draft)
@@ -299,7 +306,7 @@ export const billingRoutes = new Hono<Env>()
       c,
       documentInput,
     )
-    const draft = draftInvoice({
+    const draft = draftInvoice(workspaceOf(c), {
       customerId,
       discount,
       days,
@@ -323,6 +330,7 @@ export const billingRoutes = new Hono<Env>()
       days,
       note,
       lines: toLines(lines),
+      taxRate: workspaceOf(c).settings.documents.taxRate,
     })
     return answer(c, "invoices", invoice)
   })
@@ -341,7 +349,7 @@ export const billingRoutes = new Hono<Env>()
   })
   .post("/invoices/:id/remind", allow("invoice.manage"), (c) => {
     const invoice = readInvoice(c)
-    check(balanceOf(workspaceOf(c), invoice) > 0)
+    check(balanceOf(invoice) > 0)
     return answer(c, "invoices", invoice)
   })
   .post("/invoices/:id/payments", allow("payment.record"), async (c) => {
@@ -349,7 +357,7 @@ export const billingRoutes = new Hono<Env>()
     const invoice = readInvoice(c)
     const input = await body(c, manualPaymentInput)
     if (input.date > dayFromToday(0)) throw new Problem("invalid")
-    const balance = balanceOf(workspace, invoice)
+    const balance = balanceOf(invoice)
     check(balance > 0)
     if (input.amount > balance) throw new Problem("amount-too-high")
     invoice.payments.push(
@@ -384,8 +392,9 @@ export const billingRoutes = new Hono<Env>()
     const invoice = readInvoice(c)
     check(invoice.state === "void")
     const { customerId, jobId, quoteId, discount, days, note } = invoice
-    const draft = draftInvoice({
+    const draft = draftInvoice(workspaceOf(c), {
       customerId,
+      taxRate: invoice.taxRate,
       jobId,
       quoteId,
       discount,

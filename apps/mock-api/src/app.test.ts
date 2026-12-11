@@ -1,3 +1,5 @@
+import { invoiceDetails, invoiceList } from "@serdeo/contracts/billing"
+import { settings } from "@serdeo/contracts/settings"
 import { jobDetails, jobList } from "@serdeo/contracts/job"
 import { session } from "@serdeo/contracts/auth"
 import { describe, expect, it } from "vitest"
@@ -111,5 +113,29 @@ describe("jobs", () => {
     expect((await post("/jobs", input, cookie)).status).toBe(201)
     const again = await post("/jobs", input, cookie)
     expect(await again.json()).toEqual({ code: "time-taken" })
+  })
+})
+
+describe("settings", () => {
+  it("never changes an issued invoice when the tax or address changes", async () => {
+    const cookie = await signIn()
+    const read = async (path: string) => (await get(path, cookie)).json()
+    const { items } = invoiceList.parse(await read("/invoices?view=unpaid"))
+    const path = `/invoices/${items[0]?.id}`
+    const before = invoiceDetails.parse(await read(path))
+
+    const { profile, documents } = settings.parse(await read("/settings"))
+    const change = (form: string, data: unknown) =>
+      app.request(`/settings/${form}`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+        headers: { cookie, "x-serdeo-client": "web" },
+      })
+    await change("profile", { ...profile, address: "New street 1" })
+    const saved = await change("documents", { ...documents, taxRate: 0 })
+    expect(saved.status).toBe(200)
+
+    expect(invoiceDetails.parse(await read(path))).toEqual(before)
+    expect((await change("constructor", {})).status).toBe(404)
   })
 })

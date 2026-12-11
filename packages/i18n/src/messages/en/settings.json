@@ -1,0 +1,107 @@
+{
+  "title": "Settings",
+  "profile": {
+    "title": "Business details",
+    "text": "Name, contact and tax number on your documents",
+    "name": "Business name",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "taxNumber": "Tax number",
+    "taxNumberHelp": "Printed on every quote and invoice."
+  },
+  "hours": {
+    "title": "Opening hours",
+    "text": "When customers can book, and your holidays",
+    "week": "Week",
+    "weekHelp": "Booked jobs stay when you change the hours.",
+    "holidays": "Holidays",
+    "holidaysHelp": "Nobody can book on these days."
+  },
+  "booking": {
+    "title": "Online booking",
+    "text": "Rules for bookings from your website and WhatsApp",
+    "autoConfirm": "Confirm bookings by themselves",
+    "autoConfirmHelp": "Turn this off to check every booking first.",
+    "noticeHours": "Shortest notice (hours)",
+    "noticeHoursHelp": "Nobody can book a visit sooner than this.",
+    "daysAhead": "How far ahead (days)",
+    "daysAheadHelp": "The last day customers can choose.",
+    "cancelHours": "Free cancelling until (hours before)",
+    "cancelHoursHelp": "After this, customers have to call you."
+  },
+  "documents": {
+    "title": "Quotes and invoices",
+    "text": "Tax and the usual number of days",
+    "taxRate": "Tax rate",
+    "taxRateHelp": "Used for new quotes and invoices.",
+    "quoteDays": "Quotes are valid for (days)",
+    "invoiceDays": "Invoices are due after (days)"
+  },
+  "connections": {
+    "title": "Payments and WhatsApp",
+    "text": "Connect your own accounts",
+    "on": "Connected",
+    "off": "Not connected",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "connected": "{name} is connected",
+    "disconnected": "{name} is disconnected",
+    "disconnectTitle": "Disconnect {name}?",
+    "card": {
+      "name": "Card payments",
+      "text": "Customers pay by card through Stripe or Tap. The money goes straight to your account.",
+      "off": "Customers can no longer pay from the link. You can still record cash and transfers."
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "text": "Send quotes, payment links and reminders from your own number.",
+      "off": "No messages are sent any more, and the AI assistant stops answering there."
+    }
+  },
+  "plan": {
+    "title": "Plan and usage",
+    "text": "What you use and what you pay",
+    "usage": "Used this month",
+    "usedOf": "{used, number} of {limit, number}",
+    "renews": "Starts again on {date}.",
+    "usageOf": {
+      "aiCredits": "AI credits",
+      "messages": "WhatsApp messages",
+      "campaigns": "Campaigns"
+    },
+    "current": "Your plan",
+    "perMonth": "per month",
+    "choose": "Choose {plan}",
+    "change": "Change plan",
+    "changeTitle": "Change to {plan}?",
+    "changeText": "You pay {price} per month from {date}. New features work right away.",
+    "changed": "You are now on {plan}",
+    "starter": {
+      "name": "Starter",
+      "text": "Bookings, jobs, quotes, invoices and payments."
+    },
+    "business": {
+      "name": "Business",
+      "text": "Everything in Starter, plus WhatsApp, marketing and all reports."
+    },
+    "pro": {
+      "name": "Pro AI",
+      "text": "Everything in Business, plus the AI assistant that answers and books."
+    }
+  },
+  "security": {
+    "title": "Password and devices",
+    "text": "Keep your account safe",
+    "password": "Password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "newPasswordHelp": "At least 10 characters, with a letter and a number.",
+    "changePassword": "Change password",
+    "passwordChanged": "Your password is changed",
+    "devices": "Signed-in devices",
+    "thisDevice": "This device",
+    "signOutOthers": "Sign out the others",
+    "signedOut": "The other devices are signed out"
+  }
+}

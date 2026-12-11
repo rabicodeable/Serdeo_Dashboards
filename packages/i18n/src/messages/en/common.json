@@ -46,5 +46,7 @@
   "linkCopied": "The link is copied",
   "customerView": "See customer page",
   "copyLink": "Copy link",
-  "print": "Print or save as PDF"
+  "print": "Print or save as PDF",
+  "saveChanges": "Save changes",
+  "changesSaved": "Changes are saved"
 }

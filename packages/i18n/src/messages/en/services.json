@@ -1,0 +1,58 @@
+{
+  "title": "Services",
+  "text": "What customers can book and what it costs",
+  "new": "New service",
+  "search": "Search services",
+  "empty": "No services yet",
+  "emptyHelp": "Add what you do, with a price and a duration. Then customers can book it.",
+  "archived": "{name} is archived",
+  "restored": "{name} can be booked again",
+  "minutes": "{minutes, number} min",
+  "onlineFor": "Online booking of {name}",
+  "views": {
+    "label": "Service views",
+    "active": "Active",
+    "archived": "Archived"
+  },
+  "columns": {
+    "name": "Service",
+    "skill": "Skill",
+    "duration": "Duration",
+    "price": "Price",
+    "online": "Online booking"
+  },
+  "skill": {
+    "plumbing": "Plumbing",
+    "hvac": "Heating and cooling",
+    "electrical": "Electrical",
+    "cleaning": "Cleaning"
+  },
+  "priceType": {
+    "fixed": "Fixed price",
+    "from": "Starting from",
+    "hourly": "Per hour",
+    "quote": "Price by quote"
+  },
+  "priceText": {
+    "fixed": "{price}",
+    "from": "From {price}",
+    "hourly": "{price} per hour"
+  },
+  "form": {
+    "edit": "Edit service",
+    "text": "A new price is used for new bookings only. Old quotes and invoices do not change.",
+    "nameEn": "Name in English",
+    "nameAr": "Name in Arabic",
+    "priceType": "Kind of price",
+    "duration": "Duration (minutes)",
+    "buffer": "Travel time after (minutes)",
+    "bufferHelp": "Kept free before the next visit.",
+    "onlineHelp": "Customers can choose it on your booking page.",
+    "save": "Save service",
+    "saved": "The service is saved",
+    "archive": "Archive",
+    "archiveHelp": "Nobody can book it any more. Booked jobs stay.",
+    "restore": "Restore",
+    "restoreHelp": "Make it possible to book it again."
+  }
+}

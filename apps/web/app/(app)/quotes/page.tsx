@@ -1,4 +1,4 @@
 export {
   QuotesPage as default,
   generateMetadata,
-} from "@/_pages/business/quotes"
+} from "@/_pages/business/billing/quotes"

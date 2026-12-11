@@ -1,0 +1,19 @@
+{
+  "seePlans": "See plans",
+  "inbox": {
+    "title": "All chats in one place",
+    "text": "Answer WhatsApp and website chats here, together with your team. This needs the Business plan."
+  },
+  "assistant": {
+    "title": "Let the AI assistant answer and book",
+    "text": "It answers on WhatsApp and on your website, day and night, in English and Arabic. This needs the Pro AI plan."
+  },
+  "whatsapp-campaigns": {
+    "title": "Campaigns on WhatsApp",
+    "text": "Reach customers where they read every message. This needs the Business plan."
+  },
+  "advanced-reports": {
+    "title": "See what brings the most work",
+    "text": "Lead sources, results for each technician and returning customers. This needs the Business plan."
+  }
+}

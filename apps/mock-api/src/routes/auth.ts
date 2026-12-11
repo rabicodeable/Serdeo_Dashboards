@@ -63,10 +63,11 @@ const signIn = (c: Context, account: Account) => {
 
 export const authRoutes = new Hono<Env>()
   .get("/session", allow(), (c) => {
-    const { account, permissions } = c.get("session")
+    const { account, permissions, features } = c.get("session")
     return c.json({
       user: { id: account.email, name: account.name, email: account.email },
       permissions: [...permissions],
+      features: [...features],
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       business: account.business
         ? {

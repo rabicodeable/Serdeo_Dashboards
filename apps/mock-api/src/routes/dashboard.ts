@@ -23,7 +23,7 @@ export const dashboardRoutes = new Hono<Env>().get(
         .filter(({ date }) => test(date))
         .reduce((sum, { amount, refunded }) => sum + amount - refunded, 0)
     const unpaid = workspace.invoices
-      .map((invoice) => balanceOf(workspace, invoice))
+      .map((invoice) => balanceOf(invoice))
       .filter((balance) => balance > 0)
 
     const between = (from: number, to: number) =>

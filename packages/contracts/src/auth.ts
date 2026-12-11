@@ -1,3 +1,4 @@
+import { features } from "@serdeo/access/features"
 import { permissions } from "@serdeo/access/permissions"
 import { z } from "zod"
 
@@ -26,6 +27,8 @@ export const signInResult = z.object({
 export const session = z.object({
   user: z.object({ id, name: z.string(), email: z.string() }),
   permissions: z.array(z.enum(permissions)),
+  /** What the plan of the business includes. */
+  features: z.array(z.enum(features)),
   /** Of the business, so everyone in the office sees the same times. */
   timeZone: z.string(),
   /** Empty for Serdeo staff. */

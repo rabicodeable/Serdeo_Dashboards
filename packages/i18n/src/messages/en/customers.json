@@ -37,6 +37,8 @@
     "add": "Add customer",
     "save": "Save changes",
     "added": "{name} is added",
-    "saved": "Changes are saved"
+    "saved": "Changes are saved",
+    "marketing": "Agreed to marketing",
+    "marketingHelp": "Only turn this on when the customer said yes."
   }
 }

@@ -89,9 +89,9 @@ apps/web/
 │  ├─ _pages/
 │  │  ├─ account/                    sign-in, sign-up, verify, reset-password
 │  │  ├─ business/                   onboarding, dashboard, calendar, jobs, job, customers,
-│  │  │                              customer, customer-import, leads, quotes, quote, invoices,
-│  │  │                              invoice, payments, services, team, inbox, ai-assistant,
-│  │  │                              marketing, reports, settings, help
+│  │  │                              customer, customer-import, leads, services, team, inbox,
+│  │  │                              assistant, marketing, reports, settings, help
+│  │  │  └─ billing/                 quotes, quote, invoices, invoice, edit-document, payments
 │  │  ├─ admin/                      overview, businesses, business, subscriptions, billing,
 │  │  │                              usage, integrations, marketing, support, health, settings
 │  │  └─ public/                     customer-document (quote or invoice behind a link)
@@ -197,7 +197,7 @@ apps/mock-api/src/
 
 | I am adding | Put it in |
 |---|---|
-| A new page | `_pages/business` or `_pages/admin`, plus one route file in `app/` |
+| A new page | `_pages/business` or `_pages/admin`, plus one route file in `app/`. At most 20 folders in a group, then make a subgroup such as `business/billing` |
 | A part used on one page | That page's `ui/` folder |
 | An action used on 2 or more pages | `features/` |
 | A request for data | The entity's `api/` folder |

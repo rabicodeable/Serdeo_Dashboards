@@ -1,0 +1,7 @@
+{
+  "closed": "Closed",
+  "from": "{day}, from",
+  "to": "{day}, to",
+  "addDay": "Add a date",
+  "removeDay": "Remove {day}"
+}

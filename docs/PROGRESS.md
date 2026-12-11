@@ -4,7 +4,7 @@ Update at the end of every work session. Keep it short.
 
 **Current phase:** Frontend build. F1 to F3 done, F4 and F5 in progress (`FRONTEND.md`, section 11)
 **Last updated:** 2026-12-11
-**Next task:** Services, Team, Leads, Settings, then the other pages below. Copy the pattern of Jobs (`_pages/business/jobs`, `_pages/business/job`)
+**Next task:** the other super-admin pages below, then Onboarding and Import. Copy the pattern of Jobs (`_pages/business/jobs`, `_pages/business/job`)
 
 ## Phases
 
@@ -24,7 +24,7 @@ Done means: English and Arabic, phone, tablet and computer, loading, empty and e
 | Dashboard | Done | To do |
 |---|---|---|
 | Sign-in | Sign in, sign up, code, forgot and reset password. Google is simulated | Real Google client ID |
-| Business | Home, Calendar, Jobs, Job, New job, Move job, Customers, Customer, Quotes, Invoices, Payments, public quote and payment page | Services, Team, Leads, Settings, Import, Inbox, AI assistant, Marketing, Reports, Help, Onboarding |
+| Business | Home, Calendar, Jobs, Job, New job, Move job, Customers, Customer, Quotes, Invoices, Payments, public quote and payment page, Services, Team, Leads, Settings, Inbox, AI assistant, Marketing, Reports, Help | Import, Onboarding, notifications, leads board |
 | Super admin | Overview, Businesses, Business details | Subscriptions, Billing, Usage, Integrations, Marketing, Support, Health, Settings |
 
 ## Design approval
@@ -62,3 +62,4 @@ Still sample or simulated: prices, payments, WhatsApp sending, AI replies, expor
 | 2026-12-11 | F1: project, theme, English and Arabic, security headers, form checks, own dropdown and date picker, lint and folder rules, unit and browser tests |
 | 2026-12-11 | F2 and F3: shared components, Iconsax, sample-data API, permissions, app menu and phone tab bar, sign-in pages, Home, Jobs, super-admin Overview and Businesses. 76 browser tests |
 | 2026-12-11 | Calendar, moving a job, Customers, Quotes, Invoices, Payments, document editor, the page a customer opens from a link. 128 browser tests |
+| 2026-12-11 | Services, Team, Leads, Settings, Inbox, AI assistant, Marketing, Reports, Help. Plan features lock pages (`session.features`). Quotes and invoices keep their own tax rate and business details. 260 browser tests |

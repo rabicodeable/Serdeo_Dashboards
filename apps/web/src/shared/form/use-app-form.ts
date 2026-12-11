@@ -26,5 +26,7 @@ export function useAppForm<Input extends FieldValues, Output>(
     }),
     defaultValues,
     mode: "onTouched",
+    // An error moves what is below it. Not while a finger is on its way to a button there
+    delayError: 250,
   })
 }

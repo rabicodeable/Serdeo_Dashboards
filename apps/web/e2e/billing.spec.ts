@@ -49,6 +49,7 @@ test("a quote goes from draft to signed, paid deposit and invoice", async ({
   await press(page, /Pay deposit/)
   await page.getByRole("button", { name: "Try a declined card" }).click()
   await expect(page.getByText("did not go through")).toBeVisible()
+  await page.waitForLoadState("networkidle")
   await press(page, /Pay deposit/)
   await page.getByRole("button", { name: "Pay now" }).click()
   await expect(page.getByRole("button", { name: /Pay deposit/ })).toHaveCount(0)

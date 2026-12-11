@@ -43,7 +43,7 @@ export function SearchInput({
   }
 
   return (
-    <div className="relative w-full md:w-80">
+    <div className="relative w-full max-w-full md:w-80">
       <span className="pointer-events-none absolute inset-y-0 start-3 grid place-items-center text-muted-foreground">
         {busy ? <Spinner /> : <SearchIcon className="size-4.5" />}
       </span>

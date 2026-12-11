@@ -17,7 +17,7 @@ export const Segmented = <V extends string>({
   <div
     role="group"
     aria-label={label}
-    className="inline-flex shrink-0 rounded-lg bg-secondary p-0.5"
+    className="inline-flex shrink-0 self-start rounded-lg bg-secondary p-0.5"
   >
     {options.map((option) => (
       <button

@@ -48,6 +48,13 @@ export const code = filled.refine((value) => /^\d{6}$/.test(value), {
 /** A calendar day without a time zone, for example 2026-12-31. */
 export const isoDate = filled.pipe(z.iso.date())
 
+/** A day, or an empty string while nothing is chosen. */
+export const optionalDate = z
+  .string()
+  .refine((value) => !value || isoDate.safeParse(value).success, {
+    params: { message: "date" },
+  })
+
 export const id = z.string().min(1).max(64)
 
 /** Whole minor units (cents, fils). Never a fraction. */

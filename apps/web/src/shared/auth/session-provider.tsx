@@ -1,5 +1,6 @@
 "use client"
 
+import { type Feature } from "@serdeo/access/features"
 import { can, type Permission } from "@serdeo/access/permissions"
 import { type Session } from "@serdeo/contracts/auth"
 import { createContext, use, type ReactNode } from "react"
@@ -27,4 +28,10 @@ export const useTimeZone = () => use(SessionContext)?.timeZone ?? "UTC"
 export function useCan() {
   const session = useSession()
   return (permission: Permission) => can(session, permission)
+}
+
+/** `const has = useFeature()`, then `has("assistant")`: does the plan include it? */
+export function useFeature() {
+  const { features } = useSession()
+  return (feature: Feature) => features.includes(feature)
 }
