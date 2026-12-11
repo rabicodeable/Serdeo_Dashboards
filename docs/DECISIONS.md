@@ -104,6 +104,7 @@ When managers are added: they can launch campaigns, with an owner-only setting.
 | D-80 | Moving a lead to Lost always asks for a reason: a suggested one (saved as a key, so it reads in both languages) or the owner's own words. The suggested list is fixed for now; the business can edit it later in settings | LEAD-05 |
 | D-81 | Converting a lead: "Make a customer" only links it; "Write a quote" moves it to Quote sent; "Book a job" wins it. The same phone number is always the same customer | LEAD-04, no duplicate customers |
 | D-82 | Won and Lost columns show the newest 20; the rest are in the list view. Open columns show everything | The board stays fast as old leads pile up |
+| D-83 | Security review 2026-12-12. The real API must: refuse every change (signed in or not) without the `x-serdeo-client: web` header and a JSON body; trust `X-Forwarded-*` only from the web tier; use the cookie `__Host-session` (Secure, HttpOnly, SameSite=Lax, Path=/). The web app checks where a link from the API points before using it, sends demo accounts only when `DEMO=1`, and the `/api` pass-through can only reach `API_URL` | Stops sign-in forgery from other websites, faked IP addresses and redirects to other sites. The sample API follows the first rule; it keeps a plain `session` cookie because it runs over http |
 
 ## Waiting on the client
 

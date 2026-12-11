@@ -4,7 +4,7 @@ Update at the end of every work session. Keep it short.
 
 **Current phase:** Frontend build. F1 to F3 done, F4 and F5 in progress (`FRONTEND.md`, section 11)
 **Last updated:** 2026-12-11
-**Next task:** the final check: speed, accessibility, Arabic review, security review
+**Next task:** waiting on the client (see Waiting on the client in DECISIONS), then connect the real NestJS API. Possible speed work: make the shared JavaScript smaller (350–430 KB zipped per page today)
 
 ## Phases
 
@@ -67,3 +67,4 @@ Still sample or simulated: prices, payments, WhatsApp sending, AI replies, expor
 | 2026-12-12 | Set-up steps after sign-up (trade templates, hours, areas), set-up checklist on Home, customer import from CSV. 274 browser tests on the changed pages, 11 sample-API tests |
 | 2026-12-12 | Notifications (bell, page, unread counts on the menu) and a search menu (Ctrl+K) on every page. 13 sample-API tests |
 | 2026-12-12 | Leads board: columns by status, drag or menu to move, lost reason, one-step convert to customer, quote or job, follow-up notes and due follow-ups on Home. 15 sample-API tests |
+| 2026-12-12 | Final check. 374 browser tests pass on computer and phone, in English and Arabic, with accessibility checks on every page and on open windows and menus. Security review fixes (D-83). Speed on a slow phone: main content in about 1.3 s |

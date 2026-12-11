@@ -53,7 +53,7 @@ export function RequestForm({
       <div className="rounded-xl bg-secondary p-4">
         <p dir="auto">{request.message}</p>
         <a
-          href={`mailto:${request.email}`}
+          href={`mailto:${encodeURIComponent(request.email)}`}
           className="mt-1 inline-block font-medium text-primary underline-offset-4 hover:underline"
         >
           <bdi>{request.email}</bdi>

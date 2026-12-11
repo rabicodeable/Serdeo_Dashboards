@@ -1,6 +1,6 @@
 import { Hono } from "hono"
 
-import { onError, type Env } from "./http"
+import { onError, Problem, type Env } from "./http"
 import { authRoutes } from "./routes/auth"
 import { billingRoutes } from "./routes/billing"
 import { customerLinkRoutes } from "./routes/customer-link"
@@ -23,6 +23,19 @@ export const createApp = ({ delay = 0 } = {}) =>
   new Hono<Env>()
     .use(async (_, next) => {
       if (delay) await new Promise((resolve) => setTimeout(resolve, delay))
+      await next()
+    })
+    // Every change, signed in or not, must come from the app itself as JSON.
+    // Another website can post a plain form, but it cannot add this header
+    .use(async (c, next) => {
+      const type = c.req.header("content-type")
+      const changes = !["GET", "HEAD", "OPTIONS"].includes(c.req.method)
+      // Stands in for Stripe or Tap, which post their own payment form
+      const provider = c.req.path.startsWith("/public/checkout/")
+      const own =
+        c.req.header("x-serdeo-client") === "web" &&
+        (!type || type.startsWith("application/json"))
+      if (changes && !provider && !own) throw new Problem("forbidden")
       await next()
     })
     .onError(onError)

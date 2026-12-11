@@ -14,14 +14,19 @@ import { signIn } from "@/entities/account"
 import { FormError, useAppForm, useFormAction } from "@/shared/form"
 import { routes, safeNext } from "@/shared/routes"
 
-/** Sample accounts of the demo. They exist only in the sample-data API. */
-const demoAccounts = {
-  owner: "owner@serdeo.example",
-  admin: "admin@serdeo.example",
-} as const
-const demoPassword = "Serdeo-demo-1"
+/** Sample accounts. Sent by the server only in demo mode, so they are never in a real build. */
+export type DemoAccounts = {
+  password: string
+  emails: Record<"owner" | "admin", string>
+}
 
-export function SignInForm({ next, demo }: { next?: string; demo: boolean }) {
+export function SignInForm({
+  next,
+  demo,
+}: {
+  next?: string
+  demo?: DemoAccounts
+}) {
   const t = useTranslations("auth")
   const router = useRouter()
   const form = useAppForm(signInInput, { email: "", password: "" })
@@ -81,8 +86,8 @@ export function SignInForm({ next, demo }: { next?: string; demo: boolean }) {
                 disabled={pending}
                 onClick={(event) => {
                   form.reset({
-                    email: demoAccounts[account],
-                    password: demoPassword,
+                    email: demo.emails[account],
+                    password: demo.password,
                   })
                   submit(event)
                 }}

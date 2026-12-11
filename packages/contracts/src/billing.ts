@@ -12,6 +12,9 @@ const amount = must((value) => value >= 0 && value <= 1e10, "amount")
 const aboveZero = must((value) => value > 0 && value <= 1e10, "aboveZero")
 const percent = must((value) => value >= 0 && value <= 10_000, "percent")
 
+/** The page a customer opens without signing in. Empty until the document is sent. */
+const customerLink = z.union([z.literal(""), z.string().regex(/^\/p\/[\w-]+$/)])
+
 export const documentLineInput = z.object({
   name: text(160),
   quantity: aboveZero,
@@ -99,7 +102,7 @@ export const quoteDetails = quote.extend({
   message: z.string(),
   invoice: reference,
   /** Opens the customer page. Empty while it is a draft. */
-  link: z.string(),
+  link: customerLink,
 })
 
 export const invoiceStatuses = [
@@ -153,7 +156,7 @@ export const invoiceDetails = invoice.extend({
   job: reference,
   quote: reference,
   voidReason: z.string(),
-  link: z.string(),
+  link: customerLink,
 })
 
 export const paymentViews = ["all", "received", "refunded", "failed"] as const
@@ -228,7 +231,21 @@ export const quoteAnswer = z.discriminatedUnion("answer", [
 ])
 
 /** The payment page of Stripe or Tap. */
-export const checkout = z.object({ url: z.string() })
+/**
+ * Where the pay button goes: our own checkout page, or Stripe or Tap.
+ * Checked here, so a wrong answer from the server never sends a customer elsewhere.
+ */
+export const checkout = z.object({
+  url: z
+    .string()
+    .refine(
+      (url) =>
+        /^\/(?![/\\])\S*$/.test(url) ||
+        /^https:\/\/(checkout\.stripe\.com|([a-z0-9-]+\.)?tap\.company)\//.test(
+          url,
+        ),
+    ),
+})
 
 export type BillingSettings = z.infer<typeof billingSettings>
 export type CustomerDocument = z.infer<typeof customerDocument>

@@ -19,7 +19,11 @@ const post = (path: string, data: unknown = {}, cookie = "") =>
   app.request(path, {
     method: "POST",
     body: JSON.stringify(data),
-    headers: { cookie, "x-serdeo-client": "web" },
+    headers: {
+      cookie,
+      "x-serdeo-client": "web",
+      "content-type": "application/json",
+    },
   })
 
 const get = (path: string, cookie = "") =>
@@ -29,6 +33,19 @@ const signIn = async (email = "owner@serdeo.example") => {
   const response = await post("/auth/sign-in", { email, password })
   return response.headers.get("set-cookie")?.split(";")[0] ?? ""
 }
+
+describe("other websites", () => {
+  it("cannot sign someone in or change anything with a plain form", async () => {
+    const form = (path: string) =>
+      app.request(path, {
+        method: "POST",
+        body: JSON.stringify({ email: "owner@serdeo.example", password }),
+        headers: { "content-type": "text/plain" },
+      })
+    expect((await form("/auth/sign-in")).status).toBe(403)
+    expect((await form("/public/documents/any/answer")).status).toBe(403)
+  })
+})
 
 describe("sign-in", () => {
   it("asks staff for a code and gives each role its own permissions", async () => {
@@ -135,7 +152,11 @@ describe("settings", () => {
       app.request(`/settings/${form}`, {
         method: "PATCH",
         body: JSON.stringify(data),
-        headers: { cookie, "x-serdeo-client": "web" },
+        headers: {
+          cookie,
+          "x-serdeo-client": "web",
+          "content-type": "application/json",
+        },
       })
     await change("profile", { ...profile, address: "New street 1" })
     const saved = await change("documents", { ...documents, taxRate: 0 })
@@ -206,7 +227,11 @@ describe("new business", () => {
     app.request(path, {
       method: "PATCH",
       body: JSON.stringify(data),
-      headers: { cookie, "x-serdeo-client": "web" },
+      headers: {
+        cookie,
+        "x-serdeo-client": "web",
+        "content-type": "application/json",
+      },
     })
 
   it("saves each step of the set-up and moves to the next one", async () => {
@@ -326,7 +351,11 @@ describe("leads board", () => {
     app.request(path, {
       method,
       body: JSON.stringify(data),
-      headers: { cookie, "x-serdeo-client": "web" },
+      headers: {
+        cookie,
+        "x-serdeo-client": "web",
+        "content-type": "application/json",
+      },
     })
   const board = async (cookie: string) =>
     leadBoard.parse(await (await get("/leads/board", cookie)).json())

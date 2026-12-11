@@ -78,6 +78,11 @@ export const pathHeader = "x-serdeo-path"
 
 /** Where to go after sign-in. Only pages of this app, never another website. */
 export function safeNext(next: string | null | undefined) {
-  const isOwnPage = next && /^\/(?![/\\])[^\\]*$/.test(next)
-  return (isOwnPage ? next : routes.home) as Route
+  // Browsers drop tabs and line breaks from addresses, so "/\t/evil" would become "//evil"
+  if (!next?.startsWith("/") || /[\s\\]/.test(next)) return routes.home as Route
+  const base = "http://own.invalid"
+  const url = new URL(next, base)
+  return (
+    url.origin === base ? url.pathname + url.search + url.hash : routes.home
+  ) as Route
 }

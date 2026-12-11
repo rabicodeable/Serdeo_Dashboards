@@ -50,6 +50,6 @@ pnpm check     # format, lint, folder rules, types, unit tests
 pnpm build
 pnpm e2e       # browser tests, needs Chrome
 ```
-First time: copy `apps/web/.env.example` to `apps/web/.env.local`.
+First time: copy `apps/web/.env.example` to `apps/web/.env.local` and set `DEMO=1` there to see the demo sign-in buttons.
 Demo sign-in: buttons on the sign-in page. Every code is `123456`.
 Add a shadcn component: `cd packages/ui`, then `pnpm dlx shadcn@latest add <name>`.

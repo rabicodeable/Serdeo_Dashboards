@@ -23,8 +23,16 @@ export function proxy(request: NextRequest) {
 
   // The browser only ever talks to this address, so the session cookie stays first-party
   if (pathname.startsWith("/api/")) {
-    const target = pathname.slice("/api".length) + search
-    return NextResponse.rewrite(new URL(target, process.env.API_URL))
+    const api = new URL(process.env.API_URL ?? "")
+    const url = new URL(api)
+    // Set as a path, so "/api//other.example" can never reach another server
+    url.pathname =
+      api.pathname.replace(/\/$/, "") + pathname.slice("/api".length)
+    url.search = search
+    if (url.origin !== api.origin) {
+      return new NextResponse(null, { status: 400 })
+    }
+    return NextResponse.rewrite(url)
   }
 
   // A quick check for people who are clearly signed out. The API has the final word
