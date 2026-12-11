@@ -17,6 +17,7 @@ import reports from "./reports.json"
 import schedule from "./schedule.json"
 import services from "./services.json"
 import settings from "./settings.json"
+import setup from "./setup.json"
 import shell from "./shell.json"
 import team from "./team.json"
 import tickets from "./tickets.json"
@@ -42,6 +43,7 @@ export default {
   schedule,
   services,
   settings,
+  setup,
   shell,
   team,
   tickets,

@@ -66,6 +66,7 @@ const icons = {
   Subscription: "Crown1",
   Success: "TickCircle",
   Team: "Profile2User",
+  Upload: "DocumentUpload",
   Undo: "ArrowRotateLeft",
   User: "User",
   Warning: "Warning2",

@@ -21,6 +21,7 @@ export function describeIssue(issue: z.core.$ZodRawIssue): {
       return { key: formats[String(issue.format)] ?? "invalid" }
     case "too_small": {
       const min = Number(issue.minimum)
+      if (issue.origin === "array") return { key: "chooseOne" }
       if (issue.origin !== "string") return { key: "min", values: { min } }
       return min === 1
         ? { key: "required" }

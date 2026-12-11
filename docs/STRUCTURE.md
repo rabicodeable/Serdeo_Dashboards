@@ -36,6 +36,7 @@ apps/web/
 │  ├─ layout.tsx                     Language, direction, fonts, providers
 │  ├─ not-found.tsx
 │  ├─ global-error.tsx
+│  ├─ setup/                         Set-up steps after sign-up. FocusLayout: no menu
 │  ├─ (auth)/
 │  │  ├─ sign-in/page.tsx            One sign-in for every role
 │  │  ├─ sign-up/page.tsx
@@ -44,7 +45,6 @@ apps/web/
 │  ├─ (business)/                    Business owner
 │  │  ├─ layout.tsx                  Menu and header
 │  │  ├─ error.tsx
-│  │  ├─ onboarding/page.tsx
 │  │  ├─ dashboard/page.tsx
 │  │  ├─ calendar/page.tsx
 │  │  ├─ jobs/
@@ -87,9 +87,9 @@ apps/web/
 │  │  ├─ navigation/                 One menu list. Each item has its permission
 │  │  └─ styles/globals.css
 │  ├─ _pages/
-│  │  ├─ account/                    sign-in, sign-up, verify, reset-password
-│  │  ├─ business/                   onboarding, dashboard, calendar, jobs, job, customers,
-│  │  │                              customer, customer-import, leads, services, team, inbox,
+│  │  ├─ account/                    sign-in, sign-up, verify, reset-password, setup
+│  │  ├─ business/                   dashboard, calendar, jobs, job, customers,
+│  │  │                              customer, import, leads, services, team, inbox,
 │  │  │                              assistant, marketing, reports, settings, help
 │  │  │  └─ billing/                 quotes, quote, invoices, invoice, edit-document, payments
 │  │  ├─ admin/                      overview, businesses, business, subscriptions, billing,

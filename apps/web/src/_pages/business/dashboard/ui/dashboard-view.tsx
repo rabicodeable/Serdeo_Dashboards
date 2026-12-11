@@ -23,6 +23,7 @@ import { routes } from "@/shared/routes"
 import { DashboardSkeleton, LoadError, MoreLink } from "@/shared/ui"
 import { dashboardQuery } from "../api/dashboard-query"
 import { Attention } from "./attention"
+import { Checklist } from "./checklist"
 import { Visit } from "./visit"
 
 export function DashboardView() {
@@ -57,6 +58,8 @@ function LoadedDashboard({ data }: { data: Dashboard }) {
         description={format.date(format.today(), { dateStyle: "full" })}
         actions={can("job.manage") && <CreateJob />}
       />
+
+      <Checklist items={data.checklist} />
 
       <StatGrid>
         <StatCard

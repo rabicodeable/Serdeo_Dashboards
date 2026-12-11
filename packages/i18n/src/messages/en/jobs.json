@@ -74,7 +74,8 @@
     "widget": "Your website",
     "page": "Booking page",
     "whatsapp": "WhatsApp",
-    "ai": "AI assistant"
+    "ai": "AI assistant",
+    "import": "Import"
   },
   "events": {
     "created": "Job booked",

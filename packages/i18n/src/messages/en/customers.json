@@ -40,5 +40,79 @@
     "saved": "Changes are saved",
     "marketing": "Agreed to marketing",
     "marketingHelp": "Only turn this on when the customer said yes."
+  },
+  "import": {
+    "button": "Import",
+    "title": "Import customers",
+    "description": "Bring your customer list from a spreadsheet.",
+    "progress": "Step {step} of {total}",
+    "back": "Back",
+    "steps": {
+      "choose": "Choose a file",
+      "match": "Match columns",
+      "check": "Check rows"
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address"
+    },
+    "choose": {
+      "drop": "Drop a CSV file here",
+      "types": "CSV file, up to 2 MB and 5,000 customers. In Excel: File, Save as, CSV.",
+      "pick": "Choose a file",
+      "paste": "Or paste the rows",
+      "pasteHelp": "Copy the rows in Excel or Google Sheets and paste them here.",
+      "usePasted": "Use these rows",
+      "sample": "Download a sample file",
+      "consent": "Imported customers don't get marketing messages until they agree.",
+      "tooBig": "This file is larger than 2 MB. Split it into smaller files.",
+      "tooMany": "This file has more than 5,000 customers. Split it into smaller files.",
+      "empty": "We found no rows. Check that it is a CSV file.",
+      "notCsv": "Choose a CSV file. In Excel: File, Save as, CSV."
+    },
+    "match": {
+      "title": "Which column is which?",
+      "description": "We guessed from the column names. Check them before you go on.",
+      "heading": "The first row has the column names",
+      "headingHelp": "Turn this off when the first row is a customer.",
+      "column": "Column {number}",
+      "none": "Not in the file",
+      "preview": "First rows",
+      "check": "Check {count, plural, one {# row} other {# rows}}"
+    },
+    "check": {
+      "new": "New customers",
+      "exists": "Already saved",
+      "existsNote": "Same phone number",
+      "errors": "Cannot be imported",
+      "errorsNote": "See the rows below",
+      "existing": "Customers who are already saved",
+      "skip": "Leave them as they are",
+      "update": "Update their details",
+      "line": "Row",
+      "result": "Result",
+      "results": {
+        "new": "New",
+        "exists": "Already saved",
+        "error": "Not imported"
+      },
+      "problems": {
+        "name": "The name is missing",
+        "phone": "The phone number is not valid",
+        "email": "The email is not valid",
+        "repeated": "Same phone as a row above"
+      },
+      "shown": "Showing the first {count} rows. All of them are imported.",
+      "import": "Import {count, plural, one {# customer} other {# customers}}",
+      "nothing": "Nothing to import"
+    },
+    "done": {
+      "title": "Import finished",
+      "description": "{added} added, {updated} updated, {skipped} not imported.",
+      "view": "View customers",
+      "again": "Import another file"
+    }
   }
 }

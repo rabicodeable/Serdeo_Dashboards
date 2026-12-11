@@ -11,8 +11,10 @@ export const routes = {
   resetPassword: "/reset-password",
 
   dashboard: "/dashboard",
+  setup: "/setup",
   calendar: "/calendar",
   customers: "/customers",
+  importCustomers: "/customers/import",
   customer: (id: string) => `/customers/${id}` as const,
   jobs: "/jobs",
   job: (id: string) => `/jobs/${id}` as const,

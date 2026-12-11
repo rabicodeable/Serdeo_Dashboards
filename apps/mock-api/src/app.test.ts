@@ -1,3 +1,5 @@
+import { customerList, importCheck } from "@serdeo/contracts/customer"
+import { setup } from "@serdeo/contracts/setup"
 import { invoiceDetails, invoiceList } from "@serdeo/contracts/billing"
 import { settings } from "@serdeo/contracts/settings"
 import { jobDetails, jobList } from "@serdeo/contracts/job"
@@ -192,5 +194,83 @@ describe("super admin", () => {
       results.push(response.status)
     }
     expect(results.at(-1)).toBe(409)
+  })
+})
+
+describe("new business", () => {
+  const patch = (path: string, data: unknown, cookie: string) =>
+    app.request(path, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+      headers: { cookie, "x-serdeo-client": "web" },
+    })
+
+  it("saves each step of the set-up and moves to the next one", async () => {
+    const step = await post("/auth/sign-up", {
+      name: "Lina Haddad",
+      business: "Haddad",
+      email: "lina2@example.com",
+      password,
+    })
+    const waiting = step.headers.get("set-cookie")?.split(";")[0] ?? ""
+    const done = await post("/auth/verify", { code: "123456" }, waiting)
+    const cookie =
+      done.headers.getSetCookie().find((c) => c.startsWith("session=")) ?? ""
+
+    const empty = setup.parse(await (await get("/setup", cookie)).json())
+    expect(empty.next).toBe("business")
+
+    const business = { name: "Haddad", trades: [], country: "KW", city: "" }
+    expect((await patch("/setup/business", business, cookie)).status).toBe(422)
+    const saved = setup.parse(
+      await (
+        await patch(
+          "/setup/business",
+          { ...business, trades: ["hvac"], city: "Kuwait City" },
+          cookie,
+        )
+      ).json(),
+    )
+    expect(saved).toMatchObject({ next: "services", currency: "KWD" })
+    expect((await patch("/setup/plan", {}, cookie)).status).toBe(404)
+  })
+})
+
+describe("customer import", () => {
+  it("checks every row and never trusts the first check", async () => {
+    const cookie = await signIn()
+    const row = {
+      name: "Nora Price",
+      phone: "512 555 0161",
+      email: "",
+      address: "",
+    }
+    const rows = [
+      row,
+      { ...row, name: "Olivia B.", phone: "+1 (512) 555-0121" },
+      { ...row, name: "" },
+      { ...row, name: "Nora Again" },
+    ]
+    const check = importCheck.parse(
+      await (await post("/customers/import/check", rows, cookie)).json(),
+    )
+    expect(check.map(({ result, problem }) => problem ?? result)).toEqual([
+      "new",
+      "exists",
+      "name",
+      "repeated",
+    ])
+    expect(check[0]?.phone).toBe("+15125550161")
+
+    const result = await post(
+      "/customers/import",
+      { rows, existing: "skip" },
+      cookie,
+    )
+    expect(await result.json()).toEqual({ added: 1, updated: 0, skipped: 3 })
+    const found = customerList.parse(
+      await (await get("/customers?q=nora", cookie)).json(),
+    )
+    expect(found.items[0]).toMatchObject({ source: "import", marketing: false })
   })
 })

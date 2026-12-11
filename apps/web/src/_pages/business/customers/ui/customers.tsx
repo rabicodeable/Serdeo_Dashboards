@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 
-import { CustomersIcon } from "@serdeo/ui/icons"
+import { CustomersIcon, UploadIcon } from "@serdeo/ui/icons"
 import { rowLink, type Column } from "@serdeo/ui/patterns/data-table"
 import { FloatingAction, PageHeader } from "@serdeo/ui/patterns/page-header"
 import { Avatar } from "@serdeo/ui/patterns/person"
@@ -17,6 +17,7 @@ import { useCan } from "@/shared/auth"
 import { useFormat } from "@/shared/format"
 import { ListView, useListState } from "@/shared/list"
 import { routes } from "@/shared/routes"
+import { LinkButton } from "@/shared/ui"
 import { customerParams } from "../model/params"
 
 export function Customers() {
@@ -99,9 +100,15 @@ export function Customers() {
         title={t("title")}
         actions={
           can("customer.manage") && (
-            <div className="max-md:hidden">
-              <EditCustomer />
-            </div>
+            <>
+              <LinkButton href={routes.importCustomers} variant="outline">
+                <UploadIcon />
+                <span className="max-sm:sr-only">{t("import.button")}</span>
+              </LinkButton>
+              <div className="max-md:hidden">
+                <EditCustomer />
+              </div>
+            </>
           )
         }
       />
@@ -148,7 +155,17 @@ export function Customers() {
             icon={CustomersIcon}
             title={t("empty")}
             description={t("emptyHelp")}
-            action={can("customer.manage") && <EditCustomer />}
+            action={
+              can("customer.manage") && (
+                <div className="flex flex-wrap justify-center gap-2">
+                  <EditCustomer />
+                  <LinkButton href={routes.importCustomers} variant="outline">
+                    <UploadIcon />
+                    {t("import.button")}
+                  </LinkButton>
+                </div>
+              )
+            }
           />
         }
       />

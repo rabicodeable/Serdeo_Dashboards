@@ -61,7 +61,11 @@ test("a new owner signs up, starts empty, and can reset the password", async ({
   await press(page, "Create account")
   await page.getByLabel("6-digit code").fill("123456")
   await press(page, "Continue")
+  // A new business is taken to the set-up steps, and may leave them for later
+  await expect(page.getByText("Tell us about your business")).toBeVisible()
+  await page.getByRole("link", { name: "Finish later" }).click()
   await expect(page.getByRole("heading", { name: "Hello, Rosa" })).toBeVisible()
+  await expect(page.getByText("0 of 7 done")).toBeVisible()
   await page.goto("/jobs")
   await expect(page.getByText("No jobs yet")).toBeVisible()
 

@@ -2,6 +2,7 @@ import { z } from "zod"
 
 import { isoDate, money } from "./fields"
 import { job } from "./job"
+import { checklist } from "./setup"
 
 export const dashboard = z.object({
   currency: z.string(),
@@ -14,6 +15,8 @@ export const dashboard = z.object({
   toCheck: z.number().int(),
   toConfirm: z.number().int(),
   today: z.array(job),
+  /** The home page hides it once every item is done. */
+  checklist,
 })
 
 export type Dashboard = z.infer<typeof dashboard>

@@ -95,6 +95,9 @@ When managers are added: they can launch campaigns, with an owner-only setting.
 | D-71 | "View as owner" needs a reason and the sign-in code, is read-only, ends after the time set in platform settings, and is written to the audit log | Staff can help an owner without being able to change their data |
 | D-72 | Every super-admin change (plan, trial, credits, prices, staff) asks for a reason and writes an audit entry | Rule 8; the audit log shows who did what and why |
 | D-73 | The last active admin who has signed in cannot be turned off | The platform can never be left without an admin |
+| D-74 | After sign-up the owner goes through 4 set-up steps (business, services, hours, areas). Only the first is required; each step is saved by itself, and a checklist on Home stays until all 7 items are done | ONB-04: steps can be skipped and resumed |
+| D-75 | Choosing a trade suggests its typical services in English and Arabic. A service that keeps its template name keeps both languages | ONB-03, and Arabic customers see Arabic names |
+| D-76 | Customer import: the API checks every row twice (check, then import) and never trusts the first answer. A phone number without a country code gets the business country code. Same phone means the same customer: skip or update, and an empty cell never wipes saved data. Imported customers never get marketing until they agree | BD-E17, BD-E18, CRM-07, consent rules |
 
 ## Waiting on the client
 

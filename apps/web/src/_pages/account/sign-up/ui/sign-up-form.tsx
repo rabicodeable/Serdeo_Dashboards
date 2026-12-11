@@ -24,7 +24,8 @@ export function SignUpForm() {
   const { submit, pending, error } = useFormAction(form, {
     send: signUp,
     fields: { "email-taken": "email" },
-    onSuccess: ({ next }) => router.push(`${routes.verify}?step=${next}`),
+    onSuccess: ({ next }) =>
+      router.push(`${routes.verify}?step=${next}&next=${routes.setup}`),
   })
 
   return (

@@ -1,0 +1,79 @@
+{
+  "title": "Set up your business",
+  "later": "Finish later",
+  "progress": "Step {step} of {total}",
+  "steps": {
+    "business": "Your business",
+    "services": "Services",
+    "hours": "Opening hours",
+    "areas": "Where you work"
+  },
+  "back": "Back",
+  "skip": "Skip for now",
+  "continue": "Continue",
+  "business": {
+    "title": "Tell us about your business",
+    "description": "This goes on your quotes, invoices and booking page.",
+    "name": "Business name",
+    "trades": "What do you do?",
+    "tradesHelp": "Choose up to 5. We suggest services for each one.",
+    "country": "Country",
+    "city": "City",
+    "currency": "Prices will be in {currency}. The country cannot change after your first invoice."
+  },
+  "services": {
+    "title": "What do you offer?",
+    "description": "These are common for your work. Add your prices, remove what you don't do, or add your own.",
+    "name": "Service",
+    "duration": "Takes",
+    "priceType": "Kind of price",
+    "price": "Price",
+    "minutes": "{count} min",
+    "add": "Add a service",
+    "remove": "Remove service"
+  },
+  "hours": {
+    "title": "When are you open?",
+    "description": "Customers can book only in these hours. Each person in your team can have their own hours later.",
+    "week": "Opening hours"
+  },
+  "areas": {
+    "title": "Where do you work?",
+    "description": "Customers outside these areas cannot book online. Leave it empty to take bookings from everywhere.",
+    "areas": "Postcodes or areas",
+    "areasHelp": "Separate them with commas, for example 78701, 78702, Downtown."
+  },
+  "done": {
+    "title": "Your account is ready",
+    "description": "You can change all of this later in Settings. This is what most businesses do next.",
+    "open": "Open my dashboard"
+  },
+  "trades": {
+    "plumbing": "Plumbing",
+    "hvac": "Heating and cooling",
+    "electrical": "Electrical",
+    "cleaning": "Cleaning",
+    "pest": "Pest control",
+    "landscaping": "Gardening and landscaping",
+    "handyman": "Handyman",
+    "painting": "Painting",
+    "appliance": "Appliance repair",
+    "pool": "Pool care",
+    "other": "Something else"
+  },
+  "checklist": {
+    "title": "Finish setting up",
+    "meter": "Set-up progress",
+    "count": "{done} of {total} done",
+    "done": "Done",
+    "items": {
+      "business": "Add your business details",
+      "services": "Add your services and prices",
+      "hours": "Set your opening hours",
+      "customers": "Import your customers",
+      "team": "Add your team",
+      "payments": "Connect card payments",
+      "whatsapp": "Connect WhatsApp"
+    }
+  }
+}

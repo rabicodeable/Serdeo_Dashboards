@@ -29,6 +29,7 @@ import {
   type StoredLead,
 } from "./office"
 import { sampleAssistant, sampleChats, type StoredChat } from "./talk"
+import { sampleSetup } from "./setup"
 
 /* Sample data of one business. All people and figures are invented. */
 
@@ -409,6 +410,7 @@ export function createWorkspace({ name = "", empty = false } = {}) {
     tickets: empty ? ([] as TicketDetails[]) : sampleTickets(name),
     leads: empty ? ([] as StoredLead[]) : sampleLeads(),
     settings: sampleSettings(name, empty),
+    setup: sampleSetup(name, empty),
     services: empty ? [] : structuredClone(services),
     technicians: empty ? [] : structuredClone(technicians),
     customers: empty ? [] : structuredClone(customers),

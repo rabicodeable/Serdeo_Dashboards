@@ -21,5 +21,6 @@
   "sites": "Write one address on each line, for example company.com.",
   "promoCode": "Use 3 to 20 letters and numbers.",
   "endBeforeStart": "The end must be on or after the start.",
-  "link": "Enter a full link that starts with https."
+  "link": "Enter a full link that starts with https.",
+  "openDay": "Open on at least one day."
 }

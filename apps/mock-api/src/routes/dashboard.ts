@@ -54,6 +54,15 @@ export const dashboardRoutes = new Hono<Env>().get(
         .filter(({ date }) => date === dayFromToday(0))
         .sort((a, b) => a.start - b.start)
         .map((job) => toJob(workspace, job)),
+      checklist: [
+        { id: "business", done: workspace.setup.saved.has("business") },
+        { id: "services", done: workspace.services.length > 0 },
+        { id: "hours", done: workspace.setup.saved.has("hours") },
+        { id: "customers", done: workspace.customers.length > 0 },
+        { id: "team", done: workspace.technicians.length > 0 },
+        { id: "payments", done: workspace.settings.connections.card },
+        { id: "whatsapp", done: workspace.settings.connections.whatsapp },
+      ],
     } satisfies Dashboard)
   },
 )
