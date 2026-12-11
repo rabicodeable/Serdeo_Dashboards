@@ -1,4 +1,9 @@
-import { leadInput } from "@serdeo/contracts/lead"
+import {
+  convertInput,
+  leadInput,
+  leadMove,
+  leadStatuses,
+} from "@serdeo/contracts/lead"
 import { serviceInput } from "@serdeo/contracts/service"
 import {
   connectionInput,
@@ -14,6 +19,7 @@ import { randomUUID } from "node:crypto"
 import { z } from "zod"
 
 import { dayFromToday } from "../data/dates"
+import { isDue, isOpen } from "../data/office"
 import { currency } from "../data/workspace"
 import { allow, body, Problem, type Env } from "../http"
 import { answerList } from "../list"
@@ -131,7 +137,8 @@ export const officeRoutes = new Hono<Env>()
       workspaceOf(c).leads.map((lead) => ({ ...lead, currency })),
       {
         views: {
-          open: ({ status }) => status !== "won" && status !== "lost",
+          open: isOpen,
+          due: isDue,
           new: ({ status }) => status === "new",
           contacted: ({ status }) => status === "contacted",
           quoted: ({ status }) => status === "quoted",
@@ -159,13 +166,53 @@ export const officeRoutes = new Hono<Env>()
     })
     return c.json({}, 201)
   })
+  .get("/leads/board", allow("lead.view"), (c) => {
+    const query = (c.req.query("q") ?? "").trim().toLowerCase()
+    const sources = c.req.queries("source") ?? []
+    const found = workspaceOf(c).leads.filter(
+      ({ name, phone, need, source }) =>
+        (!sources.length || sources.includes(source)) &&
+        [name, phone, need].some((value) =>
+          value.toLowerCase().includes(query),
+        ),
+    )
+    return c.json(
+      leadStatuses.map((status) => {
+        const column = found
+          .filter((lead) => lead.status === status)
+          // Due follow-ups first, then the newest
+          .sort(
+            (a, b) =>
+              (a.followUp || "9999").localeCompare(b.followUp || "9999") ||
+              b.created.localeCompare(a.created),
+          )
+        return {
+          status,
+          total: column.length,
+          value: column.reduce((sum, { value }) => sum + value, 0),
+          items: column
+            .slice(0, isOpen({ status }) ? 100 : 20)
+            .map((lead) => ({ ...lead, currency })),
+        }
+      }),
+    )
+  })
   .patch("/leads/:id", allow("lead.manage"), async (c) => {
     Object.assign(read(c, workspaceOf(c).leads), await body(c, leadInput))
     return c.json({})
   })
-  .post("/leads/:id/convert", allow("customer.manage"), (c) => {
+  .patch("/leads/:id/status", allow("lead.manage"), async (c) => {
+    const lead = read(c, workspaceOf(c).leads)
+    const { status, lostReason } = await body(c, leadMove)
+    lead.status = status
+    lead.lostReason = status === "lost" ? lostReason : ""
+    return c.json({})
+  })
+  /** A quote moves a new lead on to "quote sent". A booked job wins it. */
+  .post("/leads/:id/convert", allow("customer.manage"), async (c) => {
     const { customers, leads } = workspaceOf(c)
     const lead = read(c, leads)
+    const { to } = await body(c, convertInput)
     const digits = (phone: string) => phone.replace(/\D/g, "")
     // The same phone number is the same person
     let customer = customers.find(
@@ -185,7 +232,9 @@ export const officeRoutes = new Hono<Env>()
       }
       customers.push(customer)
     }
-    lead.status = "won"
+    if (to === "job") lead.status = "won"
+    if (to === "quote" && ["new", "contacted"].includes(lead.status))
+      lead.status = "quoted"
     lead.customerId = customer.id
     return c.json({ customerId: customer.id })
   })

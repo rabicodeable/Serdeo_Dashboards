@@ -5,7 +5,11 @@
   "search": "Search name, phone or need",
   "empty": "No leads yet",
   "emptyHelp": "Questions from WhatsApp, your website and the AI assistant show up here.",
-  "views": { "label": "Lead views", "open": "Open" },
+  "views": {
+    "label": "Lead views",
+    "open": "Open",
+    "due": "Follow up now"
+  },
   "status": {
     "new": "New",
     "contacted": "Contacted",
@@ -32,6 +36,49 @@
     "convert": "Make a customer and write a quote",
     "openCustomer": "Open customer",
     "save": "Save lead",
-    "saved": "{name} is saved"
+    "saved": "{name} is saved",
+    "followUpNote": "What to do then",
+    "followUpNoteHint": "For example: call about the price"
+  },
+  "layout": {
+    "label": "Show leads as",
+    "board": "Board",
+    "list": "List"
+  },
+  "board": {
+    "label": "{status}: {count, plural, one {# lead} other {# leads}}",
+    "empty": "No leads here",
+    "drop": "Drop here",
+    "more": "{count, plural, one {# older lead is} other {# older leads are}} in the list",
+    "moved": "{name} moved to {status}",
+    "moveTo": "Move to {status}",
+    "help": "Drag a card to another column, or use the menu on the card."
+  },
+  "card": {
+    "age": "{days, plural, =0 {Came in today} one {# day ago} other {# days ago}}",
+    "followUp": "Follow up {date}",
+    "menu": "Actions for {name}"
+  },
+  "actions": {
+    "edit": "Open lead",
+    "customer": "Make a customer",
+    "quote": "Write a quote",
+    "job": "Book a job",
+    "openCustomer": "Open customer"
+  },
+  "converted": "{name} is now a customer",
+  "lost": {
+    "title": "Why was {name} lost?",
+    "text": "Knowing why helps you win the next one.",
+    "save": "Mark as lost",
+    "other": "Write the reason",
+    "reasons": {
+      "price": "Price too high",
+      "timing": "Bad timing",
+      "competitor": "Chose someone else",
+      "noReply": "Stopped replying",
+      "area": "Outside our area",
+      "other": "Other reason"
+    }
   }
 }

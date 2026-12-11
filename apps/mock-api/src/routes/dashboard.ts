@@ -5,6 +5,7 @@ import { balanceOf } from "../data/billing"
 import { toPayments } from "../data/billing-view"
 import { dayFromToday } from "../data/dates"
 import { toJob } from "../data/job-view"
+import { isDue } from "../data/office"
 import { currency } from "../data/workspace"
 import { allow, type Env } from "../http"
 
@@ -50,6 +51,7 @@ export const dashboardRoutes = new Hono<Env>().get(
       },
       toCheck: count("review"),
       toConfirm: count("awaiting"),
+      followUps: workspace.leads.filter(isDue).length,
       today: jobs
         .filter(({ date }) => date === dayFromToday(0))
         .sort((a, b) => a.start - b.start)

@@ -3,7 +3,7 @@ import { type SearchParams } from "nuqs/server"
 import { Prefetch } from "@/shared/api/index.server"
 import { requirePermission } from "@/shared/auth/index.server"
 import { pageTitle } from "@/shared/i18n/index.server"
-import { leadsQuery } from "../api/leads"
+import { boardQuery, boardSearch, leadsQuery, listSearch } from "../api/leads"
 import { loadLeadParams } from "../model/params"
 import { Leads } from "./leads"
 
@@ -18,7 +18,13 @@ export async function LeadsPage({
   const params = await loadLeadParams(searchParams)
 
   return (
-    <Prefetch queries={[leadsQuery(params)]}>
+    <Prefetch
+      queries={[
+        params.layout === "board"
+          ? boardQuery(boardSearch(params))
+          : leadsQuery(listSearch(params)),
+      ]}
+    >
       <Leads />
     </Prefetch>
   )

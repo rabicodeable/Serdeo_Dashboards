@@ -100,6 +100,10 @@ When managers are added: they can launch campaigns, with an owner-only setting.
 | D-76 | Customer import: the API checks every row twice (check, then import) and never trusts the first answer. A phone number without a country code gets the business country code. Same phone means the same customer: skip or update, and an empty cell never wipes saved data. Imported customers never get marketing until they agree | BD-E17, BD-E18, CRM-07, consent rules |
 | D-77 | Notifications carry only a kind, a record ID and a name. The app builds the text and the link itself, never from a link sent by the API. They are checked every 30 seconds | No unsafe links from the server, the text is always in the reader's language, and real-time push can come later without changing the screens |
 | D-78 | The search menu (Ctrl+K or ⌘K) is our own small dialog, with no new library. The API searches only the kinds of record the person may see, and actions show only with permission | One less dependency; rule 1 (the server decides what is found) |
+| D-79 | Leads board: drag a card on a computer, or use the menu on every card (phones, keyboards, screen readers). No drag library. A move shows at once and goes back if the server refuses it | Works on touch screens and for everyone, with no new dependency |
+| D-80 | Moving a lead to Lost always asks for a reason: a suggested one (saved as a key, so it reads in both languages) or the owner's own words. The suggested list is fixed for now; the business can edit it later in settings | LEAD-05 |
+| D-81 | Converting a lead: "Make a customer" only links it; "Write a quote" moves it to Quote sent; "Book a job" wins it. The same phone number is always the same customer | LEAD-04, no duplicate customers |
+| D-82 | Won and Lost columns show the newest 20; the rest are in the list view. Open columns show everything | The board stays fast as old leads pile up |
 
 ## Waiting on the client
 

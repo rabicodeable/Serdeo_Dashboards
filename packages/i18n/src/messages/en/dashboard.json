@@ -23,5 +23,7 @@
   "collect": "{count, plural, one {# job is not paid yet} other {# jobs are not paid yet}}",
   "collectNote": "{amount} in total",
   "allDone": "You are up to date",
-  "allDoneNote": "Nothing needs you right now."
+  "allDoneNote": "Nothing needs you right now.",
+  "followUps": "{count, plural, one {# lead to follow up} other {# leads to follow up}}",
+  "followUpsNote": "Call or message them today"
 }

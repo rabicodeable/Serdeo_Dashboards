@@ -4,6 +4,8 @@ import { invoiceDetails, invoiceList } from "@serdeo/contracts/billing"
 import { settings } from "@serdeo/contracts/settings"
 import { jobDetails, jobList } from "@serdeo/contracts/job"
 import { session } from "@serdeo/contracts/auth"
+import { leadBoard, leadList } from "@serdeo/contracts/lead"
+import { dashboard } from "@serdeo/contracts/dashboard"
 import { notifications } from "@serdeo/contracts/notification"
 import { searchResults } from "@serdeo/contracts/search"
 import { describe, expect, it } from "vitest"
@@ -316,5 +318,94 @@ describe("notifications and search", () => {
     const kinds = new Set((await find("ma", admin)).map(({ kind }) => kind))
     expect(kinds.has("customer")).toBe(false)
     expect(kinds.has("business")).toBe(true)
+  })
+})
+
+describe("leads board", () => {
+  const send = (path: string, data: unknown, cookie: string, method = "POST") =>
+    app.request(path, {
+      method,
+      body: JSON.stringify(data),
+      headers: { cookie, "x-serdeo-client": "web" },
+    })
+  const board = async (cookie: string) =>
+    leadBoard.parse(await (await get("/leads/board", cookie)).json())
+  const column = (all: Awaited<ReturnType<typeof board>>, status: string) =>
+    all.find((c) => c.status === status)
+
+  it("moves cards, asks why a lead was lost, and wins it with a job", async () => {
+    const cookie = await signIn()
+    const first = await board(cookie)
+    expect(first.map(({ status }) => status)).toEqual([
+      "new",
+      "contacted",
+      "quoted",
+      "won",
+      "lost",
+    ])
+    const [lead] = column(first, "new")?.items ?? []
+    const path = `/leads/${lead?.id}`
+
+    const noReason = await send(
+      `${path}/status`,
+      { status: "lost", lostReason: "" },
+      cookie,
+      "PATCH",
+    )
+    expect(noReason.status).toBe(422)
+    await send(
+      `${path}/status`,
+      { status: "contacted", lostReason: "x" },
+      cookie,
+      "PATCH",
+    )
+    const moved = await board(cookie)
+    expect(column(moved, "new")?.total).toBe(
+      (column(first, "new")?.total ?? 0) - 1,
+    )
+    const card = column(moved, "contacted")?.items.find(
+      (l) => l.id === lead?.id,
+    )
+    // A reason is kept only for lost leads
+    expect(card?.lostReason).toBe("")
+
+    await send(`${path}/convert`, { to: "quote" }, cookie)
+    expect(
+      column(await board(cookie), "quoted")?.items.some(
+        (l) => l.id === lead?.id,
+      ),
+    ).toBe(true)
+    const { customerId } = (await (
+      await send(`${path}/convert`, { to: "job" }, cookie)
+    ).json()) as { customerId: string }
+    const won = column(await board(cookie), "won")?.items.find(
+      (l) => l.id === lead?.id,
+    )
+    expect(won?.customerId).toBe(customerId)
+  })
+
+  it("counts follow-ups that are due, on Home and in the list", async () => {
+    const cookie = await signIn()
+    const home = dashboard.parse(await (await get("/dashboard", cookie)).json())
+    const due = leadList.parse(
+      await (await get("/leads?view=due", cookie)).json(),
+    )
+    expect(home.followUps).toBeGreaterThan(0)
+    expect(due.total).toBe(home.followUps)
+    expect(
+      (await get("/leads/board", await signIn("readonly@serdeo.example")))
+        .status,
+    ).toBe(200)
+    const readOnly = await signIn("readonly@serdeo.example")
+    expect(
+      (
+        await send(
+          `/leads/1/status`,
+          { status: "won", lostReason: "" },
+          readOnly,
+          "PATCH",
+        )
+      ).status,
+    ).toBe(403)
   })
 })

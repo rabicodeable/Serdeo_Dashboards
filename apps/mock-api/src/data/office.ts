@@ -8,6 +8,13 @@ import { dayFromToday } from "./dates"
 
 export type StoredLead = Omit<Lead, "currency">
 
+export const isOpen = ({ status }: Pick<Lead, "status">) =>
+  status !== "won" && status !== "lost"
+
+/** Open, and its follow-up day is today or has passed. */
+export const isDue = (lead: Pick<Lead, "status" | "followUp">) =>
+  isOpen(lead) && !!lead.followUp && lead.followUp <= dayFromToday(0)
+
 export const openWeek = (
   from: number,
   to: number,
@@ -123,6 +130,7 @@ export const sampleLeads = (): StoredLead[] =>
     email: `${name.toLowerCase().replace(/[^a-z]+/g, ".")}@mail.example`,
     created: dayFromToday(day),
     followUp: status === "contacted" ? dayFromToday(index - 2) : "",
+    followUpNote: status === "contacted" ? "Call about the price" : "",
     customerId: status === "won" ? "6" : "",
   }))
 

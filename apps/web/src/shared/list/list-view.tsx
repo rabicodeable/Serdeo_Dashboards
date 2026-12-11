@@ -13,22 +13,13 @@ import {
   DataTableSkeleton,
   type Column,
 } from "@serdeo/ui/patterns/data-table"
-import { FilterPill } from "@serdeo/ui/patterns/filter-pill"
 import { PageHeader } from "@serdeo/ui/patterns/page-header"
 import { Pagination } from "@serdeo/ui/patterns/pagination"
-import { SearchInput } from "@serdeo/ui/patterns/search-input"
 import { StateMessage } from "@serdeo/ui/patterns/state-message"
 import { ViewTabs } from "@serdeo/ui/patterns/view-tabs"
 import { LoadError } from "@/shared/ui"
+import { ListToolbar, narrowing, type Filter } from "./list-toolbar"
 import { type ListState } from "./use-list-state"
-
-type Filter = {
-  /** Name of the value in the address. */
-  id: string
-  label: string
-  options: readonly { value: string; label: string }[]
-  values: readonly string[]
-}
 
 type ListViewProps<Row> = {
   query: UseQueryResult<{
@@ -65,13 +56,7 @@ export function ListView<Row>({
   const t = useTranslations("common.list")
   const { data, isPlaceholderData } = query
 
-  const used = filters.filter(({ values }) => values.length > 0)
-  const narrowed = Boolean(state.q || used.length)
-  const clearAll = () =>
-    onChange({
-      q: null,
-      ...Object.fromEntries(used.map(({ id }) => [id, null])),
-    })
+  const { narrowed, clearAll } = narrowing(state.q, filters, onChange)
 
   if (data && !narrowed && !Object.values(data.counts).some(Boolean)) {
     return <Card className="py-0">{empty}</Card>
@@ -91,30 +76,13 @@ export function ListView<Row>({
         />
       )}
 
-      <div className="flex flex-col gap-3 md:flex-row md:items-center">
-        <SearchInput
-          value={state.q}
-          onChange={(q) => onChange({ q: q || null })}
-          placeholder={searchPlaceholder}
-          busy={isPlaceholderData}
-        />
-        {filters.length > 0 && (
-          <div className="-mx-4 no-scrollbar flex items-center gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0">
-            {filters.map(({ id, ...filter }) => (
-              <FilterPill
-                key={id}
-                {...filter}
-                onChange={(values) => onChange({ [id]: values })}
-              />
-            ))}
-            {used.length > 1 && (
-              <Button variant="link" size="sm" onClick={clearAll}>
-                {t("clearAll")}
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
+      <ListToolbar
+        q={state.q}
+        onChange={onChange}
+        searchPlaceholder={searchPlaceholder}
+        filters={filters}
+        busy={isPlaceholderData}
+      />
 
       <Card className="gap-0 overflow-hidden py-0 max-md:-mx-4 max-md:rounded-none max-md:border-x-0 max-md:ring-0">
         {query.isError && !data ? (

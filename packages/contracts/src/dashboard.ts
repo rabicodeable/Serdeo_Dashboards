@@ -14,6 +14,8 @@ export const dashboard = z.object({
   unpaid: z.object({ count: z.number().int(), amount: money }),
   toCheck: z.number().int(),
   toConfirm: z.number().int(),
+  /** Open leads whose follow-up day has come. */
+  followUps: z.number().int(),
   today: z.array(job),
   /** The home page hides it once every item is done. */
   checklist,

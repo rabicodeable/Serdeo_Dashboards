@@ -10,8 +10,8 @@ import { errorCode } from "./client"
  * A change on the server. A failure is always shown: as a message by default,
  * or by the caller when it gives its own onError.
  */
-export function useAction<Output, Input = void>(
-  options: UseMutationOptions<Output, Error, Input>,
+export function useAction<Output, Input = void, Context = unknown>(
+  options: UseMutationOptions<Output, Error, Input, Context>,
 ) {
   const t = useTranslations("errors")
 

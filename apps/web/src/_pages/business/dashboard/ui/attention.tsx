@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl"
 import {
   CalendarIcon,
   ChevronRightIcon,
+  LeadsIcon,
   PaymentIcon,
   PhotoIcon,
   SuccessIcon,
@@ -35,6 +36,13 @@ export function Attention({ data }: { data: Dashboard }) {
       href: `${routes.jobs}?status=awaiting`,
       title: "confirm",
       note: t("confirmNote"),
+    },
+    {
+      count: data.followUps,
+      icon: LeadsIcon,
+      href: `${routes.leads}?layout=list&view=due`,
+      title: "followUps",
+      note: t("followUpsNote"),
     },
     {
       count: data.unpaid.count,

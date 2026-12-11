@@ -175,6 +175,7 @@ export const talkRoutes = new Hono<Env>()
         value: 0,
         created: dayFromToday(0),
         followUp: "",
+        followUpNote: "",
         lostReason: "",
         customerId: "",
       })

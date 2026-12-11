@@ -44,6 +44,7 @@ const pages = {
     "/help",
     "/help/204",
     "/leads",
+    "/leads?layout=list",
     "/services",
     "/team",
     "/settings",

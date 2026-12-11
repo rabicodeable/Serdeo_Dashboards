@@ -2,9 +2,7 @@
 
 import { leadInput, leadStatuses, type Lead } from "@serdeo/contracts/lead"
 import { sources } from "@serdeo/contracts/source"
-import { useQueryClient } from "@tanstack/react-query"
 import { type Route } from "next"
-import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useWatch } from "react-hook-form"
 
@@ -18,26 +16,29 @@ import { AmountInput } from "@serdeo/ui/patterns/amount-input"
 import { DateInput } from "@serdeo/ui/patterns/date-input"
 import { FormField } from "@serdeo/ui/patterns/form-field"
 import { SelectInput } from "@serdeo/ui/patterns/select-input"
-import { saveRecord, useAction } from "@/shared/api"
+import { saveRecord } from "@/shared/api"
 import { useSession } from "@/shared/auth"
 import { FormWindow, useAppForm, useFormAction } from "@/shared/form"
 import { useFormat } from "@/shared/format"
 import { routes } from "@/shared/routes"
 import { ContactButtons, LinkButton } from "@/shared/ui"
-import { convertLead } from "../api/leads"
+import { useRefreshLeads } from "../api/leads"
+import { LostReasonInput } from "./lost-reason"
+import { type LeadActions } from "./use-lead-actions"
 
 export function LeadForm({
   lead,
+  actions,
   onDone,
 }: {
   lead?: Lead
+  actions: LeadActions
   onDone: () => void
 }) {
   const t = useTranslations("leads")
   const tSource = useTranslations("jobs.source")
   const format = useFormat()
-  const router = useRouter()
-  const cache = useQueryClient()
+  const refresh = useRefreshLeads()
   const { business } = useSession()
   const currency = business?.currency ?? "USD"
 
@@ -50,24 +51,19 @@ export function LeadForm({
     status: lead?.status ?? "new",
     value: lead?.value ?? 0,
     followUp: lead?.followUp ?? "",
+    followUpNote: lead?.followUpNote ?? "",
     lostReason: lead?.lostReason ?? "",
   })
   const { control } = form
   const status = useWatch({ control, name: "status" })
+  const followUp = useWatch({ control, name: "followUp" })
 
   const action = useFormAction(form, {
     send: (input) => saveRecord("leads", input, lead?.id),
     onSuccess: (_, { name }) => {
-      void cache.invalidateQueries({ queryKey: ["leads"] })
+      void refresh()
       toast.success({ title: t("form.saved", { name }) })
       onDone()
-    },
-  })
-  const convert = useAction({
-    mutationFn: (id: string) => convertLead(id),
-    onSuccess: ({ customerId }) => {
-      void cache.invalidateQueries()
-      router.push(`${routes.newQuote}?customer=${customerId}`)
     },
   })
 
@@ -91,14 +87,16 @@ export function LeadForm({
               {t("form.openCustomer")}
             </LinkButton>
           ) : (
-            <ActionButton
-              variant="outline"
-              pending={convert.isPending}
-              onClick={() => convert.mutate(lead.id)}
-            >
-              <CustomersIcon />
-              {t("form.convert")}
-            </ActionButton>
+            actions.allowed.quote && (
+              <ActionButton
+                variant="outline"
+                pending={actions.busy === lead.id}
+                onClick={() => actions.convert(lead, "quote")}
+              >
+                <CustomersIcon />
+                {t("form.convert")}
+              </ActionButton>
+            )
           )}
         </div>
       )}
@@ -129,7 +127,24 @@ export function LeadForm({
           name="lostReason"
           label={t("form.lostReason")}
         >
-          {(field) => <Input autoComplete="off" {...field} />}
+          {(field) => <LostReasonInput {...field} />}
+        </FormField>
+      )}
+      {followUp && status !== "won" && status !== "lost" && (
+        <FormField
+          control={control}
+          name="followUpNote"
+          label={t("form.followUpNote")}
+          optional
+        >
+          {(field) => (
+            <Input
+              autoComplete="off"
+              dir="auto"
+              placeholder={t("form.followUpNoteHint")}
+              {...field}
+            />
+          )}
         </FormField>
       )}
       <FormField control={control} name="need" label={t("form.need")}>
