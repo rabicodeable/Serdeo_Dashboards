@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 
-import { JobsIcon } from "@serdeo/ui/icons"
+import { JobsIcon, TrackingIcon } from "@serdeo/ui/icons"
 import { Dots } from "@serdeo/ui/patterns/dots"
 import { rowLink, type Column } from "@serdeo/ui/patterns/data-table"
 import { FloatingAction, PageHeader } from "@serdeo/ui/patterns/page-header"
@@ -19,10 +19,12 @@ import { useCan } from "@/shared/auth"
 import { useFormat } from "@/shared/format"
 import { ListView, useListState } from "@/shared/list"
 import { routes } from "@/shared/routes"
+import { LinkButton } from "@/shared/ui"
 import { jobParams } from "../model/params"
 
 export function Jobs() {
   const t = useTranslations("jobs")
+  const tracking = useTranslations("tracking")
   const can = useCan()
   const format = useFormat()
   const [state, change] = useListState(jobParams)
@@ -101,11 +103,19 @@ export function Jobs() {
       <PageHeader
         title={t("title")}
         actions={
-          can("job.manage") && (
-            <div className="max-md:hidden">
-              <CreateJob />
-            </div>
-          )
+          <>
+            {can("tracking.view") && (
+              <LinkButton href={routes.tracking} variant="outline">
+                <TrackingIcon />
+                {tracking("title")}
+              </LinkButton>
+            )}
+            {can("job.manage") && (
+              <div className="max-md:hidden">
+                <CreateJob />
+              </div>
+            )}
+          </>
         }
       />
       <ListView

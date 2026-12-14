@@ -24,7 +24,7 @@ Done means: English and Arabic, phone, tablet and computer, loading, empty and e
 | Dashboard | Done | To do |
 |---|---|---|
 | Sign-in | Sign in, sign up, code, forgot and reset password. Google is simulated | Real Google client ID |
-| Business | Home, Calendar, Jobs, Job, New job, Move job, Customers, Customer, Quotes, Invoices, Payments, public quote and payment page, Services, Team, Leads, Settings, Inbox, AI assistant, Marketing, Reports, Help, Set-up steps, Import customers, Notifications, Search menu, Leads board | – |
+| Business | Home, Calendar, Jobs, Job, New job, Move job, Customers, Customer, Quotes, Invoices, Payments, public quote and payment page, Services, Team, Leads, Settings, Inbox, AI assistant, Marketing, Reports, Help, Set-up steps, Import customers, Notifications, Search menu, Leads board, Live tracking (map page and job card) | – |
 | Super admin | Overview, Businesses, Business details (plan, trial, credits, notes, view as owner), Subscriptions, Billing (prices, plans, coupons), Usage, Integrations, Marketing, Support and ticket, System health, Settings (rules, team, audit log) | Nothing for this scope |
 
 ## Design approval
@@ -68,3 +68,4 @@ Still sample or simulated: prices, payments, WhatsApp sending, AI replies, expor
 | 2026-12-12 | Notifications (bell, page, unread counts on the menu) and a search menu (Ctrl+K) on every page. 13 sample-API tests |
 | 2026-12-12 | Leads board: columns by status, drag or menu to move, lost reason, one-step convert to customer, quote or job, follow-up notes and due follow-ups on Home. 15 sample-API tests |
 | 2026-12-12 | Final check. 374 browser tests pass on computer and phone, in English and Arabic, with accessibility checks on every page and on open windows and menus. Security review fixes (D-83). Speed on a slow phone: main content in about 1.3 s |
+| 2026-12-14 | Live tracking with Mapbox: map page with the team list, live map card on a job that is on the way or in progress, Tracking in the menu. Needs `MAPBOX_TOKEN` in `apps/web/.env.local` to show the map (D-84, D-85). 19 sample-API tests |

@@ -31,7 +31,8 @@
     "support": "الدعم",
     "growth": "التسويق",
     "health": "حالة النظام",
-    "platformSettings": "الإعدادات"
+    "platformSettings": "الإعدادات",
+    "tracking": "التتبع"
   },
   "viewing": {
     "title": "أنت تعرض {name}.",

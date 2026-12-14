@@ -63,7 +63,7 @@ const signIn = (c: Context, account: Account) => {
 
 export const authRoutes = new Hono<Env>()
   .get("/session", allow(), (c) => {
-    const { account, permissions, features, business, viewing } =
+    const { account, permissions, features, business, viewing, workspace } =
       c.get("session")
     return c.json({
       user: { id: account.email, name: account.name, email: account.email },
@@ -76,6 +76,7 @@ export const authRoutes = new Hono<Env>()
         name: business.name,
         readOnly: business.readOnly,
         currency: "USD",
+        country: workspace.setup.business.country,
       },
     } satisfies Session)
   })

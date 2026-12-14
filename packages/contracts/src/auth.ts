@@ -3,6 +3,7 @@ import { permissions } from "@serdeo/access/permissions"
 import { z } from "zod"
 
 import { code, email, id, newPassword, text } from "./fields"
+import { marketIds } from "./setup"
 
 export const signInInput = z.object({ email, password: z.string().min(1) })
 
@@ -39,6 +40,8 @@ export const session = z.object({
       id,
       name: z.string(),
       currency: z.string().length(3),
+      /** Sets units such as miles or kilometres. */
+      country: z.enum(marketIds),
       readOnly: z.boolean(),
     })
     .nullable(),

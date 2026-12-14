@@ -23,6 +23,7 @@ import setup from "./setup.json"
 import shell from "./shell.json"
 import team from "./team.json"
 import tickets from "./tickets.json"
+import tracking from "./tracking.json"
 import validation from "./validation.json"
 
 export default {
@@ -51,5 +52,6 @@ export default {
   shell,
   team,
   tickets,
+  tracking,
   validation,
 }

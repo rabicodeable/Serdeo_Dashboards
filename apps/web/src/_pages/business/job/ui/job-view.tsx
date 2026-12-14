@@ -12,12 +12,14 @@ import { Stepper } from "@serdeo/ui/patterns/stepper"
 import { jobQueries, JobStatusBadge } from "@/entities/job"
 import { useJobActions } from "@/features/change-job"
 import { useFormat } from "@/shared/format"
+import { useCan } from "@/shared/auth"
 import { routes } from "@/shared/routes"
 import { BackLink, LoadError } from "@/shared/ui"
 import { CustomerSection, PriceSection, VisitSection } from "./job-facts"
 import { HistorySection } from "./job-history"
 import { WorkSection } from "./job-work"
 import { JobLoading } from "./job-loading"
+import { isTracked, TrackingSection } from "./job-tracking"
 
 const stages = [
   "booked",
@@ -28,15 +30,16 @@ const stages = [
   "paid",
 ] as const
 
-export function JobView({ id }: { id: string }) {
+export function JobView({ id, mapToken }: { id: string; mapToken: string }) {
   const job = useQuery(jobQueries.details(id))
 
-  if (job.data) return <LoadedJob job={job.data} />
+  if (job.data) return <LoadedJob job={job.data} mapToken={mapToken} />
   return job.isError ? <LoadError query={job} /> : <JobLoading />
 }
 
-function LoadedJob({ job }: { job: JobDetails }) {
+function LoadedJob({ job, mapToken }: { job: JobDetails; mapToken: string }) {
   const t = useTranslations("jobs")
+  const can = useCan()
   const format = useFormat()
   const { main, menu, windows } = useJobActions(job)
   // The last stage has nothing after it, so it counts as done
@@ -87,6 +90,9 @@ function LoadedJob({ job }: { job: JobDetails }) {
 
       <div className="grid items-start gap-4 max-md:pb-16 md:gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-4 md:gap-6 lg:col-span-2">
+          {can("tracking.view") && isTracked(job) && (
+            <TrackingSection job={job} token={mapToken} />
+          )}
           <WorkSection job={job} />
           <div className="max-lg:hidden">
             <HistorySection job={job} />

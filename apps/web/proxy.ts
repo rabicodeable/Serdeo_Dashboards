@@ -12,6 +12,10 @@ const contentSecurityPolicy = (nonce: string) =>
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",
+    // The live map: Mapbox tiles and styles, and the worker it draws them in
+    "connect-src 'self' https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com",
+    "worker-src 'self' blob:",
+    "child-src blob:",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

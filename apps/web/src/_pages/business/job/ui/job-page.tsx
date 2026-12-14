@@ -12,7 +12,8 @@ export async function JobPage({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <Prefetch queries={[jobQueries.details(id)]}>
-      <JobView id={id} />
+      {/* A public token, limited to our own addresses in the Mapbox account */}
+      <JobView id={id} mapToken={process.env.MAPBOX_TOKEN ?? ""} />
     </Prefetch>
   )
 }

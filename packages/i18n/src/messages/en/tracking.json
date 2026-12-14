@@ -1,0 +1,42 @@
+{
+  "title": "Live tracking",
+  "text": "Where your team is right now",
+  "live": "Live",
+  "states": {
+    "on-the-way": "On the way",
+    "on-site": "At the job",
+    "available": "Available",
+    "off-duty": "Off duty",
+    "tracking-off": "Location off"
+  },
+  "help": {
+    "off-duty": "Location is shared only while on duty",
+    "tracking-off": "Location sharing is off in their app"
+  },
+  "team": "Team",
+  "eta": "Arrives {time}",
+  "etaIn": "{minutes, plural, =0 {under a minute} one {# min} other {# min}} away",
+  "km": "{value} km left",
+  "mi": "{value} mi left",
+  "seen": "Updated {ago}",
+  "stale": "No signal since {ago}",
+  "next": "Next: {customer} at {time}",
+  "openJob": "Open job",
+  "openMap": "Open live map",
+  "showAll": "Show everyone",
+  "select": "Show {name} on the map",
+  "map": {
+    "label": "Map of your team",
+    "unavailable": "The map is not available right now",
+    "unavailableHelp": "Your team's status and arrival times still update live.",
+    "marker": "{name}, {state}",
+    "pin": "{number} at {time}, {customer}"
+  },
+  "empty": "No technicians yet",
+  "emptyHelp": "Add your team, and they show up here when they start their day in the app.",
+  "job": {
+    "title": "Live tracking",
+    "on-the-way": "{name} is on the way",
+    "on-site": "{name} is at the job"
+  }
+}

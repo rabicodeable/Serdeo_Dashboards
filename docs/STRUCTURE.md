@@ -89,7 +89,7 @@ apps/web/
 │  ├─ _pages/
 │  │  ├─ account/                    sign-in, sign-up, verify, reset-password, setup
 │  │  ├─ business/                   dashboard, calendar, jobs, job, customers,
-│  │  │                              customer, import, leads, services, team, inbox,
+│  │  │                              customer, import, leads, tracking, services, team, inbox,
 │  │  │                              assistant, marketing, reports, settings, help
 │  │  │  └─ billing/                 quotes, quote, invoices, invoice, edit-document, payments
 │  │  ├─ admin/                      overview, businesses, business, subscriptions, billing,
@@ -98,7 +98,8 @@ apps/web/
 │  │  └─ public/                     customer-document (quote or invoice behind a link)
 │  ├─ widgets/
 │  │  ├─ app-shell/                  Sidebar, header, account banners, phone tools
-│  │  └─ document-editor/            Quotes and invoices use the same editor
+│  │  ├─ document-editor/            Quotes and invoices use the same editor
+│  │  └─ live-map/                   Mapbox map of technicians, routes and visits
 │  ├─ features/                      Actions used on more than one page
 │  │  ├─ book-job/
 │  │  ├─ cancel-job/
@@ -117,6 +118,7 @@ apps/web/
 │  │  ├─ job/
 │  │  ├─ customer/
 │  │  ├─ lead/
+│  │  ├─ tracking/                   Technician location, state and arrival time
 │  │  ├─ quote/
 │  │  ├─ invoice/
 │  │  ├─ payment/

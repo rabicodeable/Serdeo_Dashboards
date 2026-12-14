@@ -17,6 +17,7 @@ export const routes = {
   importCustomers: "/customers/import",
   customer: (id: string) => `/customers/${id}` as const,
   jobs: "/jobs",
+  tracking: "/tracking",
   job: (id: string) => `/jobs/${id}` as const,
   quotes: "/quotes",
   newQuote: "/quotes/new",

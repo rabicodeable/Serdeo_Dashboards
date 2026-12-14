@@ -11,6 +11,13 @@ const sameYear = (moment: string, timeZone: string) =>
   todayIn(timeZone).slice(0, 4) ===
   todayIn(timeZone, new Date(moment)).slice(0, 4)
 
+/** Only the time of a moment, such as an arrival: "9:05 AM". */
+export const formatClock = (moment: string, locale: Locale, timeZone: string) =>
+  new Intl.DateTimeFormat(locales[locale].intl, {
+    timeStyle: "short",
+    timeZone,
+  }).format(new Date(moment))
+
 /** A moment such as 2026-12-31T09:30:00Z, in the time zone of the business. */
 export const formatMoment = (
   moment: string,

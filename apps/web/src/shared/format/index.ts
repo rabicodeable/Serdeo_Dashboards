@@ -10,6 +10,7 @@ import {
   formatChange,
   formatCountry,
   formatDate,
+  formatClock,
   formatMoment,
   formatMoney,
   formatNumber,
@@ -39,6 +40,8 @@ export function useFormat() {
         formatDate(day, locale, options),
       time: (minutes: number) => formatTime(minutes, locale),
       moment: (moment: string) => formatMoment(moment, locale, timeZone),
+      /** Only the time of a moment, such as an arrival. */
+      clock: (moment: string) => formatClock(moment, locale, timeZone),
       /** "5 min. ago". Changes with time, so the page and the server may differ by a minute. */
       ago: (moment: string) => formatAgo(moment, locale, timeZone),
       today: () => todayIn(timeZone),

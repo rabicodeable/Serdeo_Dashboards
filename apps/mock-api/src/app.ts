@@ -13,6 +13,7 @@ import { officeRoutes } from "./routes/office"
 import { operationsRoutes } from "./routes/operations"
 import { photoRoutes } from "./routes/photos"
 import { notificationRoutes } from "./routes/notifications"
+import { trackingRoutes } from "./routes/tracking"
 import { platformRoutes } from "./routes/platform"
 import { setupRoutes } from "./routes/setup"
 import { supportRoutes } from "./routes/support"
@@ -51,6 +52,7 @@ export const createApp = ({ delay = 0 } = {}) =>
     .route("/", supportRoutes)
     .route("/", setupRoutes)
     .route("/", notificationRoutes)
+    .route("/", trackingRoutes)
     .route("/platform", operationsRoutes)
     .route("/public", customerLinkRoutes)
     .route("/customers", customerRoutes)

@@ -21,6 +21,7 @@ import {
   ServicesIcon,
   SettingsIcon,
   TeamIcon,
+  TrackingIcon,
 } from "@serdeo/ui/icons"
 
 import { routes } from "@/shared/routes"
@@ -57,7 +58,12 @@ export const navigation = [
     permission: "job.view",
     tab: true,
   },
-
+  {
+    id: "tracking",
+    href: routes.tracking,
+    icon: TrackingIcon,
+    permission: "tracking.view",
+  },
   {
     id: "customers",
     href: routes.customers,

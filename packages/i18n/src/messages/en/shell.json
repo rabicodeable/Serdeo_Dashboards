@@ -31,7 +31,8 @@
     "support": "Support",
     "growth": "Marketing",
     "health": "System health",
-    "platformSettings": "Settings"
+    "platformSettings": "Settings",
+    "tracking": "Tracking"
   },
   "viewing": {
     "title": "You are viewing {name}.",

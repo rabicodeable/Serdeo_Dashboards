@@ -8,6 +8,7 @@ import { leadBoard, leadList } from "@serdeo/contracts/lead"
 import { dashboard } from "@serdeo/contracts/dashboard"
 import { notifications } from "@serdeo/contracts/notification"
 import { searchResults } from "@serdeo/contracts/search"
+import { trackingBoard } from "@serdeo/contracts/tracking"
 import { describe, expect, it } from "vitest"
 
 import { createApp } from "./app"
@@ -436,5 +437,38 @@ describe("leads board", () => {
         )
       ).status,
     ).toBe(403)
+  })
+})
+
+describe("live tracking", () => {
+  it("shows who is driving, who is at a job and who is free", async () => {
+    const board = trackingBoard.parse(
+      await (await get("/tracking", await signIn())).json(),
+    )
+    const states = new Set(board.technicians.map(({ state }) => state))
+    expect(states).toEqual(
+      new Set(["on-the-way", "on-site", "available", "off-duty"]),
+    )
+
+    const driving = board.technicians.find(
+      ({ state }) => state === "on-the-way",
+    )
+    expect(driving?.job?.eta).toBeTruthy()
+    expect(driving?.job?.route.length).toBeGreaterThan(1)
+    // No place is shared off duty
+    for (const person of board.technicians)
+      if (person.state === "off-duty") expect(person.position).toBeNull()
+  })
+
+  it("is open to read-only accounts", async () => {
+    const response = await get(
+      "/tracking",
+      await signIn("readonly@serdeo.example"),
+    )
+    expect(response.status).toBe(200)
+  })
+
+  it("needs a sign-in", async () => {
+    expect((await get("/tracking")).status).toBe(401)
   })
 })

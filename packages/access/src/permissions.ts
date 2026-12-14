@@ -18,6 +18,8 @@ export const permissions = [
   "service.manage",
   "team.view",
   "team.manage",
+  /** The live map of technicians (GPS-06). */
+  "tracking.view",
   "lead.view",
   "lead.manage",
   "inbox.view",
