@@ -52,14 +52,14 @@ export function TrackingView({ token }: { token: string }) {
           <div className="grid items-start gap-4 max-md:pb-16 lg:grid-cols-[22rem_1fr] lg:gap-6">
             <div
               ref={map}
-              className="relative scroll-mt-20 lg:sticky lg:top-6 lg:order-last"
+              className="relative scroll-mt-20 lg:sticky lg:top-22 lg:order-last"
             >
               <LiveMap
                 token={token}
                 board={board.data}
                 selected={selected ?? undefined}
                 onSelect={select}
-                className="h-[50dvh] rounded-xl border lg:h-[calc(100dvh-10rem)]"
+                className="h-[50dvh] rounded-xl border lg:h-[calc(100dvh-14rem)]"
               />
               {selected && (
                 <Button
@@ -114,7 +114,7 @@ function LiveBadge() {
   const t = useTranslations("tracking")
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e3f4ea] px-2.5 py-0.5 text-xs font-semibold text-[#0f6b3a]">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-green-soft px-2.5 py-0.5 text-xs font-semibold text-green-ink">
       <span aria-hidden="true" className="relative flex size-2">
         <span className="absolute inset-0 animate-ping rounded-full bg-[#1f9d55] opacity-60 motion-reduce:animate-none" />
         <span className="relative size-2 rounded-full bg-[#1f9d55]" />
@@ -183,7 +183,7 @@ function TechnicianRow({
               suppressHydrationWarning
               className={cn(
                 "text-xs text-muted-foreground",
-                stale && "font-medium text-[#8a4b00]",
+                stale && "font-medium text-amber-ink",
               )}
             >
               {t(stale ? "stale" : "seen", { ago: format.ago(seen) })}

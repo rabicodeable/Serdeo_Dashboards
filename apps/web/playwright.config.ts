@@ -30,7 +30,8 @@ export default defineConfig({
     {
       command: "pnpm start --port 3100",
       url: `${baseURL}/sign-in`,
-      env: { API_URL: api, DEMO: "1" },
+      // No map token: tests never call Mapbox over the internet
+      env: { API_URL: api, DEMO: "1", MAPBOX_TOKEN: "" },
     },
   ],
 })

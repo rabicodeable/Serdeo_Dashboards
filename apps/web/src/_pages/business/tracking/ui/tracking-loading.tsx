@@ -16,7 +16,7 @@ export const TrackingSkeleton = () => (
     aria-hidden="true"
     className="grid gap-4 lg:grid-cols-[22rem_1fr] lg:gap-6"
   >
-    <Skeleton className="h-[50dvh] rounded-xl lg:order-last lg:h-[calc(100dvh-10rem)]" />
+    <Skeleton className="h-[50dvh] rounded-xl lg:order-last lg:h-[calc(100dvh-14rem)]" />
     <Card className="gap-0 p-0">
       {[0, 1, 2, 3].map((row) => (
         <div key={row} className="flex gap-3 border-b p-4 last:border-0">

@@ -56,7 +56,7 @@ export function LeadList({
     day ? (
       <span className="block max-w-56">
         <span
-          className={day <= today ? "font-medium text-[#8a4b00]" : undefined}
+          className={day <= today ? "font-medium text-amber-ink" : undefined}
         >
           {format.date(day)}
         </span>

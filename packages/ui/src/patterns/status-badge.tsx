@@ -2,12 +2,12 @@ import { cn } from "cn"
 import { type ReactNode } from "react"
 
 export const toneColours = {
-  neutral: "bg-secondary text-[#46555e]",
-  amber: "bg-[#fdf1dc] text-[#8a4b00]",
-  blue: "bg-[#e8f0fc] text-[#1d4fa8]",
-  violet: "bg-[#efedfb] text-[#4a3fb5]",
-  green: "bg-[#e1f5ea] text-[#11663c]",
-  red: "bg-[#fdeceb] text-[#b42318]",
+  neutral: "bg-secondary text-neutral-ink",
+  amber: "bg-amber-soft text-amber-ink",
+  blue: "bg-blue-soft text-blue-ink",
+  violet: "bg-violet-soft text-violet-ink",
+  green: "bg-green-soft text-green-ink",
+  red: "bg-red-soft text-red-ink",
 }
 
 export type Tone = keyof typeof toneColours

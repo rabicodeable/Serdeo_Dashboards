@@ -149,7 +149,7 @@ export function DocumentForm({
           </Section>
         </div>
 
-        <Section title={t("totals")} className="lg:sticky lg:top-6">
+        <Section title={t("totals")} className="lg:sticky lg:top-22">
           <div className="flex flex-col gap-4">
             <FormField control={control} name="discount" label={t("discount")}>
               {(field) => <AmountInput {...field} unit="%" />}

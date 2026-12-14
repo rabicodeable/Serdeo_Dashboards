@@ -24,11 +24,11 @@ export function StaffNotes({
         {notes.length ? (
           <ul className="flex flex-col gap-3">
             {notes.map(({ id, author, text, at }) => (
-              <li key={id} className="rounded-xl bg-[#fdf1dc] px-3.5 py-2.5">
+              <li key={id} className="rounded-xl bg-amber-soft px-3.5 py-2.5">
                 <p dir="auto" className="wrap-anywhere whitespace-pre-wrap">
                   {text}
                 </p>
-                <p className="mt-0.5 text-[0.8125rem] text-[#8a4b00]">
+                <p className="mt-0.5 text-[0.8125rem] text-amber-ink">
                   <Dots items={[author, format.moment(at)]} />
                 </p>
               </li>

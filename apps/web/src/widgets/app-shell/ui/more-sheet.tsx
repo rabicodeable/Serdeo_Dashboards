@@ -24,13 +24,14 @@ import { useNotificationCounts } from "@/features/read-notifications"
 import { openSearch } from "@/features/search-everything"
 import { useSignOut } from "@/features/sign-out"
 import { useLanguage } from "@/features/switch-language"
+import { ThemeChoice } from "@/features/switch-theme"
 import { useSession } from "@/shared/auth"
 import { routes } from "@/shared/routes"
 import { LinkButton } from "@/shared/ui"
 import { useCounts } from "../model/use-counts"
 import { useNavigation } from "../model/use-navigation"
 
-/** Everything that does not fit in the bar: all pages, language and sign out. */
+/** Everything that does not fit in the bar: all pages, theme, language and sign out. */
 export function MoreSheet({
   open,
   onOpenChange,
@@ -100,7 +101,11 @@ export function MoreSheet({
               </li>
             ))}
           </ul>
-          <div className="flex gap-2 border-t pt-4 *:flex-1">
+          <div className="flex items-center justify-between gap-3 border-t pt-4">
+            <span className="font-medium">{t("theme.label")}</span>
+            <ThemeChoice />
+          </div>
+          <div className="flex gap-2 *:flex-1">
             {language.others.map(({ locale, name }) => (
               <Button
                 key={locale}

@@ -43,5 +43,12 @@
   "counts": {
     "inbox": "{count, plural, one {# chat waiting} other {# chats waiting}}",
     "leads": "{count, plural, one {# new enquiry} other {# new enquiries}}"
+  },
+  "toolbar": "Tools",
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Same as device"
   }
 }

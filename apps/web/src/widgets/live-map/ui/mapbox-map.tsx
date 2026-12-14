@@ -17,7 +17,10 @@ import { linesOf, placesOf } from "../model/shapes"
 import { type LiveMapProps } from "./live-map"
 
 /** Quiet colours, so people and routes stand out. */
-const style = "mapbox://styles/mapbox/light-v11"
+const styles = {
+  light: "mapbox://styles/mapbox/light-v11",
+  dark: "mapbox://styles/mapbox/dark-v11",
+}
 const followZoom = 14.5
 
 const toLngLat = ({ lng, lat }: Point): [number, number] => [lng, lat]
@@ -32,7 +35,7 @@ function personElement() {
   element.type = "button"
   element.className =
     "group relative grid size-10 cursor-pointer place-items-center rounded-full border-[3px] border-white text-[0.8125rem] font-semibold text-white shadow-lg outline-none transition-[width,height] focus-visible:ring-4 focus-visible:ring-ring/60 data-selected:size-12 data-selected:ring-4 data-selected:ring-white/80"
-  element.innerHTML = `<span data-part="pulse" class="pointer-events-none absolute -inset-2 hidden animate-ping rounded-full opacity-25 motion-reduce:animate-none"></span><span data-part="heading" class="pointer-events-none absolute inset-0 hidden"><span class="absolute inset-x-0 -top-2.5 mx-auto w-0 border-x-[6px] border-b-[8px] border-x-transparent"></span></span><span data-part="initials" class="relative"></span>`
+  element.innerHTML = `<span data-part="pulse" class="pointer-events-none absolute -inset-2 hidden animate-ping rounded-full opacity-25 motion-reduce:animate-none"></span><span data-part="heading" class="pointer-events-none absolute inset-0 hidden"><span class="absolute inset-x-0 -top-2.5 mx-auto w-0 border-x-[6px] border-b-[8px] border-x-transparent"></span></span><span data-part="initials" aria-hidden="true" class="relative"></span>`
   return element
 }
 
@@ -48,6 +51,8 @@ function paintPerson(
     element.querySelector<HTMLElement>(`[data-part=${name}]`)
   element.style.backgroundColor = colour
   element.setAttribute("aria-label", label)
+  // Mapbox marks markers as images; this one is a button
+  element.removeAttribute("role")
   element.setAttribute("aria-pressed", String(selected))
   element.toggleAttribute("data-selected", selected)
   const initials = part("initials")
@@ -86,7 +91,8 @@ export function MapboxMap({
   selected,
   onSelect,
   onFail,
-}: LiveMapProps & { onFail: () => void }) {
+  dark,
+}: LiveMapProps & { onFail: () => void; dark: boolean }) {
   const t = useTranslations("tracking")
   const locale = useLocale()
   const format = useFormat()
@@ -108,7 +114,7 @@ export function MapboxMap({
     const rtl = document.documentElement.dir === "rtl"
     const created = new mapboxgl.Map({
       container: box.current,
-      style,
+      style: styles[dark ? "dark" : "light"],
       center: toLngLat(board.base),
       zoom: 11,
       language: locale,

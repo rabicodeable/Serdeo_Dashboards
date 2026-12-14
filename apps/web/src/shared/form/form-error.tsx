@@ -4,7 +4,7 @@ import { ErrorIcon } from "@serdeo/ui/icons"
 export const FormError = ({ message }: { message?: string }) => (
   <div role="alert" className="empty:hidden">
     {message && (
-      <p className="flex items-start gap-2.5 rounded-lg bg-[#fdeceb] p-3 text-destructive">
+      <p className="flex items-start gap-2.5 rounded-lg bg-red-soft p-3 text-destructive">
         <ErrorIcon filled className="size-5" />
         {message}
       </p>

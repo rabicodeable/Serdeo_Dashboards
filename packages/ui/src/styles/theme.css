@@ -4,41 +4,75 @@
 
 @source "../";
 
-/* Light only for now: dark styles need a .dark class, which nothing sets */
-@custom-variant dark (&:is(.dark *));
+/*
+ * Light, dark or the device setting. The root layout puts "dark" or "system" on <html>
+ * from the theme cookie. Each colour is light-dark(light, dark), picked by color-scheme.
+ */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(.system, .system *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+:root.system {
+  color-scheme: light dark;
+}
 
-  --background: #f6f8f8;
-  --foreground: #14222e;
-  --card: #fff;
+:root {
+  --background: light-dark(#f6f8f8, #0b1520);
+  --foreground: light-dark(#14222e, #e4ebf0);
+  --card: light-dark(#fff, #111d29);
   --card-foreground: var(--foreground);
-  --popover: #fff;
+  --popover: light-dark(#fff, #15222f);
   --popover-foreground: var(--foreground);
-  --primary: #0f766e;
-  --primary-hover: #0b5f58;
-  --primary-foreground: #fff;
-  --secondary: #e8edee;
+  --primary: light-dark(#0f766e, #2cc5b1);
+  --primary-hover: light-dark(#0b5f58, #5fd6c5);
+  --primary-foreground: light-dark(#fff, #032420);
+  --secondary: light-dark(#e8edee, #1c2a37);
   --secondary-foreground: var(--foreground);
-  --muted: #f2f5f5;
-  --muted-foreground: #556570;
-  --accent: #e3f4f1;
-  --accent-foreground: #0b544d;
-  --destructive: #b42318;
-  --destructive-hover: #97190f;
-  --border: #e4e9eb;
-  --input: #cfd7db;
-  --ring: #0f766e;
+  --muted: light-dark(#f2f5f5, #15212d);
+  --muted-foreground: light-dark(#556570, #98a8b5);
+  --accent: light-dark(#e3f4f1, #10322e);
+  --accent-foreground: light-dark(#0b544d, #84e1d3);
+  --destructive: light-dark(#b42318, #f26d63);
+  --destructive-hover: light-dark(#97190f, #f58d85);
+  --destructive-foreground: light-dark(#fff, #2b0806);
+  --border: light-dark(#e4e9eb, #213140);
+  --input: light-dark(#cfd7db, #344859);
+  --ring: var(--primary);
 
-  --sidebar: #0b1f33;
+  --sidebar: light-dark(#0b1f33, #08111b);
   --sidebar-foreground: #c8d5df;
   --sidebar-primary: #0f766e;
   --sidebar-primary-foreground: #fff;
-  --sidebar-accent: #16304a;
+  --sidebar-accent: light-dark(#16304a, #13212f);
   --sidebar-accent-foreground: #fff;
-  --sidebar-border: #16304a;
+  --sidebar-border: light-dark(#16304a, #172636);
   --sidebar-ring: #fff;
+
+  /* Status colours: a soft background and the text on it */
+  --amber-soft: light-dark(#fdf1dc, #3a2a10);
+  --amber-ink: light-dark(#8a4b00, #f3c47e);
+  --blue-soft: light-dark(#e8f0fc, #15284a);
+  --blue-ink: light-dark(#1d4fa8, #a4c4f8);
+  --violet-soft: light-dark(#efedfb, #262049);
+  --violet-ink: light-dark(#4a3fb5, #c6bef7);
+  --green-soft: light-dark(#e1f5ea, #0f3322);
+  --green-ink: light-dark(#11663c, #86dcab);
+  --red-soft: light-dark(#fdeceb, #3d1816);
+  --red-ink: light-dark(#b42318, #f7a19a);
+  --neutral-ink: light-dark(#46555e, #b3c0ca);
 
   --radius: 0.5rem;
 
@@ -75,6 +109,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -86,6 +121,17 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-ink: var(--amber-ink);
+  --color-blue-soft: var(--blue-soft);
+  --color-blue-ink: var(--blue-ink);
+  --color-violet-soft: var(--violet-soft);
+  --color-violet-ink: var(--violet-ink);
+  --color-green-soft: var(--green-soft);
+  --color-green-ink: var(--green-ink);
+  --color-red-soft: var(--red-soft);
+  --color-red-ink: var(--red-ink);
+  --color-neutral-ink: var(--neutral-ink);
 
   --animate-shimmer: shimmer 1.5s linear infinite;
   --animate-progress: progress 1s ease-in-out infinite;

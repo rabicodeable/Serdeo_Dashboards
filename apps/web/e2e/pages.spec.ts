@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
-import { setLanguage, signInAs, watchProblems } from "./support"
+import { setLanguage, setTheme, signInAs, watchProblems } from "./support"
 
-/** Every page, in both languages, on a computer and a phone. New pages are added here. */
+/** Every page, in both languages and in dark mode, on a computer and a phone. New pages are added here. */
 const pages = {
   nobody: [
     "/sign-in",
@@ -83,10 +83,16 @@ const pages = {
 
 for (const [who, paths] of Object.entries(pages)) {
   for (const path of paths) {
-    for (const language of ["en", "ar"] as const) {
-      test(`${who} ${path} in ${language}`, async ({ page }) => {
+    for (const [language, theme] of [
+      ["en", "light"],
+      ["ar", "light"],
+      ["en", "dark"],
+    ] as const) {
+      const name = `${who} ${path} in ${language}${theme === "dark" ? ", dark" : ""}`
+      test(name, async ({ page }) => {
         const problems = watchProblems(page)
         await setLanguage(page, language)
+        await setTheme(page, theme)
         if (who !== "nobody") await signInAs(page, who as "owner" | "admin")
 
         await page.goto(path)

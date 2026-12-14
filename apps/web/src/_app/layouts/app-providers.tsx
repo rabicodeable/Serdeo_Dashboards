@@ -9,29 +9,38 @@ import { formatDate } from "@serdeo/i18n/format"
 import { locales } from "@serdeo/i18n/locales"
 import { UiProvider } from "@serdeo/ui/patterns/ui-provider"
 import { QueryProvider } from "@/shared/api"
+import { ThemeProvider, type Theme } from "@/shared/theme"
 
 const calendarLocales = { en: enUS, ar }
 
-export function AppProviders({ children }: { children: ReactNode }) {
+export function AppProviders({
+  theme,
+  children,
+}: {
+  theme: Theme
+  children: ReactNode
+}) {
   const locale = useLocale()
   const { common } = useMessages()
   const t = useTranslations("common.ui")
 
   return (
-    <QueryProvider>
-      <NuqsAdapter>
-        <UiProvider
-          dir={locales[locale].dir}
-          calendarLocale={calendarLocales[locale]}
-          formatDate={(date) => formatDate(date, locale)}
-          labels={{
-            ...common.ui,
-            range: (from, to, total) => t("range", { from, to, total }),
-          }}
-        >
-          {children}
-        </UiProvider>
-      </NuqsAdapter>
-    </QueryProvider>
+    <ThemeProvider initial={theme}>
+      <QueryProvider>
+        <NuqsAdapter>
+          <UiProvider
+            dir={locales[locale].dir}
+            calendarLocale={calendarLocales[locale]}
+            formatDate={(date) => formatDate(date, locale)}
+            labels={{
+              ...common.ui,
+              range: (from, to, total) => t("range", { from, to, total }),
+            }}
+          >
+            {children}
+          </UiProvider>
+        </NuqsAdapter>
+      </QueryProvider>
+    </ThemeProvider>
   )
 }

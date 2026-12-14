@@ -111,6 +111,7 @@ apps/web/
 │  │  ├─ suspend-business/
 │  │  ├─ view-as-owner/
 │  │  ├─ switch-language/
+│  │  ├─ switch-theme/               Light, dark or same as device
 │  │  ├─ read-notifications/         Bell, unread counts
 │  │  └─ search-everything/          Search menu, Ctrl K
 │  ├─ entities/                      Business objects: data, status badge, small display parts
@@ -136,6 +137,7 @@ apps/web/
 │     ├─ config/                     Environment values, checked at start
 │     ├─ form/                       useAppForm: Zod checks, errors in the user's language
 │     ├─ i18n/                       Reads and saves the language
+│     ├─ theme/                      Reads and saves the theme
 │     ├─ lib/                        Small helpers
 │     └─ routes/                     All page addresses in one file
 ├─ e2e/                              Playwright tests for full flows

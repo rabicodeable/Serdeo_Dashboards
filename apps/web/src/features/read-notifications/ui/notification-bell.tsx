@@ -25,8 +25,8 @@ import { routes } from "@/shared/routes"
 import { MoreLink } from "@/shared/ui"
 import { useNotificationCounts } from "../model/use-notification-counts"
 
-/** The bell in the side menu. Opens the newest notifications next to it. */
-export function NotificationBell({ className }: { className?: string }) {
+/** The bell in the header. Opens the newest notifications below it. */
+export function NotificationBell() {
   const t = useTranslations("notifications")
   const { viewing } = useSession()
   const [open, setOpen] = useState(false)
@@ -36,30 +36,28 @@ export function NotificationBell({ className }: { className?: string }) {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className={className}>
+      <PopoverTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative data-popup-open:bg-muted"
+          />
+        }
+      >
         <span className="sr-only">{name}</span>
-        <span className="relative" aria-hidden="true">
-          <NotificationIcon filled={open} />
+        <NotificationIcon filled={open} aria-hidden="true" />
+        <span aria-hidden="true" className="absolute -end-1 -top-1">
           <CountBadge
             count={unread}
             label=""
-            className="absolute -end-2.5 -top-2 lg:hidden"
+            className="h-4.5 min-w-4.5 px-1 ring-2 ring-background"
           />
-        </span>
-        <span
-          aria-hidden="true"
-          className="flex-1 truncate text-start max-lg:hidden"
-        >
-          {t("title")}
-        </span>
-        <span aria-hidden="true" className="max-lg:hidden">
-          <CountBadge count={unread} label="" />
         </span>
       </PopoverTrigger>
       <PopoverContent
-        side="inline-end"
-        align="start"
-        sideOffset={12}
+        align="end"
+        sideOffset={8}
         className="w-96 gap-0 overflow-hidden p-0"
       >
         <div className="flex items-center justify-between gap-2 border-b px-4 py-3">

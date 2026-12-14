@@ -70,7 +70,7 @@ export function Attention({ data }: { data: Dashboard }) {
     <ul className="-my-3 divide-y">
       {open.map(({ icon: Glyph, title, count, href, note }) => (
         <li key={title} className="relative flex items-center gap-3 py-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fdf1dc] text-[#8a4b00]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-amber-soft text-amber-ink">
             <Glyph />
           </span>
           <span className="min-w-0 flex-1">

@@ -26,17 +26,17 @@ import { useFormat } from "@/shared/format"
 import { routes } from "@/shared/routes"
 
 const looks: Record<NotificationKind, [Icon, string]> = {
-  booking: [CalendarIcon, "bg-[#e8f0fc] text-[#1d4fa8]"],
-  "job-done": [PhotoIcon, "bg-[#efedfb] text-[#4a3fb5]"],
+  booking: [CalendarIcon, "bg-blue-soft text-blue-ink"],
+  "job-done": [PhotoIcon, "bg-violet-soft text-violet-ink"],
   "quote-approved": [QuoteIcon, "bg-accent text-primary"],
-  payment: [MoneyIcon, "bg-[#e1f5ea] text-[#11663c]"],
-  "payment-failed": [ErrorIcon, "bg-[#fdeceb] text-destructive"],
-  message: [WhatsAppIcon, "bg-[#e1f5ea] text-[#11663c]"],
-  lead: [LeadsIcon, "bg-[#fdf1dc] text-[#8a4b00]"],
-  review: [MarketingIcon, "bg-[#fdf1dc] text-[#8a4b00]"],
+  payment: [MoneyIcon, "bg-green-soft text-green-ink"],
+  "payment-failed": [ErrorIcon, "bg-red-soft text-destructive"],
+  message: [WhatsAppIcon, "bg-green-soft text-green-ink"],
+  lead: [LeadsIcon, "bg-amber-soft text-amber-ink"],
+  review: [MarketingIcon, "bg-amber-soft text-amber-ink"],
   "business-joined": [BusinessIcon, "bg-accent text-primary"],
-  ticket: [HelpIcon, "bg-[#e8f0fc] text-[#1d4fa8]"],
-  "billing-failed": [ErrorIcon, "bg-[#fdeceb] text-destructive"],
+  ticket: [HelpIcon, "bg-blue-soft text-blue-ink"],
+  "billing-failed": [ErrorIcon, "bg-red-soft text-destructive"],
 }
 
 /** The page a notification opens. Built here, never taken from the API. */

@@ -27,7 +27,7 @@ export function ViewingBar({
   })
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 bg-[#efedfb] px-4 py-2 text-[#4a3fb5] md:px-8">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 bg-violet-soft px-4 py-2 text-violet-ink md:px-8">
       <ShowIcon className="shrink-0" />
       <p className="min-w-0 flex-1 basis-52">
         <span className="font-semibold">{t("title", { name })}</span>{" "}

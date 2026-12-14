@@ -6,6 +6,7 @@ import dynamic from "next/dynamic"
 import { useState } from "react"
 
 import { Skeleton } from "@serdeo/ui/components/skeleton"
+import { useIsDark } from "@/shared/theme"
 import { MapUnavailable } from "./map-unavailable"
 
 /** Mapbox is large, so it loads only on pages with a map, and only in the browser. */
@@ -32,6 +33,7 @@ export type LiveMapProps = {
 /** Technicians, the road ahead and today's visits, moving as their phones report. */
 export function LiveMap({ className, only, board, ...props }: LiveMapProps) {
   const [failed, setFailed] = useState(false)
+  const dark = useIsDark()
   const shown = only
     ? {
         ...board,
@@ -47,7 +49,14 @@ export function LiveMap({ className, only, board, ...props }: LiveMapProps) {
       className={cn("relative isolate overflow-hidden bg-secondary", className)}
     >
       {props.token && !failed ? (
-        <MapboxMap {...props} board={shown} onFail={() => setFailed(true)} />
+        // A new style means a new map, so it starts again when the theme changes
+        <MapboxMap
+          key={dark ? "dark" : "light"}
+          {...props}
+          dark={dark}
+          board={shown}
+          onFail={() => setFailed(true)}
+        />
       ) : (
         <MapUnavailable />
       )}

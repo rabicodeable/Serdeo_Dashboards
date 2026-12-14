@@ -46,7 +46,7 @@ export function Customers() {
     <span
       className={
         customer.owed
-          ? "font-semibold text-[#8a4b00] tabular-nums"
+          ? "font-semibold text-amber-ink tabular-nums"
           : "text-muted-foreground tabular-nums"
       }
     >

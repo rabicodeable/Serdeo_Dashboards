@@ -32,7 +32,7 @@ export const StatCard = ({
         <span
           className={cn(
             "truncate text-[0.8125rem] text-muted-foreground",
-            trend === "good" && "text-[#11663c]",
+            trend === "good" && "text-green-ink",
             trend === "bad" && "text-destructive",
           )}
         >

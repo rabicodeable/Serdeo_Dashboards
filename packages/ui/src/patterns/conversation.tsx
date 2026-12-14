@@ -10,7 +10,7 @@ import { SendIcon } from "@serdeo/ui/icons"
 const looks = {
   own: "self-end rounded-ee-sm bg-primary text-primary-foreground",
   other: "self-start rounded-es-sm bg-secondary",
-  note: "self-end rounded-ee-sm bg-[#fdf1dc] text-[#6b3a00]",
+  note: "self-end rounded-ee-sm bg-amber-soft text-amber-ink",
 }
 
 export const Bubble = ({

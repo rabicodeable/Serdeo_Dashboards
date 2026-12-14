@@ -30,6 +30,11 @@ export const setLanguage = (page: Page, language: "en" | "ar") =>
       { name: "locale", value: language, url: "http://localhost:3100" },
     ])
 
+export const setTheme = (page: Page, theme: "light" | "dark") =>
+  page
+    .context()
+    .addCookies([{ name: "theme", value: theme, url: "http://localhost:3100" }])
+
 /** Collects everything the browser complains about, such as blocked scripts. */
 export function watchProblems(page: Page) {
   const problems: string[] = []

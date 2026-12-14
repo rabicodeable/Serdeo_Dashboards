@@ -2,9 +2,9 @@ import { cn } from "cn"
 import { type ReactNode } from "react"
 
 const colours = [
-  "bg-[#dcebe9] text-[#0b544d]",
-  "bg-[#e3e6f8] text-[#373088]",
-  "bg-[#fae8d2] text-[#7a4100]",
+  "bg-accent text-accent-foreground",
+  "bg-violet-soft text-violet-ink",
+  "bg-amber-soft text-amber-ink",
 ]
 
 const initials = (name: string) =>

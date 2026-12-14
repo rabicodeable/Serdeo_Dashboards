@@ -5,6 +5,8 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { type ReactNode } from "react"
 
 import { locales } from "@serdeo/i18n/locales"
+import { themeClass } from "@/shared/theme"
+import { readTheme } from "@/shared/theme/index.server"
 import { AppProviders } from "./app-providers"
 
 const latin = IBM_Plex_Sans({
@@ -33,24 +35,42 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+const light = "#f6f8f8"
+const dark = "#0b1520"
+
 /** Draws under the notch, so it feels like an app when installed. */
-export const viewport: Viewport = {
-  themeColor: "#f6f8f8",
-  viewportFit: "cover",
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await readTheme()
+
+  return {
+    themeColor:
+      theme === "system"
+        ? [
+            { media: "(prefers-color-scheme: light)", color: light },
+            { media: "(prefers-color-scheme: dark)", color: dark },
+          ]
+        : theme === "dark"
+          ? dark
+          : light,
+    viewportFit: "cover",
+  }
 }
 
 export async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale()
+  const theme = await readTheme()
 
   return (
     <html
       lang={locale}
       dir={locales[locale].dir}
-      className={`${latin.variable} ${arabic.variable} font-sans`}
+      className={`${latin.variable} ${arabic.variable} font-sans ${themeClass(theme)}`}
+      // The theme menu changes the class without reloading the page
+      suppressHydrationWarning
     >
       <body>
         <NextIntlClientProvider>
-          <AppProviders>{children}</AppProviders>
+          <AppProviders theme={theme}>{children}</AppProviders>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -15,7 +15,7 @@ export function CountBadge({
   return (
     <span
       className={cn(
-        "inline-grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-[0.6875rem] leading-none font-semibold text-white tabular-nums",
+        "inline-grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-[0.6875rem] leading-none font-semibold text-destructive-foreground tabular-nums",
         className,
       )}
     >

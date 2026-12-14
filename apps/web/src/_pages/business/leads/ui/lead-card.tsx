@@ -99,7 +99,7 @@ export function LeadCard({
           className={cn(
             "mt-2.5 flex items-start gap-1.5 rounded-lg px-2 py-1.5 text-xs",
             due
-              ? "bg-[#fdf1dc] font-medium text-[#8a4b00]"
+              ? "bg-amber-soft font-medium text-amber-ink"
               : "bg-secondary text-muted-foreground",
           )}
         >

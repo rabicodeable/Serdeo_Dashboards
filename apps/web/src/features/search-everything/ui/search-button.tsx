@@ -23,13 +23,11 @@ export function SearchButton({ className }: { className?: string }) {
       className={className}
     >
       <SearchIcon />
-      <span className="flex-1 truncate text-start max-lg:sr-only">
-        {t("open")}
-      </span>
+      <span className="flex-1 truncate text-start">{t("open")}</span>
       <kbd
         aria-hidden="true"
         dir="ltr"
-        className="rounded border border-current/25 px-1.5 font-sans text-[0.6875rem] opacity-70 max-lg:hidden"
+        className="rounded border border-current/25 px-1.5 font-sans text-[0.6875rem]"
       >
         {mac ? "⌘K" : "Ctrl K"}
       </kbd>

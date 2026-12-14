@@ -59,7 +59,7 @@ export function Quotes() {
     <span className="inline-flex flex-col items-start gap-1">
       <QuoteStatusBadge status={status} />
       {depositDue && (
-        <span className="text-[0.8125rem] text-[#8a4b00]">
+        <span className="text-[0.8125rem] text-amber-ink">
           {t("quotes.depositDue")}
         </span>
       )}

@@ -23,7 +23,7 @@ export function Inbox() {
       <div className={cn(chat && "max-md:sr-only")}>
         <InboxHeader />
       </div>
-      <Card className="gap-0 overflow-hidden py-0 max-md:-mx-4 max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:grid md:h-[calc(100dvh-10rem)] md:min-h-120 md:grid-cols-[18rem_1fr] xl:grid-cols-[21rem_1fr]">
+      <Card className="gap-0 overflow-hidden py-0 max-md:-mx-4 max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:grid md:h-[calc(100dvh-14rem)] md:min-h-120 md:grid-cols-[18rem_1fr] xl:grid-cols-[21rem_1fr]">
         <div
           className={cn(
             "flex min-h-0 flex-col md:border-e",

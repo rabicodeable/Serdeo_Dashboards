@@ -64,7 +64,7 @@ function LoadedJob({ job, mapToken }: { job: JobDetails; mapToken: string }) {
       />
 
       {job.status === "review" && (
-        <div className="flex gap-3 rounded-xl bg-[#fdf1dc] p-4 text-[#6d3b00]">
+        <div className="flex gap-3 rounded-xl bg-amber-soft p-4 text-amber-ink">
           <WarningIcon filled className="size-6" />
           <div>
             <p className="font-semibold">{t("checkBanner.title")}</p>

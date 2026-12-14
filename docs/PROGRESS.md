@@ -69,3 +69,4 @@ Still sample or simulated: prices, payments, WhatsApp sending, AI replies, expor
 | 2026-12-12 | Leads board: columns by status, drag or menu to move, lost reason, one-step convert to customer, quote or job, follow-up notes and due follow-ups on Home. 15 sample-API tests |
 | 2026-12-12 | Final check. 374 browser tests pass on computer and phone, in English and Arabic, with accessibility checks on every page and on open windows and menus. Security review fixes (D-83). Speed on a slow phone: main content in about 1.3 s |
 | 2026-12-14 | Live tracking with Mapbox: map page with the team list, live map card on a job that is on the way or in progress, Tracking in the menu. Needs `MAPBOX_TOKEN` in `apps/web/.env.local` to show the map (D-84, D-85). 19 sample-API tests |
+| 2026-12-14 | Header bar on both dashboards (search, language, theme, notifications, account) and dark mode across the whole app (D-86, D-87). Accessibility checks now also run every page in dark mode |

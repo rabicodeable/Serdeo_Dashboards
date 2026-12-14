@@ -25,7 +25,7 @@ const pill =
   "inline-flex h-9 items-center border text-[0.8125rem] font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:h-8"
 const pillOn = "border-primary/35 bg-accent text-accent-foreground"
 const pillOff =
-  "gap-1.5 rounded-full border-dashed border-[#aab7bd] px-3 text-muted-foreground hover:bg-card hover:text-foreground"
+  "gap-1.5 rounded-full border-dashed border-muted-foreground/50 px-3 text-muted-foreground hover:bg-card hover:text-foreground"
 
 /** Dashed when off. When on it shows its value and can be cleared without opening it. */
 export function FilterPill<V extends string>({

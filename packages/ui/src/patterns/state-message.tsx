@@ -11,8 +11,8 @@ import { useUi } from "./ui-provider"
 const tones = {
   default: "bg-accent text-primary",
   neutral: "bg-secondary text-muted-foreground",
-  error: "bg-[#fdeceb] text-destructive",
-  locked: "bg-[#fdf1dc] text-[#8a4b00]",
+  error: "bg-red-soft text-destructive",
+  locked: "bg-amber-soft text-amber-ink",
 }
 
 /** Fills a card or table that has nothing to show: empty, no results, error, not in plan. */
